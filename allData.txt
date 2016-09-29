@@ -2,6 +2,7 @@ ALI_US_X8W
 Angio_XA
 BMN_Pilot
 Card_001
+Cat_Imaging
 chestQ3
 Fruit_Struct
 Hosp_PACS

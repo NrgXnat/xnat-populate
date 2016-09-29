@@ -12,6 +12,7 @@ class XnatInteraction {
     private final HTTPBuilder restClient
     private final String[] projects
     private final YamlObjectMapper yamlObjectMapper = new YamlObjectMapper()
+    private List fullListofInvestigators
 
     XnatInteraction(String username, String password, String url, String data) {
         restClient = new HTTPBuilder( url )
@@ -45,6 +46,10 @@ class XnatInteraction {
                 println "Downloading data for ${project}..."
                 ftp.retrieveFile("/pub/data/xnat_populate/${project}.zip", output);
                 output.close()
+                output = new FileOutputStream(new File("data/${project}_metadata.yaml"))
+                println "Downloading metadata YAML for ${project}..."
+                ftp.retrieveFile("/pub/data/xnat_populate/${project}_metadata.yaml", output);
+                output.close()
                 assert ftp.getReplyCode() != 550
                 new AntBuilder().unzip(src: "data/${project}.zip", dest: "data")
             }
@@ -54,11 +59,13 @@ class XnatInteraction {
     }
 
     void fresh() {
+        println "Deleting existing projects..."
         def request = restClient.request(GET, JSON) { req ->
             uri.path = "/data/projects"
         }
         for (String id in request.ResultSet.Result.ID) {
-            request = restClient.request(DELETE) { req ->
+            println "Deleting project: ${id}..."
+            restClient.request(DELETE) { req ->
                 uri.path = "/data/projects/${id}"
                 uri.query = ['removeFiles': 'true']
             }
@@ -66,18 +73,97 @@ class XnatInteraction {
     }
 
     void postData() {
+        def projectMetadata = []
         for (project in projects) {
-            File metadata = new File("data/${project}/metadata.yaml")
+            File metadata = new File("data/${project}_metadata.yaml")
             if (metadata.exists()) {
-                JsonNode projectMetadata = getYaml("data/${project}/metadata.yaml");
-                boolean projectCreated = createProject(projectMetadata)
-                if (projectCreated) {
-                    createSessions(projectMetadata, createSubjects(projectMetadata))
-                }
+                projectMetadata << getYaml("data/${project}_metadata.yaml");
             } else {
                 println("${project} project has no metadata.yaml file. Skipping data...")
             }
         }
+
+        createUsers(projectMetadata as JsonNode[])
+        createInvestigators(projectMetadata as JsonNode[])
+
+        for (JsonNode project in projectMetadata) {
+            boolean projectCreated = createProject(project)
+            if (projectCreated) {
+                createSubjects(project)
+                createSessions(project)
+            }
+        }
+    }
+
+    void createUsers(JsonNode[] projectMetadata) {
+        String[] allUsers = restClient.request(GET, JSON) { req ->
+            uri.path = "/xapi/users"
+        }
+        def alreadyExist = [] // users specified that already exist in XNAT
+        def requiredUsers = [] // users specified that need to be created
+        for (JsonNode project in projectMetadata) {
+            if (project.has('users')) {
+                for (user in project.users.path('owners') + project.users.path('members') + project.users.path('collaborators')) {
+                    if (!alreadyExist.contains(user) && !requiredUsers.contains(user)) { // If we haven't already handled this user in another project
+                        (allUsers.contains(user) ? alreadyExist : requiredUsers) << user
+                    }
+                }
+            }
+        }
+        for (user in alreadyExist) {
+            println "XNAT user ${user} already exists..."
+        }
+        for (user in requiredUsers) {
+            println "Creating XNAT user ${user}..."
+            restClient.request(POST) { req ->
+                uri.path = '/xapi/users'
+                requestContentType = JSON
+                body = ['email': 'xnatselenium@gmail.com', 'username': user.asText(), 'password': user.asText(), 'enabled': 'true', 'verified': 'true', 'firstName': 'Sample', 'lastName': 'User']
+            }
+        }
+    }
+
+    void createInvestigators(JsonNode[] projectData) {
+        def allInvestigators = restClient.request(GET) { req ->
+            uri.path = "/xapi/investigators"
+        }
+
+        def alreadyExist = [] // investigators specified that already exist in XNAT
+        def requiredInvs = [] // investigators specified that need to be created
+        for (JsonNode project in projectData) {
+            def projectInvs = []
+            if (project.has('pi')) {
+                projectInvs << project.pi
+            }
+            if (project.has('investigators')) {
+                for (JsonNode inv in project.investigators) {
+                    projectInvs << inv
+                }
+            }
+
+            for (JsonNode inv in projectInvs) {
+                if (!listContainsInvestigator(alreadyExist, inv) && !listContainsInvestigator(requiredInvs, inv)) {
+                    (listContainsInvestigator(allInvestigators as List, inv) ? alreadyExist : requiredInvs) << inv
+                }
+            }
+        }
+        for (investigator in alreadyExist) {
+            println "XNAT project investigator ${investigator} already exists..."
+        }
+        for (investigator in requiredInvs) {
+            println "Creating XNAT project investigator ${investigator}..."
+            restClient.request(POST, JSON) { req ->
+                uri.path = '/xapi/investigators'
+                body = investigator.toString()
+            }
+        }
+        fullListofInvestigators = restClient.request(GET, JSON) { req ->
+            uri.path = '/xapi/investigators'
+        }
+    }
+
+    boolean listContainsInvestigator(List investigators, JsonNode investigator) {
+        return investigators.any{it.firstname == investigator.firstname.asText() && it.lastname == investigator.lastname.asText()}
     }
 
     boolean createProject(JsonNode projectData) {
@@ -87,8 +173,18 @@ class XnatInteraction {
             if (projectData.has('title')) params.put('name', projectData.title.asText())
             if (projectData.has('runningTitle')) params.put('secondary_ID', projectData.runningTitle.asText())
             addData(['description', 'keywords', 'accessibility'] as String[], projectData, params)
+
+            if (projectData.has('pi')) {
+                params.put('xnat:projectData/pi_xnat_investigatordata_id', getInvestigatorId(projectData.pi as JsonNode))
+            }
+
+            if (projectData.has('investigators')) {
+                def invs = projectData.investigators
+                for (int i in 1..invs.size()) {
+                    params.put("xnat:projectData/investigators/investigator[${i}]/xnat_investigatordata_id", getInvestigatorId(invs.get(i - 1) as JsonNode))
+                }
+            }
             uri.query = params
-            // TODO: aliases, investigators
 
             response.success = { resp, reader ->
                 println "${projectData.id} project successfully created"
@@ -100,10 +196,34 @@ class XnatInteraction {
                 return false
             }
         }
+
+        if (projectData.has('users')) {
+            JsonNode users = projectData.users
+            for (user in users.path('owners')) {
+                addUserToGroup(user.asText() as String, "${projectData.id.asText()}_owner")
+            }
+            for (user in users.path('members')) {
+                addUserToGroup(user.asText() as String, "${projectData.id.asText()}_member")
+            }
+            for (user in users.path('collaborators')) {
+                addUserToGroup(user.asText() as String, "${projectData.id.asText()}_collaborator")
+            }
+        }
+        return true
     }
 
-    String[] createSubjects(JsonNode projectData) {
-        def subjects = []
+    int getInvestigatorId(JsonNode investigator) {
+        def inv = fullListofInvestigators.find{it.firstname == investigator.firstname.asText() && it.lastname == investigator.lastname.asText()}
+        return inv.xnatInvestigatordataId
+    }
+
+    void addUserToGroup(String user, String group) {
+        restClient.request(PUT) { req ->
+            uri.path = "/xapi/users/${user}/groups/${group}"
+        }
+    }
+
+    void createSubjects(JsonNode projectData) {
         if (projectData.has('subjects')) {
             for (Map.Entry<String, JsonNode> entry in projectData.subjects.fields()) {
                 JsonNode subject = entry.value
@@ -116,7 +236,6 @@ class XnatInteraction {
 
                     response.success = { resp, reader ->
                         println "${entry.key} subject successfully created"
-                        subjects << entry.key
                     }
 
                     response.failure = { resp ->
@@ -127,13 +246,12 @@ class XnatInteraction {
         } else {
             println "${projectData.id} does not have any subjects defined. Skipping..."
         }
-        return subjects
     }
 
-    void createSessions(JsonNode projectData, String[] subjects) {
-        for (subject in subjects) {
-            if (projectData.subjects.path(subject).has('sessions')) {
-                for (TextNode session in projectData.subjects.path(subject).sessions) {
+    void createSessions(JsonNode projectData) {
+        for (subject in projectData.subjects) {
+            if (subject.has('sessions')) {
+                for (TextNode session in subject.sessions) {
                     String sessionName = session.asText()
                     restClient.request(POST) { req ->
                         File zip = new File("data/${projectData.id.asText()}/${sessionName}.zip")
