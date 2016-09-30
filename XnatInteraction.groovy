@@ -11,6 +11,7 @@ import org.apache.commons.net.ftp.*;
 class XnatInteraction {
     private final HTTPBuilder restClient
     private final String[] projects
+    private final List<JsonNode> createdProjects = []
     private final YamlObjectMapper yamlObjectMapper = new YamlObjectMapper()
     private List fullListofInvestigators
 
@@ -87,11 +88,14 @@ class XnatInteraction {
         createInvestigators(projectMetadata as JsonNode[])
 
         for (JsonNode project in projectMetadata) {
-            boolean projectCreated = createProject(project)
-            if (projectCreated) {
-                createSubjects(project)
-                createSessions(project)
+            if(createProject(project)) {
+                createdProjects << project
             }
+        }
+
+        for (JsonNode project in createdProjects) {
+            createSubjects(project)
+            createSessions(project)
         }
     }
 
@@ -231,7 +235,6 @@ class XnatInteraction {
                     uri.path = "/data/projects/${projectData.id.asText()}/subjects/${entry.key}"
                     Map params = [:]
                     addData(['gender', 'yob', 'handedness', 'education', 'race', 'ethnicity', 'height', 'weight', 'src'] as String[], subject, params)
-                    if (subject.has('gender')) params.put('gender', subject.gender.asText())
                     uri.query = params
 
                     response.success = { resp, reader ->
@@ -240,6 +243,16 @@ class XnatInteraction {
 
                     response.failure = { resp ->
                         println "Failed to create subject ${entry.key} due to ${resp.statusLine}."
+                    }
+                }
+
+                if (subject.has('share')) {
+                    for (Map.Entry<String, TextNode> share in subject.share.fields()) {
+                        println "Setting share of subject ${entry.key} to project ${share.key} as ${share.value.asText()}..."
+                        restClient.request(PUT) { req ->
+                            uri.path = "/data/projects/${projectData.id.asText()}/subjects/${entry.key}/projects/${share.key}"
+                            uri.query = ['event_reason': 'shared', 'label': "${share.value.asText()}"]
+                        }
                     }
                 }
             }
