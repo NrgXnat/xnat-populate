@@ -6,7 +6,6 @@ import org.nrg.framework.services.*
 import com.fasterxml.jackson.databind.*
 import com.fasterxml.jackson.databind.node.*
 import org.apache.http.entity.FileEntity
-import org.apache.commons.net.ftp.*;
 
 class XnatInteraction {
     private final HTTPBuilder restClient
@@ -15,48 +14,12 @@ class XnatInteraction {
     private final YamlObjectMapper yamlObjectMapper = new YamlObjectMapper()
     private List fullListofInvestigators
 
-    XnatInteraction(String username, String password, String url, String data) {
+    XnatInteraction(String username, String password, String url, File data) {
         restClient = new HTTPBuilder( url )
         restClient.auth.basic(username, password)
         restClient.encoder.'application/zip' = this.&encodeZipFile
         restClient.parser.'text/uri-list' = restClient.parser.'text/plain'
-        projects = new File(data).readLines()
-    }
-
-    void downloadData() {
-        def requiredData = []
-        new File('data').mkdir()
-        for (project in projects) {
-            if (new File("data/${project}").exists()) {
-                println "Data for ${project} has already been downloaded. No need to download it again..."
-            } else {
-                requiredData << project
-            }
-        }
-        if (requiredData.size() > 0) {
-            FTPClient ftp = new FTPClient()
-            ftp.connect("ftp.nrg.wustl.edu")
-            ftp.login("anonymous", 'xnatselenium@gmail.com')
-            assert FTPReply.isPositiveCompletion(ftp.getReplyCode())
-            ftp.enterLocalPassiveMode()
-            ftp.setFileTransferMode(FTPClient.BLOCK_TRANSFER_MODE)
-            ftp.setFileType(FTPClient.BINARY_FILE_TYPE)
-
-            for (project in requiredData) {
-                OutputStream output = new FileOutputStream(new File("data/${project}.zip"))
-                println "Downloading data for ${project}..."
-                ftp.retrieveFile("/pub/data/xnat_populate/${project}.zip", output);
-                output.close()
-                output = new FileOutputStream(new File("data/${project}_metadata.yaml"))
-                println "Downloading metadata YAML for ${project}..."
-                ftp.retrieveFile("/pub/data/xnat_populate/${project}_metadata.yaml", output);
-                output.close()
-                assert ftp.getReplyCode() != 550
-                new AntBuilder().unzip(src: "data/${project}.zip", dest: "data")
-            }
-            ftp.logout()
-            ftp.disconnect()
-        }
+        projects = data.readLines()
     }
 
     void fresh() {
@@ -74,7 +37,7 @@ class XnatInteraction {
     }
 
     void postData() {
-        def projectMetadata = []
+        List<JsonNode> projectMetadata = []
         for (project in projects) {
             File metadata = new File("data/${project}_metadata.yaml")
             if (metadata.exists()) {
@@ -84,22 +47,16 @@ class XnatInteraction {
             }
         }
 
-        createUsers(projectMetadata as JsonNode[])
-        createInvestigators(projectMetadata as JsonNode[])
-
-        for (JsonNode project in projectMetadata) {
-            if(createProject(project)) {
-                createdProjects << project
-            }
-        }
-
-        for (JsonNode project in createdProjects) {
-            createSubjects(project)
-            createSessions(project)
-        }
+        createUsers(projectMetadata)
+        createInvestigators(projectMetadata)
+        createProjects(projectMetadata)
+        createSubjects(projectMetadata)
+        createSessions(projectMetadata)
+        createSecondarySessions(projectMetadata)
+        shareSessions(projectMetadata)
     }
 
-    void createUsers(JsonNode[] projectMetadata) {
+    void createUsers(List<JsonNode> projectMetadata) {
         String[] allUsers = restClient.request(GET, JSON) { req ->
             uri.path = "/xapi/users"
         }
@@ -127,7 +84,7 @@ class XnatInteraction {
         }
     }
 
-    void createInvestigators(JsonNode[] projectData) {
+    void createInvestigators(List<JsonNode> projectData) {
         def allInvestigators = restClient.request(GET) { req ->
             uri.path = "/xapi/investigators"
         }
@@ -170,50 +127,49 @@ class XnatInteraction {
         return investigators.any{it.firstname == investigator.firstname.asText() && it.lastname == investigator.lastname.asText()}
     }
 
-    boolean createProject(JsonNode projectData) {
-        restClient.request(PUT) { req ->
-            uri.path = "/data/projects/${projectData.id.asText()}"
-            Map params = [:]
-            if (projectData.has('title')) params.put('name', projectData.title.asText())
-            if (projectData.has('runningTitle')) params.put('secondary_ID', projectData.runningTitle.asText())
-            addData(['description', 'keywords', 'accessibility'] as String[], projectData, params)
+    void createProjects(List<JsonNode> projects) {
+        for (JsonNode projectData in projects) {
+            restClient.request(PUT) { req ->
+                uri.path = "/data/projects/${projectData.id.asText()}"
+                Map params = [:]
+                if (projectData.has('title')) params.put('name', projectData.title.asText())
+                if (projectData.has('runningTitle')) params.put('secondary_ID', projectData.runningTitle.asText())
+                addData(['description', 'keywords', 'accessibility'] as String[], projectData, params)
 
-            if (projectData.has('pi')) {
-                params.put('xnat:projectData/pi_xnat_investigatordata_id', getInvestigatorId(projectData.pi as JsonNode))
-            }
+                if (projectData.has('pi')) {
+                    params.put('xnat:projectData/pi_xnat_investigatordata_id', getInvestigatorId(projectData.pi as JsonNode))
+                }
 
-            if (projectData.has('investigators')) {
-                def invs = projectData.investigators
-                for (int i in 1..invs.size()) {
-                    params.put("xnat:projectData/investigators/investigator[${i}]/xnat_investigatordata_id", getInvestigatorId(invs.get(i - 1) as JsonNode))
+                if (projectData.has('investigators')) {
+                    def invs = projectData.investigators
+                    for (int i in 1..invs.size()) {
+                        params.put("xnat:projectData/investigators/investigator[${i}]/xnat_investigatordata_id", getInvestigatorId(invs.get(i - 1) as JsonNode))
+                    }
+                }
+                uri.query = params
+
+                response.success = { resp, reader ->
+                    println "${projectData.id} project successfully created"
+                }
+
+                response.failure = { resp ->
+                    println "Failed to create project ${projectData.id} due to ${resp.statusLine}."
                 }
             }
-            uri.query = params
 
-            response.success = { resp, reader ->
-                println "${projectData.id} project successfully created"
-                return true
-            }
-
-            response.failure = { resp ->
-                println "Failed to create project ${projectData.id} due to ${resp.statusLine}."
-                return false
+            if (projectData.has('users')) {
+                JsonNode users = projectData.users
+                for (user in users.path('owners')) {
+                    addUserToGroup(user.asText() as String, "${projectData.id.asText()}_owner")
+                }
+                for (user in users.path('members')) {
+                    addUserToGroup(user.asText() as String, "${projectData.id.asText()}_member")
+                }
+                for (user in users.path('collaborators')) {
+                    addUserToGroup(user.asText() as String, "${projectData.id.asText()}_collaborator")
+                }
             }
         }
-
-        if (projectData.has('users')) {
-            JsonNode users = projectData.users
-            for (user in users.path('owners')) {
-                addUserToGroup(user.asText() as String, "${projectData.id.asText()}_owner")
-            }
-            for (user in users.path('members')) {
-                addUserToGroup(user.asText() as String, "${projectData.id.asText()}_member")
-            }
-            for (user in users.path('collaborators')) {
-                addUserToGroup(user.asText() as String, "${projectData.id.asText()}_collaborator")
-            }
-        }
-        return true
     }
 
     int getInvestigatorId(JsonNode investigator) {
@@ -227,61 +183,133 @@ class XnatInteraction {
         }
     }
 
-    void createSubjects(JsonNode projectData) {
-        if (projectData.has('subjects')) {
-            for (Map.Entry<String, JsonNode> entry in projectData.subjects.fields()) {
-                JsonNode subject = entry.value
-                restClient.request(PUT) { req ->
-                    uri.path = "/data/projects/${projectData.id.asText()}/subjects/${entry.key}"
-                    Map params = [:]
-                    addData(['gender', 'yob', 'handedness', 'education', 'race', 'ethnicity', 'height', 'weight', 'src'] as String[], subject, params)
-                    uri.query = params
+    void createSubjects(List<JsonNode> projects) {
+        for (JsonNode projectData in projects) {
+            if (projectData.has('subjects')) {
+                for (Map.Entry<String, JsonNode> entry in projectData.subjects.fields()) {
+                    JsonNode subject = entry.value
+                    restClient.request(PUT) { req ->
+                        uri.path = "/data/projects/${projectData.id.asText()}/subjects/${entry.key}"
+                        Map params = [:]
+                        addData(['gender', 'yob', 'handedness', 'education', 'race', 'ethnicity', 'height', 'weight', 'src'] as String[], subject, params)
+                        uri.query = params
 
-                    response.success = { resp, reader ->
-                        println "${entry.key} subject successfully created"
-                    }
-
-                    response.failure = { resp ->
-                        println "Failed to create subject ${entry.key} due to ${resp.statusLine}."
-                    }
-                }
-
-                if (subject.has('share')) {
-                    for (Map.Entry<String, TextNode> share in subject.share.fields()) {
-                        println "Setting share of subject ${entry.key} to project ${share.key} as ${share.value.asText()}..."
-                        restClient.request(PUT) { req ->
-                            uri.path = "/data/projects/${projectData.id.asText()}/subjects/${entry.key}/projects/${share.key}"
-                            uri.query = ['event_reason': 'shared', 'label': "${share.value.asText()}"]
-                        }
-                    }
-                }
-            }
-        } else {
-            println "${projectData.id} does not have any subjects defined. Skipping..."
-        }
-    }
-
-    void createSessions(JsonNode projectData) {
-        for (subject in projectData.subjects) {
-            if (subject.has('sessions')) {
-                for (TextNode session in subject.sessions) {
-                    String sessionName = session.asText()
-                    restClient.request(POST) { req ->
-                        File zip = new File("data/${projectData.id.asText()}/${sessionName}.zip")
-                        uri.path = "/data/services/import"
-                        uri.query = ['dest': '/archive', 'PROJECT_ID': projectData.id.asText(), 'inbody': 'true']
-                        send("application/zip", zip)
                         response.success = { resp, reader ->
-                            println "${sessionName} session successfully created"
+                            println "${entry.key} subject successfully created"
                         }
 
                         response.failure = { resp ->
-                            println "Failed to create session ${sessionName} due to ${resp.statusLine}."
+                            println "Failed to create subject ${entry.key} due to ${resp.statusLine}."
+                        }
+                    }
+
+                    if (subject.has('share')) {
+                        for (Map.Entry<String, JsonNode> share in subject.share.fields()) {
+                            String label = share.value.path('label').asText() ?: entry.key
+                            println "Setting share of subject ${entry.key} to project ${share.key} as ${label}..."
+                            restClient.request(PUT) { req ->
+                                uri.path = "/data/projects/${projectData.id.asText()}/subjects/${entry.key}/projects/${share.key}"
+                                uri.query = ['event_reason': 'shared', 'label': "${label}"]
+                            }
                         }
                     }
                 }
             } else {
-                println "${subject} subject has no sessions associated. Skipping..."
+                println "${projectData.id} does not have any subjects defined. Skipping..."
+            }
+        }
+    }
+
+    void createSessions(List<JsonNode> projects) {
+        for (JsonNode projectData in projects) {
+            if (projectData.has('subjects')) {
+                handleSessions(projectData.id.asText(), projectData.subjects)
+            }
+        }
+    }
+
+    void createSecondarySessions(List<JsonNode> projects) {
+        for (JsonNode project in projects) {
+            if (project.has('secondarySubjects')) {
+                handleSessions(project.id.asText(), project.secondarySubjects)
+            } else {
+                println "Project ${project.id} has no secondary subjects requiring sessions. Skipping..."
+            }
+        }
+    }
+
+    void shareSessions(List<JsonNode> projects) {
+        for (JsonNode project in projects) {
+            List<Map.Entry<String, JsonNode>> allSubjects = project.path('subjects').fields().findAll{true} + project.path('secondarySubjects').fields.findAll{true}
+            if (allSubjects.size() > 0) {
+                for (Map.Entry<String, JsonNode> subjectMapEntry in allSubjects) {
+                    String label = subjectMapEntry.key
+                    JsonNode subject = subjectMapEntry.value
+                    if (subject.has('share')) {
+                        for (Map.Entry<String, JsonNode> share in subject.share.fields()) {
+                            if (share.value.has('shareAllSessions')) {
+                                for (TextNode session in subject.sessions) {
+                                    shareSession(project.id.asText() as String, label, session.asText() as String, share.key, session.asText() as String)
+                                }
+                            }
+                        }
+                    }
+
+                    if (subject.has('complexSessions')) {
+                        for (Map.Entry<String, JsonNode> sessionEntry in subject.complexSessions.fields()) {
+                            if (sessionEntry.value.has('share')) {
+                                for (Map.Entry<String, TextNode> shareEntry in sessionEntry.value.share.fields()) {
+                                    shareSession(project.id.asText() as String, label, sessionEntry.key, shareEntry.key, shareEntry.value.asText() as String)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    void handleSessions(String project, JsonNode subjectsNode) {
+        for (JsonNode subject in subjectsNode) {
+            if (subject.has('sessions')) {
+                for (TextNode session in subject.sessions) {
+                    uploadSession(project, session.asText())
+                }
+            }
+            if (subject.has('complexSessions')) {
+                for (Map.Entry<String, JsonNode> entry in subject.complexSessions.fields()) {
+                    uploadSession(project, entry.key)
+                }
+            }
+        }
+    }
+
+    void uploadSession(String project, String session) {
+        restClient.request(POST) { req ->
+            File zip = new File("data/${project}/${session}.zip")
+            uri.path = "/data/services/import"
+            uri.query = ['dest': '/archive', 'PROJECT_ID': project, 'inbody': 'true']
+            send("application/zip", zip)
+            response.success = { resp, reader ->
+                println "${session} session successfully created"
+            }
+
+            response.failure = { resp ->
+                println "Failed to create session ${sessionName} due to ${resp.statusLine}."
+            }
+        }
+    }
+
+    void shareSession(String sourceProject, String subject, String session, String destinationProject, String destinationLabel) {
+        restClient.request(PUT) { req ->
+            uri.path = "/data/projects/${sourceProject}/subjects/${subject}/experiments/${session}/projects/${destinationProject}"
+            uri.query = ['event_reason': 'sharing', 'label': destinationLabel]
+            response.success = { resp, reader ->
+                println "Shared session ${session} from ${sourceProject} to ${destinationProject} as ${destinationLabel}."
+            }
+
+            response.failure = { resp, reader ->
+                println "Failed to share session ${session} from ${sourceProject} to ${destinationProject} as ${destinationLabel}. Status code ${resp.statusLine}."
             }
         }
     }

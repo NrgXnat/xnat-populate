@@ -25,11 +25,16 @@ cli.with {
     s(longOpt: 'url', 'XNAT URL', args: 1, required: true)
     d(longOpt: 'data', 'List of data', args: 1, required: true)
     c(longOpt: 'clean', 'Delete all projects on start (DANGEROUS)', required: false)
+    r(longOpt: 'refresh-data', 'Delete contents of ./data to grab all new data and metadata YAML', required: false)
+    y(longOpt: 'refresh-yaml', 'Delete all YAML files in ./data and download new ones.', required: false)
 }
 def params = cli.parse(args)
 if (!params) return
 
-XnatInteraction xnat = new XnatInteraction(params.u, params.p, params.url, params.data)
+DataManager dataManager = new DataManager(params.r, params.y, new File(params.data as String))
+dataManager.clean()
+dataManager.downloadData()
+
+XnatInteraction xnat = new XnatInteraction(params.u, params.p, params.url, new File(params.data as String))
 if (params.clean) xnat.fresh()
-xnat.downloadData()
 xnat.postData()
