@@ -295,7 +295,7 @@ class XnatInteraction {
             }
 
             response.failure = { resp ->
-                println "Failed to create session ${sessionName} due to ${resp.statusLine}."
+                println "Failed to create session ${session} due to ${resp.statusLine}."
             }
         }
     }

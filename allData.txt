@@ -12,3 +12,7 @@ Mammo_MEG
 OT_Arc_001
 PETCT_X9
 SPEC_OP_OPT
+UXE
+UXE_London
+UXE_NYC
+UXE_Seoul
