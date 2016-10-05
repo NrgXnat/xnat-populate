@@ -1,6 +1,6 @@
 #!/usr/bin/env groovy
 
-@GrabResolver(name='NRG Repo', root='https://nrgxnat.artifactoryonline.com/nrgxnat/libs-release')
+@GrabResolver(name='NRG Repo', root='https://nrgxnat.jfrog.io/nrgxnat/libs-release')
 @Grapes([
         @Grab(group='org.codehaus.groovy.modules.http-builder', module='http-builder', version='0.7.1'),
         @Grab(group='org.nrg', module='framework', version='1.7.0', transitive = false),
