@@ -14,7 +14,7 @@
 ])
 
 def cli = new CliBuilder(
-        usage: 'populate_xnat.groovy -u adminUsername -p adminPassword -s siteUrl -d targetData',
+        usage: 'groovy populate_xnat.groovy -u adminUsername -p adminPassword -s siteUrl -d targetData',
         header: '\nParameters:\n',
         footer: 'The data parameter specifies a text file that contains newline separated data to populate XNAT (version 1.7 required).')
 
@@ -27,6 +27,7 @@ cli.with {
     c(longOpt: 'clean', 'Delete all projects on start (DANGEROUS)', required: false)
     r(longOpt: 'refresh-data', 'Delete contents of ./data to grab all new data and metadata YAML', required: false)
     y(longOpt: 'refresh-yaml', 'Delete all YAML files in ./data and download new ones.', required: false)
+    g(longOpt: 'config', 'YAML file to specify site config properties', args: 1, required: false)
 }
 def params = cli.parse(args)
 if (!params) return
@@ -36,5 +37,6 @@ dataManager.clean()
 dataManager.downloadData()
 
 XnatInteraction xnat = new XnatInteraction(params.u, params.p, params.url, new File(params.data as String))
+if (params.config) xnat.configureXnat(params.config)
 if (params.clean) xnat.fresh()
 xnat.postData()

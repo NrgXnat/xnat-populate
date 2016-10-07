@@ -1,7 +1,7 @@
+import com.fasterxml.jackson.core.type.TypeReference
 import groovyx.net.http.HTTPBuilder
 import static groovyx.net.http.ContentType.*
 import static groovyx.net.http.Method.*
-import org.apache.http.auth.*
 import org.nrg.framework.services.*
 import com.fasterxml.jackson.databind.*
 import com.fasterxml.jackson.databind.node.*
@@ -10,8 +10,8 @@ import org.apache.http.entity.FileEntity
 class XnatInteraction {
     private final HTTPBuilder restClient
     private final String[] projects
-    private final List<JsonNode> createdProjects = []
     private final YamlObjectMapper yamlObjectMapper = new YamlObjectMapper()
+    private final ObjectMapper om = new ObjectMapper()
     private List fullListofInvestigators
 
     XnatInteraction(String username, String password, String url, File data) {
@@ -32,6 +32,57 @@ class XnatInteraction {
             restClient.request(DELETE) { req ->
                 uri.path = "/data/projects/${id}"
                 uri.query = ['removeFiles': 'true']
+            }
+        }
+    }
+
+    void configureXnat(String siteYaml) {
+        JsonNode siteConfig = getYaml(siteYaml)
+
+        if (siteConfig.has('anon')) {
+            String scriptContents = getAnonScript(siteConfig.anon as JsonNode)
+            if (!siteConfig.has('siteConfig')) {
+                ObjectNode siteSetup = om.createObjectNode()
+                ((ObjectNode)siteConfig).set("siteConfig", siteSetup)
+            }
+            ObjectNode siteSetup = siteConfig.siteConfig
+            siteSetup.put("enableSitewideAnonymizationScript", true)
+            siteSetup.put("sitewideAnonymizationScript", scriptContents)
+        }
+
+        if (siteConfig.has('siteConfig')) {
+            restClient.request(POST, JSON) {
+                uri.path = '/xapi/siteConfig'
+                body = siteConfig.siteConfig.toString()
+                response.success = {
+                    assert it.statusLine.statusCode == 200
+                    println "Properties were successfully posted to /xapi/siteConfig"
+                }
+                response.failure = {
+                    println "Could not post properties to /xapi/siteConfig due to: ${it.statusLine}"
+                }
+            }
+        }
+
+        if (siteConfig.has('pipelines')) {
+            for (Map.Entry<String, JsonNode> pipelineEntry in siteConfig.pipelines.fields()) {
+                String name = pipelineEntry.key
+                JsonNode pipeline = pipelineEntry.value
+                ((ObjectNode)pipeline).put('eventSubmit_doAdd', 'Add')
+
+                restClient.request(POST) { req ->
+                    uri.path = '/app/action/ManagePipeline'
+                    send URLENC, jsonToMap(pipeline)
+
+                    response.success = { resp, reader ->
+                        assert resp.statusLine.getStatusCode() == 200
+                        println "Successfully submitted pipeline setup for ${name}"
+                    }
+
+                    response.failure = { resp ->
+                        println "Failed to setup pipeline ${name} due to ${resp.statusLine}."
+                    }
+                }
             }
         }
     }
@@ -123,7 +174,7 @@ class XnatInteraction {
         }
     }
 
-    boolean listContainsInvestigator(List investigators, JsonNode investigator) {
+    static boolean listContainsInvestigator(List investigators, JsonNode investigator) {
         return investigators.any{it.firstname == investigator.firstname.asText() && it.lastname == investigator.lastname.asText()}
     }
 
@@ -167,6 +218,36 @@ class XnatInteraction {
                 }
                 for (user in users.path('collaborators')) {
                     addUserToGroup(user.asText() as String, "${projectData.id.asText()}_collaborator")
+                }
+            }
+
+            if (projectData.has('anon')) {
+                restClient.request(PUT, TEXT) {
+                    uri.path = "/xapi/anonymize/projects/${projectData.id.asText()}"
+                    body = getAnonScript(projectData.anon as JsonNode)
+
+                    response.success = { resp ->
+                        assert resp.statusLine.statusCode == 200
+                        println "PUT anonymization script to project ${projectData.id.asText()}"
+                    }
+
+                    response.failure = { resp ->
+                        println "Couldn't PUT anonymization script to project ${projectData.id.asText()} due to ${resp.statusLine}"
+                    }
+                }
+
+                restClient.request(PUT, TEXT) {
+                    uri.path = "/xapi/anonymize/projects/${projectData.id.asText()}/enabled"
+                    uri.query = ['enable': true]
+
+                    response.success = { resp ->
+                        assert resp.statusLine.statusCode == 200
+                        println "Enabled anonymization script on project ${projectData.id.asText()}"
+                    }
+
+                    response.failure = { resp ->
+                        println "Couldn't enable anonymization script on project ${projectData.id.asText()} due to ${resp.statusLine}"
+                    }
                 }
             }
         }
@@ -314,17 +395,39 @@ class XnatInteraction {
         }
     }
 
+    String getAnonScript(JsonNode anon) {
+        String scriptContents = ""
+        if (anon.has('file')) scriptContents = new File(anon.file.asText() as String).text
+        else if (anon.has('url')) {
+            restClient.request(GET, TEXT) {
+                uri = anon.url.asText()
+                response.success = { resp, reader ->
+                    assert resp.statusLine.statusCode == 200
+                    println "Anon script found at URL: ${anon.url}"
+                    scriptContents = reader.text
+                }
+
+                response.failure = { resp ->
+                    println "Anon script could not be retrieved from ${anon.url} due to ${resp.statusLine}"
+                }
+            }
+        } else {
+            println "Config YAML has 'anon' section, but neither file source nor URL source is specified for script."
+        }
+        return scriptContents
+    }
+
     JsonNode getYaml(String filePath) {
         yamlObjectMapper.readTree(new File(filePath))
     }
 
-    void addData(String[] fields, JsonNode inputYaml, Map inputMap) {
+    static void addData(String[] fields, JsonNode inputYaml, Map inputMap) {
         for (field in fields) {
             if (inputYaml.has(field)) inputMap.put(field, inputYaml.get(field).asText())
         }
     }
 
-    FileEntity encodeZipFile( Object data ) throws UnsupportedEncodingException {
+    static FileEntity encodeZipFile(Object data ) throws UnsupportedEncodingException {
         // Taken from http://agileice.blogspot.com/2009/08/groovy-restclient-and-putting-zip-files.html
         if ( data instanceof File ) {
             def entity = new FileEntity( (File) data, "application/zip" );
@@ -334,6 +437,11 @@ class XnatInteraction {
             throw new IllegalArgumentException(
                     "Don't know how to encode ${data.class.name} as a zip file" );
         }
+    }
+
+    Map<String, String> jsonToMap(JsonNode jsonNode) {
+        TypeReference<HashMap<String, String>> typeRef = new TypeReference<HashMap<String, String>>() {}
+        om.readValue(jsonNode.toString(), typeRef)
     }
 
 }
