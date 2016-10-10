@@ -1,0 +1,6 @@
+siteConfig :
+    siteDescriptionText : "Welcome to the XNAT 1.7 demo server!\n\nTo read more about the data used in this server, follow this [link](ftp://ftp.nrg.wustl.edu/pub/data/xnat_populate/disclaimer.txt)."
+    siteDescriptionType : Text
+    enableCsrfToken : false
+    enableSitewideAnonymizationScript : false
+pipelines : [DicomToNifti]
