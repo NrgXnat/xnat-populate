@@ -16,9 +16,6 @@ class DataManager {
             new File('data').deleteDir()
         }
         if (new File('data').exists()) {
-            new File('data').eachFile { file ->
-                if (file.getName().endsWith("zip")) file.delete()
-            }
             if (refreshYaml) {
                 new File('data').eachFile { file ->
                     if (file.getName().endsWith("yaml")) file.delete()
@@ -29,11 +26,15 @@ class DataManager {
 
     void downloadData() {
         def requiredData = []
+        def requireUnzip = []
         def requiredYaml = []
         new File('data').mkdir()
         for (project in projects) {
             if (new File("data/${project}").exists()) {
                 println "Data for ${project} has already been downloaded. No need to download it again..."
+            } else if (new File("data/${project}.zip").exists()) {
+                println "Data zip for ${project} has already been downloaded. No need to download it again..."
+                requireUnzip << project
             } else {
                 requiredData << project
             }
@@ -67,10 +68,14 @@ class DataManager {
                 ftp.retrieveFile("/pub/data/xnat_populate/${project}.zip", output)
                 output.close()
                 assert ftp.getReplyCode() != 550
-                new AntBuilder().unzip(src: "data/${project}.zip", dest: "data")
             }
             ftp.logout()
             ftp.disconnect()
+        }
+        if (requireUnzip.size() + requiredData.size() > 0) {
+            for (String project in requiredData + requireUnzip) {
+                new AntBuilder().unzip(src: "data/${project}.zip", dest: "data")
+            }
         }
     }
 }

@@ -116,8 +116,8 @@ class XnatInteraction {
         for (JsonNode project in projectMetadata) {
             if (project.has('users')) {
                 for (user in project.users.path('owners') + project.users.path('members') + project.users.path('collaborators')) {
-                    if (!alreadyExist.contains(user) && !requiredUsers.contains(user)) { // If we haven't already handled this user in another project
-                        (allUsers.contains(user) ? alreadyExist : requiredUsers) << user
+                    if (!alreadyExist.contains(user.asText()) && !requiredUsers.contains(user.asText())) { // If we haven't already handled this user in another project
+                        (allUsers.contains(user.asText()) ? alreadyExist : requiredUsers) << user.asText()
                     }
                 }
             }
@@ -130,7 +130,7 @@ class XnatInteraction {
             restClient.request(POST) { req ->
                 uri.path = '/xapi/users'
                 requestContentType = JSON
-                body = ['email': 'xnatselenium@gmail.com', 'username': user.asText(), 'password': user.asText(), 'enabled': 'true', 'verified': 'true', 'firstName': 'Sample', 'lastName': 'User']
+                body = ['email': 'xnatselenium@gmail.com', 'username': user, 'password': user, 'enabled': 'true', 'verified': 'true', 'firstName': 'Sample', 'lastName': 'User']
             }
         }
     }
@@ -154,8 +154,8 @@ class XnatInteraction {
             }
 
             for (JsonNode inv in projectInvs) {
-                if (!listContainsInvestigator(alreadyExist, inv) && !listContainsInvestigator(requiredInvs, inv)) {
-                    (listContainsInvestigator(allInvestigators as List, inv) ? alreadyExist : requiredInvs) << inv
+                if (!listContainsInvestigator(alreadyExist, inv) && !listContainsInvestigator(requiredInvs, inv)) { // if we haven't parsed this investigator before (and sorted into needing to be created or not)...
+                    (listContainsInvestigator(allInvestigators as List, inv) ? alreadyExist : requiredInvs) << inv // Sort it into a bin (needs to be created or no)
                 }
             }
         }
