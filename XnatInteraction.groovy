@@ -65,22 +65,21 @@ class XnatInteraction {
         }
 
         if (siteConfig.has('pipelines')) {
-            for (Map.Entry<String, JsonNode> pipelineEntry in siteConfig.pipelines.fields()) {
-                String name = pipelineEntry.key
-                JsonNode pipeline = pipelineEntry.value
-                ((ObjectNode)pipeline).put('eventSubmit_doAdd', 'Add')
+            for (TextNode pipeline in siteConfig.pipelines) {
+                String pipelineName = pipeline.asText()
+                JsonNode pipelineYaml = getYaml("pipelines/${pipelineName}.yaml")
 
                 restClient.request(POST) { req ->
                     uri.path = '/app/action/ManagePipeline'
-                    send URLENC, jsonToMap(pipeline)
+                    send URLENC, ['eventSubmit_doAdd': 'Add', 'pipe:pipelineDetails.path': pipelineYaml.pipeline_path]
 
                     response.success = { resp, reader ->
                         assert resp.statusLine.getStatusCode() == 200
-                        println "Successfully submitted pipeline setup for ${name}"
+                        println "Successfully submitted pipeline setup for ${pipelineName}"
                     }
 
                     response.failure = { resp ->
-                        println "Failed to setup pipeline ${name} due to ${resp.statusLine}."
+                        println "Failed to setup pipeline ${pipelineName} due to ${resp.statusLine}."
                     }
                 }
             }
@@ -180,8 +179,9 @@ class XnatInteraction {
 
     void createProjects(List<JsonNode> projects) {
         for (JsonNode projectData in projects) {
+            String id = projectData.id.asText()
             restClient.request(PUT) { req ->
-                uri.path = "/data/projects/${projectData.id.asText()}"
+                uri.path = "/data/projects/${id}"
                 Map params = [:]
                 if (projectData.has('title')) params.put('name', projectData.title.asText())
                 if (projectData.has('runningTitle')) params.put('secondary_ID', projectData.runningTitle.asText())
@@ -200,53 +200,75 @@ class XnatInteraction {
                 uri.query = params
 
                 response.success = { resp, reader ->
-                    println "${projectData.id} project successfully created"
+                    println "${id} project successfully created"
                 }
 
                 response.failure = { resp ->
-                    println "Failed to create project ${projectData.id} due to ${resp.statusLine}."
+                    println "Failed to create project ${id} due to ${resp.statusLine}."
                 }
             }
 
             if (projectData.has('users')) {
                 JsonNode users = projectData.users
                 for (user in users.path('owners')) {
-                    addUserToGroup(user.asText() as String, "${projectData.id.asText()}_owner")
+                    addUserToGroup(user.asText() as String, "${id}_owner")
                 }
                 for (user in users.path('members')) {
-                    addUserToGroup(user.asText() as String, "${projectData.id.asText()}_member")
+                    addUserToGroup(user.asText() as String, "${id}_member")
                 }
                 for (user in users.path('collaborators')) {
-                    addUserToGroup(user.asText() as String, "${projectData.id.asText()}_collaborator")
+                    addUserToGroup(user.asText() as String, "${id}_collaborator")
                 }
             }
 
             if (projectData.has('anon')) {
                 restClient.request(PUT, TEXT) {
-                    uri.path = "/xapi/anonymize/projects/${projectData.id.asText()}"
+                    uri.path = "/xapi/anonymize/projects/${id}"
                     body = getAnonScript(projectData.anon as JsonNode)
 
                     response.success = { resp ->
                         assert resp.statusLine.statusCode == 200
-                        println "PUT anonymization script to project ${projectData.id.asText()}"
+                        println "PUT anonymization script to project ${id}..."
                     }
 
                     response.failure = { resp ->
-                        println "Couldn't PUT anonymization script to project ${projectData.id.asText()} due to ${resp.statusLine}"
+                        println "Couldn't PUT anonymization script to project ${id} due to ${resp.statusLine}"
                     }
                 }
 
-                restClient.request(PUT, TEXT) {
-                    uri.path = "/xapi/anonymize/projects/${projectData.id.asText()}/enabled"
-                    uri.query = ['enable': true]
+                restClient.request(PUT) {
+                    uri.path = "/xapi/anonymize/projects/${id}/enabled"
+                    uri.query = ['enable': 'true']
+                    send(JSON, "") // It wants JSON but returns text
 
                     response.success = { resp ->
                         assert resp.statusLine.statusCode == 200
-                        println "Enabled anonymization script on project ${projectData.id.asText()}"
+                        println "Enabled anonymization script on project ${id}..."
                     }
 
                     response.failure = { resp ->
-                        println "Couldn't enable anonymization script on project ${projectData.id.asText()} due to ${resp.statusLine}"
+                        println "Couldn't enable anonymization script on project ${id} due to ${resp.statusLine}"
+                    }
+                }
+            }
+
+            if (projectData.has('pipelines')) {
+                for (Map.Entry<String, JsonNode> pipelineEntry in projectData.pipelines.fields()) {
+                    String pipeline = pipelineEntry.key
+                    ObjectNode pipelineConfig = getYaml("pipelines/${pipeline}.yaml") as ObjectNode
+                    pipelineConfig.put('project', id)
+                    pipelineConfig.setAll(pipelineEntry.value as ObjectNode) // Allow project to overwrite settings
+                    restClient.request(POST) {
+                        uri.path = '/app/action/ManagePipeline'
+                        uri.query = jsonToMap(pipelineConfig)
+
+                        response.success = { resp ->
+                            println "Pipeline ${pipeline} added to project ${id}..."
+                        }
+
+                        response.failure = { resp ->
+                            println "Pipeline ${pipeline} could not be added to project ${id} due to ${resp.statusLine}..."
+                        }
                     }
                 }
             }

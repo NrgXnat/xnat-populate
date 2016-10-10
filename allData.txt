@@ -1,5 +1,7 @@
 ALI_US_X8W
 Angio_XA
+BJC_Pat
+BJC_Pat_Res
 BMN_Pilot
 Card_001
 Cat_Imaging
