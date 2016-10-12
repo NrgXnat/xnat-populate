@@ -1,4 +1,3 @@
-import com.fasterxml.jackson.core.type.TypeReference
 import groovyx.net.http.HTTPBuilder
 import static groovyx.net.http.ContentType.*
 import static groovyx.net.http.Method.*
@@ -13,6 +12,8 @@ class XnatInteraction {
     private final YamlObjectMapper yamlObjectMapper = new YamlObjectMapper()
     private final ObjectMapper om = new ObjectMapper()
     private List fullListofInvestigators
+    private final SubjectManager subjectManager
+    private final SessionManager sessionManager
 
     XnatInteraction(String username, String password, String url, File data) {
         restClient = new HTTPBuilder( url )
@@ -20,6 +21,44 @@ class XnatInteraction {
         restClient.encoder.'application/zip' = this.&encodeZipFile
         restClient.parser.'text/uri-list' = restClient.parser.'text/plain'
         projects = data.readLines()
+        subjectManager = new SubjectManager(restClient)
+        sessionManager = new SessionManager(restClient)
+    }
+
+    void initialize() {
+        restClient.request(GET) {
+            uri.path = '/xapi/siteConfig/initialized'
+
+            response.success = { resp, reader ->
+                if (resp.statusLine.statusCode == 200 && reader) {
+                    println "XNAT instance has been initialized previously"
+                } else {
+                    postInit()
+                }
+            }
+
+            response.failure = { resp ->
+                println "Initialization check call failed due to ${resp.statusLine}. Site doesn't seem to be working..."
+                System.exit(1)
+            }
+        }
+    }
+
+    void postInit() {
+        restClient.request(POST, JSON) {
+            uri.path = '/xapi/siteConfig'
+            body = ['initialized': true, 'siteUrl': restClient.getUri().toString()]
+
+            response.success = { resp ->
+                assert resp.statusLine.statusCode == 200
+                println "XNAT site initialized..."
+            }
+
+            response.failure = { resp ->
+                println "Could not initialize XNAT server due to ${resp.statusLine}..."
+                System.exit(2)
+            }
+        }
     }
 
     void fresh() {
@@ -28,10 +67,12 @@ class XnatInteraction {
             uri.path = "/data/projects"
         }
         for (String id in request.ResultSet.Result.ID) {
-            println "Deleting project: ${id}..."
-            restClient.request(DELETE) { req ->
-                uri.path = "/data/projects/${id}"
-                uri.query = ['removeFiles': 'true']
+            if (id in projects) {
+                println "Deleting project: ${id}..."
+                restClient.request(DELETE) { req ->
+                    uri.path = "/data/projects/${id}"
+                    uri.query = ['removeFiles': 'true']
+                }
             }
         }
     }
@@ -100,10 +141,10 @@ class XnatInteraction {
         createUsers(projectMetadata)
         createInvestigators(projectMetadata)
         createProjects(projectMetadata)
-        createSubjects(projectMetadata)
-        createSessions(projectMetadata)
-        createSecondarySessions(projectMetadata)
-        shareSessions(projectMetadata)
+        subjectManager.createSubjects(projectMetadata)
+        sessionManager.createSessions(projectMetadata)
+        sessionManager.createSecondarySessions(projectMetadata)
+        sessionManager.shareSessions(projectMetadata)
     }
 
     void createUsers(List<JsonNode> projectMetadata) {
@@ -185,7 +226,7 @@ class XnatInteraction {
                 Map params = [:]
                 if (projectData.has('title')) params.put('name', projectData.title.asText())
                 if (projectData.has('runningTitle')) params.put('secondary_ID', projectData.runningTitle.asText())
-                addData(['description', 'keywords', 'accessibility'] as String[], projectData, params)
+                YamlUtils.addData(['description', 'keywords', 'accessibility'] as String[], projectData, params)
 
                 if (projectData.has('pi')) {
                     params.put('xnat:projectData/pi_xnat_investigatordata_id', getInvestigatorId(projectData.pi as JsonNode))
@@ -257,10 +298,10 @@ class XnatInteraction {
                     String pipeline = pipelineEntry.key
                     ObjectNode pipelineConfig = getYaml("pipelines/${pipeline}.yaml") as ObjectNode
                     pipelineConfig.put('project', id)
-                    pipelineConfig.setAll(pipelineEntry.value as ObjectNode) // Allow project to overwrite settings
+                    if (pipelineEntry.value instanceof ObjectNode) pipelineConfig.setAll(pipelineEntry.value as ObjectNode) // Allow project to overwrite settings
                     restClient.request(POST) {
                         uri.path = '/app/action/ManagePipeline'
-                        uri.query = jsonToMap(pipelineConfig)
+                        uri.query = YamlUtils.jsonToStringMap(pipelineConfig)
 
                         response.success = { resp ->
                             println "Pipeline ${pipeline} added to project ${id}..."
@@ -283,137 +324,6 @@ class XnatInteraction {
     void addUserToGroup(String user, String group) {
         restClient.request(PUT) { req ->
             uri.path = "/xapi/users/${user}/groups/${group}"
-        }
-    }
-
-    void createSubjects(List<JsonNode> projects) {
-        for (JsonNode projectData in projects) {
-            if (projectData.has('subjects')) {
-                for (Map.Entry<String, JsonNode> entry in projectData.subjects.fields()) {
-                    JsonNode subject = entry.value
-                    restClient.request(PUT) { req ->
-                        uri.path = "/data/projects/${projectData.id.asText()}/subjects/${entry.key}"
-                        Map params = [:]
-                        addData(['gender', 'yob', 'handedness', 'education', 'race', 'ethnicity', 'height', 'weight', 'src'] as String[], subject, params)
-                        uri.query = params
-
-                        response.success = { resp, reader ->
-                            println "${entry.key} subject successfully created"
-                        }
-
-                        response.failure = { resp ->
-                            println "Failed to create subject ${entry.key} due to ${resp.statusLine}."
-                        }
-                    }
-
-                    if (subject.has('share')) {
-                        for (Map.Entry<String, JsonNode> share in subject.share.fields()) {
-                            String label = share.value.path('label').asText() ?: entry.key
-                            println "Setting share of subject ${entry.key} to project ${share.key} as ${label}..."
-                            restClient.request(PUT) { req ->
-                                uri.path = "/data/projects/${projectData.id.asText()}/subjects/${entry.key}/projects/${share.key}"
-                                uri.query = ['event_reason': 'shared', 'label': "${label}"]
-                            }
-                        }
-                    }
-                }
-            } else {
-                println "${projectData.id} does not have any subjects defined. Skipping..."
-            }
-        }
-    }
-
-    void createSessions(List<JsonNode> projects) {
-        for (JsonNode projectData in projects) {
-            if (projectData.has('subjects')) {
-                handleSessions(projectData.id.asText(), projectData.subjects)
-            }
-        }
-    }
-
-    void createSecondarySessions(List<JsonNode> projects) {
-        for (JsonNode project in projects) {
-            if (project.has('secondarySubjects')) {
-                handleSessions(project.id.asText(), project.secondarySubjects)
-            } else {
-                println "Project ${project.id} has no secondary subjects requiring sessions. Skipping..."
-            }
-        }
-    }
-
-    void shareSessions(List<JsonNode> projects) {
-        for (JsonNode project in projects) {
-            List<Map.Entry<String, JsonNode>> allSubjects = project.path('subjects').fields().findAll{true} + project.path('secondarySubjects').fields.findAll{true}
-            if (allSubjects.size() > 0) {
-                for (Map.Entry<String, JsonNode> subjectMapEntry in allSubjects) {
-                    String label = subjectMapEntry.key
-                    JsonNode subject = subjectMapEntry.value
-                    if (subject.has('share')) {
-                        for (Map.Entry<String, JsonNode> share in subject.share.fields()) {
-                            if (share.value.has('shareAllSessions')) {
-                                for (TextNode session in subject.sessions) {
-                                    shareSession(project.id.asText() as String, label, session.asText() as String, share.key, session.asText() as String)
-                                }
-                            }
-                        }
-                    }
-
-                    if (subject.has('complexSessions')) {
-                        for (Map.Entry<String, JsonNode> sessionEntry in subject.complexSessions.fields()) {
-                            if (sessionEntry.value.has('share')) {
-                                for (Map.Entry<String, TextNode> shareEntry in sessionEntry.value.share.fields()) {
-                                    shareSession(project.id.asText() as String, label, sessionEntry.key, shareEntry.key, shareEntry.value.asText() as String)
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    void handleSessions(String project, JsonNode subjectsNode) {
-        for (JsonNode subject in subjectsNode) {
-            if (subject.has('sessions')) {
-                for (TextNode session in subject.sessions) {
-                    uploadSession(project, session.asText())
-                }
-            }
-            if (subject.has('complexSessions')) {
-                for (Map.Entry<String, JsonNode> entry in subject.complexSessions.fields()) {
-                    uploadSession(project, entry.key)
-                }
-            }
-        }
-    }
-
-    void uploadSession(String project, String session) {
-        restClient.request(POST) { req ->
-            File zip = new File("data/${project}/${session}.zip")
-            uri.path = "/data/services/import"
-            uri.query = ['dest': '/archive', 'PROJECT_ID': project, 'inbody': 'true']
-            send("application/zip", zip)
-            response.success = { resp, reader ->
-                println "${session} session successfully created"
-            }
-
-            response.failure = { resp ->
-                println "Failed to create session ${session} due to ${resp.statusLine}."
-            }
-        }
-    }
-
-    void shareSession(String sourceProject, String subject, String session, String destinationProject, String destinationLabel) {
-        restClient.request(PUT) { req ->
-            uri.path = "/data/projects/${sourceProject}/subjects/${subject}/experiments/${session}/projects/${destinationProject}"
-            uri.query = ['event_reason': 'sharing', 'label': destinationLabel]
-            response.success = { resp, reader ->
-                println "Shared session ${session} from ${sourceProject} to ${destinationProject} as ${destinationLabel}."
-            }
-
-            response.failure = { resp, reader ->
-                println "Failed to share session ${session} from ${sourceProject} to ${destinationProject} as ${destinationLabel}. Status code ${resp.statusLine}."
-            }
         }
     }
 
@@ -443,12 +353,6 @@ class XnatInteraction {
         yamlObjectMapper.readTree(new File(filePath))
     }
 
-    static void addData(String[] fields, JsonNode inputYaml, Map inputMap) {
-        for (field in fields) {
-            if (inputYaml.has(field)) inputMap.put(field, inputYaml.get(field).asText())
-        }
-    }
-
     static FileEntity encodeZipFile(Object data ) throws UnsupportedEncodingException {
         // Taken from http://agileice.blogspot.com/2009/08/groovy-restclient-and-putting-zip-files.html
         if ( data instanceof File ) {
@@ -459,11 +363,6 @@ class XnatInteraction {
             throw new IllegalArgumentException(
                     "Don't know how to encode ${data.class.name} as a zip file" );
         }
-    }
-
-    Map<String, String> jsonToMap(JsonNode jsonNode) {
-        TypeReference<HashMap<String, String>> typeRef = new TypeReference<HashMap<String, String>>() {}
-        om.readValue(jsonNode.toString(), typeRef)
     }
 
 }

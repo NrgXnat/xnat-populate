@@ -21,7 +21,7 @@
 'arc:project_descendant_pipeline.parameters.parameter[4].description': 'Subject ID'
 'arc:project_descendant_pipeline.parameters.parameter[5].name': 'create_nii'
 'arc:project_descendant_pipeline.parameters.parameter[5].schemaLink': ''
-'arc:project_descendant_pipeline.parameters.parameter[5].csvValues': 'Y,N'
+'arc:project_descendant_pipeline.parameters.parameter[5].csvValues': 'Y'
 'arc:project_descendant_pipeline.parameters.parameter[5].description': 'Set this value to Y if .nii file should be created. Set it to N if .img/.hdr files should be created'
 'eventSubmit_doAddprojectpipeline': 'Submit'
 'project': '$project'
