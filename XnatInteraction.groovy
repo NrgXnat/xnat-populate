@@ -1,7 +1,6 @@
 import groovyx.net.http.HTTPBuilder
 import static groovyx.net.http.ContentType.*
 import static groovyx.net.http.Method.*
-import org.nrg.framework.services.*
 import com.fasterxml.jackson.databind.*
 import com.fasterxml.jackson.databind.node.*
 import org.apache.http.entity.FileEntity
@@ -9,11 +8,13 @@ import org.apache.http.entity.FileEntity
 class XnatInteraction {
     private final HTTPBuilder restClient
     private final String[] projects
-    private final YamlObjectMapper yamlObjectMapper = new YamlObjectMapper()
     private final ObjectMapper om = new ObjectMapper()
     private List fullListofInvestigators
+    private final ProjectManager projectManager
     private final SubjectManager subjectManager
     private final SessionManager sessionManager
+    private final ScanManager scanManager
+    private final Scope scope
 
     XnatInteraction(String username, String password, String url, File data) {
         restClient = new HTTPBuilder( url )
@@ -21,8 +22,11 @@ class XnatInteraction {
         restClient.encoder.'application/zip' = this.&encodeZipFile
         restClient.parser.'text/uri-list' = restClient.parser.'text/plain'
         projects = data.readLines()
-        subjectManager = new SubjectManager(restClient)
-        sessionManager = new SessionManager(restClient)
+        scope = new Scope()
+        projectManager = new ProjectManager(restClient, scope)
+        subjectManager = new SubjectManager(restClient, scope)
+        sessionManager = new SessionManager(restClient, scope)
+        scanManager = new ScanManager(restClient, scope)
     }
 
     void initialize() {
@@ -78,10 +82,10 @@ class XnatInteraction {
     }
 
     void configureXnat(String siteYaml) {
-        JsonNode siteConfig = getYaml(siteYaml)
+        JsonNode siteConfig = YamlUtils.getYaml(siteYaml)
 
         if (siteConfig.has('anon')) {
-            String scriptContents = getAnonScript(siteConfig.anon as JsonNode)
+            String scriptContents = YamlUtils.getAnonScript(siteConfig.anon as JsonNode)
             if (!siteConfig.has('siteConfig')) {
                 ObjectNode siteSetup = om.createObjectNode()
                 ((ObjectNode)siteConfig).set("siteConfig", siteSetup)
@@ -106,13 +110,15 @@ class XnatInteraction {
         }
 
         if (siteConfig.has('pipelines')) {
-            for (TextNode pipeline in siteConfig.pipelines) {
-                String pipelineName = pipeline.asText()
-                JsonNode pipelineYaml = getYaml("pipelines/${pipelineName}.yaml")
+            for (Map.Entry<String, JsonNode> pipeline in siteConfig.pipelines.fields()) {
+                String pipelineName = pipeline.key
+                JsonNode pipelineYaml = YamlUtils.getYaml("pipelines/${pipelineName}.yaml")
+                Map bodyContent = ['eventSubmit_doAdd': 'Add', 'pipe:pipelineDetails.path': pipelineYaml.pipeline_path.asText()]
+                bodyContent.putAll(YamlUtils.jsonToStringMap(pipeline.value))
 
                 restClient.request(POST) { req ->
                     uri.path = '/app/action/ManagePipeline'
-                    send URLENC, ['eventSubmit_doAdd': 'Add', 'pipe:pipelineDetails.path': pipelineYaml.pipeline_path]
+                    send URLENC, bodyContent
 
                     response.success = { resp, reader ->
                         assert resp.statusLine.getStatusCode() == 200
@@ -132,15 +138,15 @@ class XnatInteraction {
         for (project in projects) {
             File metadata = new File("data/${project}_metadata.yaml")
             if (metadata.exists()) {
-                projectMetadata << getYaml("data/${project}_metadata.yaml");
+                projectMetadata << YamlUtils.getYaml("data/${project}_metadata.yaml");
             } else {
-                println("${project} project has no metadata.yaml file. Skipping data...")
+                println "${project} project has no metadata.yaml file. Skipping data..."
             }
         }
 
         createUsers(projectMetadata)
         createInvestigators(projectMetadata)
-        createProjects(projectMetadata)
+        projectManager.createProjects(projectMetadata)
         subjectManager.createSubjects(projectMetadata)
         sessionManager.createSessions(projectMetadata)
         sessionManager.createSecondarySessions(projectMetadata)
@@ -180,8 +186,7 @@ class XnatInteraction {
             uri.path = "/xapi/investigators"
         }
 
-        def alreadyExist = [] // investigators specified that already exist in XNAT
-        def requiredInvs = [] // investigators specified that need to be created
+        Set<JsonNode> requiredInvs = [] // investigators specified that need to be created
         for (JsonNode project in projectData) {
             def projectInvs = []
             if (project.has('pi')) {
@@ -194,14 +199,10 @@ class XnatInteraction {
             }
 
             for (JsonNode inv in projectInvs) {
-                if (!listContainsInvestigator(alreadyExist, inv) && !listContainsInvestigator(requiredInvs, inv)) { // if we haven't parsed this investigator before (and sorted into needing to be created or not)...
-                    (listContainsInvestigator(allInvestigators as List, inv) ? alreadyExist : requiredInvs) << inv // Sort it into a bin (needs to be created or no)
-                }
+                if (!listContainsInvestigator(allInvestigators as List, inv)) requiredInvs << inv
             }
         }
-        for (investigator in alreadyExist) {
-            println "XNAT project investigator ${investigator} already exists..."
-        }
+
         for (investigator in requiredInvs) {
             println "Creating XNAT project investigator ${investigator}..."
             restClient.request(POST, JSON) { req ->
@@ -216,141 +217,6 @@ class XnatInteraction {
 
     static boolean listContainsInvestigator(List investigators, JsonNode investigator) {
         return investigators.any{it.firstname == investigator.firstname.asText() && it.lastname == investigator.lastname.asText()}
-    }
-
-    void createProjects(List<JsonNode> projects) {
-        for (JsonNode projectData in projects) {
-            String id = projectData.id.asText()
-            restClient.request(PUT) { req ->
-                uri.path = "/data/projects/${id}"
-                Map params = [:]
-                if (projectData.has('title')) params.put('name', projectData.title.asText())
-                if (projectData.has('runningTitle')) params.put('secondary_ID', projectData.runningTitle.asText())
-                YamlUtils.addData(['description', 'keywords', 'accessibility'] as String[], projectData, params)
-
-                if (projectData.has('pi')) {
-                    params.put('xnat:projectData/pi_xnat_investigatordata_id', getInvestigatorId(projectData.pi as JsonNode))
-                }
-
-                if (projectData.has('investigators')) {
-                    def invs = projectData.investigators
-                    for (int i in 1..invs.size()) {
-                        params.put("xnat:projectData/investigators/investigator[${i}]/xnat_investigatordata_id", getInvestigatorId(invs.get(i - 1) as JsonNode))
-                    }
-                }
-                uri.query = params
-
-                response.success = { resp, reader ->
-                    println "${id} project successfully created"
-                }
-
-                response.failure = { resp ->
-                    println "Failed to create project ${id} due to ${resp.statusLine}."
-                }
-            }
-
-            if (projectData.has('users')) {
-                JsonNode users = projectData.users
-                for (user in users.path('owners')) {
-                    addUserToGroup(user.asText() as String, "${id}_owner")
-                }
-                for (user in users.path('members')) {
-                    addUserToGroup(user.asText() as String, "${id}_member")
-                }
-                for (user in users.path('collaborators')) {
-                    addUserToGroup(user.asText() as String, "${id}_collaborator")
-                }
-            }
-
-            if (projectData.has('anon')) {
-                restClient.request(PUT, TEXT) {
-                    uri.path = "/xapi/anonymize/projects/${id}"
-                    body = getAnonScript(projectData.anon as JsonNode)
-
-                    response.success = { resp ->
-                        assert resp.statusLine.statusCode == 200
-                        println "PUT anonymization script to project ${id}..."
-                    }
-
-                    response.failure = { resp ->
-                        println "Couldn't PUT anonymization script to project ${id} due to ${resp.statusLine}"
-                    }
-                }
-
-                restClient.request(PUT) {
-                    uri.path = "/xapi/anonymize/projects/${id}/enabled"
-                    uri.query = ['enable': 'true']
-                    send(JSON, "") // It wants JSON but returns text
-
-                    response.success = { resp ->
-                        assert resp.statusLine.statusCode == 200
-                        println "Enabled anonymization script on project ${id}..."
-                    }
-
-                    response.failure = { resp ->
-                        println "Couldn't enable anonymization script on project ${id} due to ${resp.statusLine}"
-                    }
-                }
-            }
-
-            if (projectData.has('pipelines')) {
-                for (Map.Entry<String, JsonNode> pipelineEntry in projectData.pipelines.fields()) {
-                    String pipeline = pipelineEntry.key
-                    ObjectNode pipelineConfig = getYaml("pipelines/${pipeline}.yaml") as ObjectNode
-                    pipelineConfig.put('project', id)
-                    if (pipelineEntry.value instanceof ObjectNode) pipelineConfig.setAll(pipelineEntry.value as ObjectNode) // Allow project to overwrite settings
-                    restClient.request(POST) {
-                        uri.path = '/app/action/ManagePipeline'
-                        uri.query = YamlUtils.jsonToStringMap(pipelineConfig)
-
-                        response.success = { resp ->
-                            println "Pipeline ${pipeline} added to project ${id}..."
-                        }
-
-                        response.failure = { resp ->
-                            println "Pipeline ${pipeline} could not be added to project ${id} due to ${resp.statusLine}..."
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    int getInvestigatorId(JsonNode investigator) {
-        def inv = fullListofInvestigators.find{it.firstname == investigator.firstname.asText() && it.lastname == investigator.lastname.asText()}
-        return inv.xnatInvestigatordataId
-    }
-
-    void addUserToGroup(String user, String group) {
-        restClient.request(PUT) { req ->
-            uri.path = "/xapi/users/${user}/groups/${group}"
-        }
-    }
-
-    String getAnonScript(JsonNode anon) {
-        String scriptContents = ""
-        if (anon.has('file')) scriptContents = new File(anon.file.asText() as String).text
-        else if (anon.has('url')) {
-            restClient.request(GET, TEXT) {
-                uri = anon.url.asText()
-                response.success = { resp, reader ->
-                    assert resp.statusLine.statusCode == 200
-                    println "Anon script found at URL: ${anon.url}"
-                    scriptContents = reader.text
-                }
-
-                response.failure = { resp ->
-                    println "Anon script could not be retrieved from ${anon.url} due to ${resp.statusLine}"
-                }
-            }
-        } else {
-            println "Config YAML has 'anon' section, but neither file source nor URL source is specified for script."
-        }
-        return scriptContents
-    }
-
-    JsonNode getYaml(String filePath) {
-        yamlObjectMapper.readTree(new File(filePath))
     }
 
     static FileEntity encodeZipFile(Object data ) throws UnsupportedEncodingException {

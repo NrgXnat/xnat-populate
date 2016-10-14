@@ -5,6 +5,7 @@
         @Grab(group='org.codehaus.groovy.modules.http-builder', module='http-builder', version='0.7.1'),
         @Grab(group='org.nrg', module='framework', version='1.7.0', transitive = false),
         @Grab(group='org.apache.httpcomponents', module='httpclient', version='4.2.5'),
+        @Grab(group='org.apache.httpcomponents', module='httpmime', version='4.2.5'),
         @Grab(group='com.fasterxml.jackson.core', module='jackson-annotations', version='2.6.5'),
         @Grab(group='com.fasterxml.jackson.core', module='jackson-databind', version='2.6.5'),
         @Grab(group='com.fasterxml.jackson.dataformat', module='jackson-dataformat-yaml', version='2.6.5'),

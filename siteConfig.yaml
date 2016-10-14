@@ -3,4 +3,5 @@ siteConfig :
     siteDescriptionType : Text
     enableCsrfToken : false
     enableSitewideAnonymizationScript : false
-pipelines : [DicomToNifti]
+pipelines :
+    DicomToNifti :

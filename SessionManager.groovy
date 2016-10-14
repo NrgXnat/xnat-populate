@@ -4,27 +4,30 @@ import groovyx.net.http.HTTPBuilder
 
 import static groovyx.net.http.Method.*
 
-class SessionManager {
-    private final HTTPBuilder restClient
+class SessionManager extends XnatObjectManager {
     private final SubjectManager subjectManager
+    private final ScanManager scanManager
 
-    public SessionManager(HTTPBuilder restClient) {
-        this.restClient = restClient
-        subjectManager = new SubjectManager(restClient)
+    public SessionManager(HTTPBuilder restClient, Scope scope) {
+        super(restClient, scope)
+        subjectManager = new SubjectManager(restClient, scope)
+        scanManager = new ScanManager(restClient, scope)
     }
 
     void createSessions(List<JsonNode> projects) {
         for (JsonNode projectData in projects) {
+            scope.setProject(projectData.id)
             if (projectData.has('subjects')) {
-                handleSessions(projectData.id.asText(), projectData.subjects)
+                handleSessions(projectData.subjects)
             }
         }
     }
 
     void createSecondarySessions(List<JsonNode> projects) {
         for (JsonNode project in projects) {
+            scope.setProject(project.id)
             if (project.has('secondarySubjects')) {
-                handleSessions(project.id.asText(), project.secondarySubjects)
+                handleSessions(project.secondarySubjects)
             } else {
                 println "Project ${project.id} has no secondary subjects requiring sessions. Skipping..."
             }
@@ -33,6 +36,7 @@ class SessionManager {
 
     void shareSessions(List<JsonNode> projects) {
         for (JsonNode project in projects) {
+            scope.setProject(project.id)
             List<Map.Entry<String, JsonNode>> allSubjects = project.path('subjects').fields().findAll{true} + project.path('secondarySubjects').fields.findAll{true}
             if (allSubjects.size() > 0) {
                 for (Map.Entry<String, JsonNode> subjectMapEntry in allSubjects) {
@@ -62,26 +66,59 @@ class SessionManager {
         }
     }
 
-    void handleSessions(String project, JsonNode subjectsNode) {
+    void handleSessions(JsonNode subjectsNode) {
+        String project = scope.project
         subjectsNode.fields().each {
             String subjectLabel = it.key
+            scope.setSubject(subjectLabel)
             JsonNode subject = it.value
 
             if (subject.has('sessions')) {
                 for (TextNode session in subject.sessions) {
-                    uploadSession(project, session.asText())
+                    uploadSession(session.asText())
                 }
             }
             if (subject.has('complexSessions')) {
                 for (Map.Entry<String, JsonNode> entry in subject.complexSessions.fields()) {
-                    uploadSession(project, entry.key)
-                    runPipelines(project, subjectLabel, entry.key, entry.value)
+                    String sessionLabel = entry.key
+                    scope.setSession(sessionLabel)
+
+                    if (entry.value.has('src') && entry.value.src.asText() == 'empty') {
+                        createEmptySession(entry)
+                    } else {
+                        uploadSession(sessionLabel)
+                    }
+
+                    resourceManager.uploadResources(entry.value)
+
+                    if (entry.value.has('scans')) {
+                        for (Map.Entry<String, JsonNode> scanEntry in entry.value.scans.fields()) {
+                            scanManager.handleScan(scanEntry.key, scanEntry.value)
+                        }
+                    }
+                    runPipelines(entry.value)
                 }
             }
         }
     }
 
-    void uploadSession(String project, String session) {
+    void createEmptySession(Map.Entry<String, JsonNode> session) {
+        restClient.request(PUT) {
+            uri.path = "/data/projects/${scope.project}/subjects/${scope.subject}/experiments/${session.key}"
+            uri.query = ['xsiType': session.value.xsiType.asText()]
+
+            response.success = { resp ->
+                println "Empty session ${session.key} put to project ${scope.project}..."
+            }
+
+            response.failure = { resp ->
+                println "Could not put session ${session.key} to project ${scope.project} due to ${resp.statusLine}"
+            }
+        }
+    }
+
+    void uploadSession(String session) {
+        String project = scope.getProject()
         restClient.request(POST) { req ->
             File zip = new File("data/${project}/${session}.zip")
             uri.path = "/data/services/import"
@@ -111,25 +148,25 @@ class SessionManager {
         }
     }
 
-    void runPipelines(String project, String subject, String sessionLabel, JsonNode session) {
+    void runPipelines(JsonNode session) {
         if (!session.has('pipelines')) return
 
-        String subjectID = subjectManager.getSubjectID(project, subject)
-        String sessionID = getSessionID(project, sessionLabel)
+        String subjectID = subjectManager.getSubjectID(scope.project, scope.subject)
+        String sessionID = getSessionID(scope.project, scope.session)
 
         for (Map.Entry<String, JsonNode> pipelineEntry in session.pipelines.fields()) {
             restClient.request(POST) {
-                uri.path = "/data/projects/${project}/pipelines/${pipelineEntry.key}/experiments/${sessionLabel}"
-                def params = getDefaultPipelineParams(project, subjectID, sessionLabel, sessionID)
+                uri.path = "/data/projects/${scope.project}/pipelines/${pipelineEntry.key}/experiments/${scope.session}"
+                def params = getDefaultPipelineParams(scope.project, subjectID, scope.session, sessionID)
                 params.putAll(YamlUtils.jsonToStringMap(pipelineEntry.value))
                 uri.query = params
 
                 response.success = { resp ->
-                    println "Successfully launched pipeline ${pipelineEntry.key} for session ${sessionLabel}..."
+                    println "Successfully launched pipeline ${pipelineEntry.key} for session ${scope.session}..."
                 }
 
                 response.failure = { resp ->
-                    println "Could not launch pipeline ${pipelineEntry.key} for session ${sessionLabel} due to ${resp.statusLine}"
+                    println "Could not launch pipeline ${pipelineEntry.key} for session ${scope.session} due to ${resp.statusLine}"
                 }
             }
         }

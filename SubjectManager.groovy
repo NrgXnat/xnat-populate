@@ -3,39 +3,43 @@ import groovyx.net.http.HTTPBuilder
 import static groovyx.net.http.ContentType.*
 import static groovyx.net.http.Method.*
 
-class SubjectManager {
-    private final HTTPBuilder restClient
+class SubjectManager extends XnatObjectManager {
 
-    public SubjectManager(HTTPBuilder restClient) {
-        this.restClient = restClient
+    public SubjectManager(HTTPBuilder restClient, Scope scope) {
+        super(restClient, scope)
     }
 
     void createSubjects(List<JsonNode> projects) {
         for (JsonNode projectData in projects) {
+            scope.setProject(projectData.id)
             if (projectData.has('subjects')) {
                 for (Map.Entry<String, JsonNode> entry in projectData.subjects.fields()) {
                     JsonNode subject = entry.value
+                    String subjectLabel = entry.key
+                    scope.setSubject(subjectLabel)
                     restClient.request(PUT) { req ->
-                        uri.path = "/data/projects/${projectData.id.asText()}/subjects/${entry.key}"
+                        uri.path = "/data/projects/${projectData.id.asText()}/subjects/${subjectLabel}"
                         Map params = [:]
                         YamlUtils.addData(['gender', 'yob', 'handedness', 'education', 'race', 'ethnicity', 'height', 'weight', 'src'] as String[], subject, params)
                         uri.query = params
 
                         response.success = { resp, reader ->
-                            println "${entry.key} subject successfully created"
+                            println "${subjectLabel} subject successfully created"
                         }
 
                         response.failure = { resp ->
-                            println "Failed to create subject ${entry.key} due to ${resp.statusLine}."
+                            println "Failed to create subject ${subjectLabel} due to ${resp.statusLine}."
                         }
                     }
 
+                    resourceManager.uploadResources(subject)
+
                     if (subject.has('share')) {
                         for (Map.Entry<String, JsonNode> share in subject.share.fields()) {
-                            String label = share.value.path('label').asText() ?: entry.key
-                            println "Setting share of subject ${entry.key} to project ${share.key} as ${label}..."
+                            String label = share.value.path('label').asText() ?: subjectLabel
+                            println "Setting share of subject ${subjectLabel} to project ${share.key} as ${label}..."
                             restClient.request(PUT) { req ->
-                                uri.path = "/data/projects/${projectData.id.asText()}/subjects/${entry.key}/projects/${share.key}"
+                                uri.path = "/data/projects/${projectData.id.asText()}/subjects/${subjectLabel}/projects/${share.key}"
                                 uri.query = ['event_reason': 'shared', 'label': "${label}"]
                             }
                         }
