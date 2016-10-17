@@ -15,6 +15,7 @@ Nifti_Proc
 OT_Arc_001
 PETCT_X9
 SPEC_OP_OPT
+Text_Detect
 UXE
 UXE_London
 UXE_NYC
