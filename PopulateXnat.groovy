@@ -29,6 +29,7 @@ cli.with {
     r(longOpt: 'refresh-data', 'Delete contents of ./data to grab all new data and metadata YAML', required: false)
     y(longOpt: 'refresh-yaml', 'Delete all YAML files in ./data and download new ones.', required: false)
     g(longOpt: 'config', 'YAML file to specify site config properties', args: 1, required: false)
+    k(longOpt: 'insecure', 'Ignore SSL errors for dev/test environments.', required: false)
 }
 def params = cli.parse(args)
 if (!params) return
@@ -37,7 +38,7 @@ DataManager dataManager = new DataManager(params.r, params.y, new File(params.da
 dataManager.clean()
 dataManager.downloadData()
 
-XnatInteraction xnat = new XnatInteraction(params.u, params.p, params.url, new File(params.data as String))
+XnatInteraction xnat = new XnatInteraction(params.u, params.p, params.url, new File(params.data as String), params.k)
 xnat.initialize()
 if (params.config) xnat.configureXnat(params.config)
 if (params.clean) xnat.fresh()

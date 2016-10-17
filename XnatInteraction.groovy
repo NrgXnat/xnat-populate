@@ -16,8 +16,9 @@ class XnatInteraction {
     private final ScanManager scanManager
     private final Scope scope
 
-    XnatInteraction(String username, String password, String url, File data) {
+    XnatInteraction(String username, String password, String url, File data, boolean insecure) {
         restClient = new HTTPBuilder( url )
+        if (insecure) restClient.ignoreSSLIssues()
         restClient.auth.basic(username, password)
         restClient.encoder.'application/zip' = this.&encodeZipFile
         restClient.parser.'text/uri-list' = restClient.parser.'text/plain'
