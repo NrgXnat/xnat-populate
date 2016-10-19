@@ -101,11 +101,11 @@ class ProjectManager extends XnatObjectManager {
                     ObjectNode pipelineConfig = YamlUtils.getYaml("pipelines/${pipeline}.yaml") as ObjectNode
                     pipelineConfig.put('project', id)
                     if (pipelineEntry.value instanceof ObjectNode) pipelineConfig.setAll(pipelineEntry.value as ObjectNode) // Allow project to overwrite settings
-                    if (siteConfig) {
-                        if (siteConfig.has('pipelines') && siteConfig.pipelines.has('pipe:pipelineDetails.path')) {
-                            def path = siteConfig.pipelines.path('pipe:pipelineDetails.path')
-                            pipelineConfig.put('arc:project_descendant_pipeline.location', path as String)
-                            pipelineConfig.put('pipeline_path', path as String)
+                    if (siteConfig != null) {
+                        if (siteConfig.path('pipelines').path(pipeline).has('pipe:pipelineDetails.path')) {
+                            String path = siteConfig.pipelines.path(pipeline).path('pipe:pipelineDetails.path').asText()
+                            pipelineConfig.put('arc:project_descendant_pipeline.location', path)
+                            pipelineConfig.put('pipeline_path', path)
                         }
                     }
                     restClient.request(POST) {

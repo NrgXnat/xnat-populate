@@ -6,7 +6,7 @@ import com.fasterxml.jackson.databind.node.*
 import org.apache.http.entity.FileEntity
 
 class XnatInteraction {
-    private JsonNode siteSettings = null
+    private JsonNode siteConfig = null
     private final HTTPBuilder restClient
     private final String[] projects
     private final ObjectMapper om = new ObjectMapper()
@@ -25,11 +25,11 @@ class XnatInteraction {
         restClient.parser.'text/uri-list' = restClient.parser.'text/plain'
         projects = data.readLines()
         scope = new Scope()
-        projectManager = new ProjectManager(restClient, scope, siteSettings)
+        if (siteYaml) siteConfig = YamlUtils.getYaml(siteYaml)
+        projectManager = new ProjectManager(restClient, scope, siteConfig)
         subjectManager = new SubjectManager(restClient, scope)
         sessionManager = new SessionManager(restClient, scope)
         scanManager = new ScanManager(restClient, scope)
-        if (siteYaml) siteSettings = YamlUtils.getYaml(siteYaml)
     }
 
     void initialize() {
@@ -85,7 +85,7 @@ class XnatInteraction {
     }
 
     void configureXnat() {
-        if (!siteSettings) return
+        if (siteConfig == null) return
         if (siteConfig.has('anon')) {
             String scriptContents = YamlUtils.getAnonScript(siteConfig.anon as JsonNode)
             if (!siteConfig.has('siteConfig')) {
