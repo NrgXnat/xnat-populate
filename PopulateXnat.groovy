@@ -38,8 +38,8 @@ DataManager dataManager = new DataManager(params.r, params.y, new File(params.da
 dataManager.clean()
 dataManager.downloadData()
 
-XnatInteraction xnat = new XnatInteraction(params.u, params.p, params.url, new File(params.data as String), params.k)
+XnatInteraction xnat = new XnatInteraction(params.u, params.p, params.url, new File(params.data as String), params.k, params.config)
 xnat.initialize()
-if (params.config) xnat.configureXnat(params.config)
+xnat.configureXnat()
 if (params.clean) xnat.fresh()
 xnat.postData()

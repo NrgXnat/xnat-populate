@@ -8,9 +8,11 @@ import static groovyx.net.http.Method.*
 class ProjectManager extends XnatObjectManager {
 
     private List fullListofInvestigators
+    private JsonNode siteConfig
 
-    public ProjectManager(HTTPBuilder restClient, Scope scope) {
+    public ProjectManager(HTTPBuilder restClient, Scope scope, JsonNode siteConfig) {
         super(restClient, scope)
+        this.siteConfig = siteConfig
     }
 
     void createProjects(List<JsonNode> projects) {
@@ -99,6 +101,13 @@ class ProjectManager extends XnatObjectManager {
                     ObjectNode pipelineConfig = YamlUtils.getYaml("pipelines/${pipeline}.yaml") as ObjectNode
                     pipelineConfig.put('project', id)
                     if (pipelineEntry.value instanceof ObjectNode) pipelineConfig.setAll(pipelineEntry.value as ObjectNode) // Allow project to overwrite settings
+                    if (siteConfig) {
+                        if (siteConfig.has('pipelines') && siteConfig.pipelines.has('pipe:pipelineDetails.path')) {
+                            def path = siteConfig.pipelines.path('pipe:pipelineDetails.path')
+                            pipelineConfig.put('arc:project_descendant_pipeline.location', path as String)
+                            pipelineConfig.put('pipeline_path', path as String)
+                        }
+                    }
                     restClient.request(POST) {
                         uri.path = '/app/action/ManagePipeline'
                         uri.query = YamlUtils.jsonToStringMap(pipelineConfig)

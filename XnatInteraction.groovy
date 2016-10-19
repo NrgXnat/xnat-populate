@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.node.*
 import org.apache.http.entity.FileEntity
 
 class XnatInteraction {
+    private JsonNode siteSettings = null
     private final HTTPBuilder restClient
     private final String[] projects
     private final ObjectMapper om = new ObjectMapper()
@@ -16,7 +17,7 @@ class XnatInteraction {
     private final ScanManager scanManager
     private final Scope scope
 
-    XnatInteraction(String username, String password, String url, File data, boolean insecure) {
+    XnatInteraction(String username, String password, String url, File data, boolean insecure, String siteYaml) {
         restClient = new HTTPBuilder( url )
         if (insecure) restClient.ignoreSSLIssues()
         restClient.auth.basic(username, password)
@@ -24,10 +25,11 @@ class XnatInteraction {
         restClient.parser.'text/uri-list' = restClient.parser.'text/plain'
         projects = data.readLines()
         scope = new Scope()
-        projectManager = new ProjectManager(restClient, scope)
+        projectManager = new ProjectManager(restClient, scope, siteSettings)
         subjectManager = new SubjectManager(restClient, scope)
         sessionManager = new SessionManager(restClient, scope)
         scanManager = new ScanManager(restClient, scope)
+        if (siteYaml) siteSettings = YamlUtils.getYaml(siteYaml)
     }
 
     void initialize() {
@@ -82,9 +84,8 @@ class XnatInteraction {
         }
     }
 
-    void configureXnat(String siteYaml) {
-        JsonNode siteConfig = YamlUtils.getYaml(siteYaml)
-
+    void configureXnat() {
+        if (!siteSettings) return
         if (siteConfig.has('anon')) {
             String scriptContents = YamlUtils.getAnonScript(siteConfig.anon as JsonNode)
             if (!siteConfig.has('siteConfig')) {
