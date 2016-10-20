@@ -1,0 +1,16 @@
+id : UXE
+runningTitle : UXE Umbrella Project
+title : UXE Umbrella Data Aggregation Project
+keywords : UXE umbrella aggregate
+description : This collection contains data collected for the multisite UXE study. Subjects and experiments are shared into this central project from the various site projects. 
+users :
+    owners : [owner]
+    members : [member]
+    collaborators : [collaborator]
+pi :
+    title : Dr
+    firstname : Dan
+    lastname : Marcus
+resources :
+    about :
+        files : ["../../XNAT_Populate_Cheat_Sheet.docx"]

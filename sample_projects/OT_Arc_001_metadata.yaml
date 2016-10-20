@@ -1,0 +1,28 @@
+id : OT_Arc_001
+runningTitle : Other Modality Archive
+title : Other DICOM Modality Archive
+keywords : Other OT Archive
+description : This project contains various other modality DICOM sessions that may be used in their projects by investigators in the system.
+accessibility : public
+subjects :
+    a7 :
+        gender : Female
+        handedness : right
+        sessions : [a7_OT1]
+    MONO2 :
+        yob : 1955
+        gender : Female
+        handedness : left
+        sessions : [MONO2_OT_COLON, MONO2_OT_HIP]
+    face :
+        gender : Male
+        yob : 1958
+        handedness : left
+        sessions : [face_OT]
+users :
+    owners : [owner]
+    members : [member]
+    collaborators : [collaborator]
+resources :
+    about :
+        files : ["../../XNAT_Populate_Cheat_Sheet.docx"]

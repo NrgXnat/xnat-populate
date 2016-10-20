@@ -1,0 +1,50 @@
+id : BMN_Pilot
+runningTitle : BMN Pilot Project
+title : Breast MRI NACT Pilot Project
+keywords : Breast MRI NACT neoadjuvant chemotherapy cancer
+description : This collection contains longitudinal DCE MRI studies of patients undergoing neoadjuvant chemotherapy (NACT) for invasive breast cancer. 
+subjects :
+    01_Breast-MRI-NACT-Pilot :
+        yob : 1946
+        gender : Female
+        src : TCIA
+        handedness : right
+        weight : 160
+        height : 68
+        sessions : [UCSF-BR-01_v00, UCSF-BR-01_v01, UCSF-BR-01_v02]
+    09_Breast-MRI-NACT-Pilot :
+        yob : 1936
+        gender : Female
+        src : TCIA
+        handedness : right
+        weight : 132
+        height : 64
+        sessions : [UCSF-BR-09_v00, UCSF-BR-09_v01]
+    19_Breast-MRI-NACT-Pilot :
+        yob : 1935
+        gender : Female
+        src : TCIA
+        handedness : left
+        weight : 130
+        height : 65
+        sessions : [UCSF-BR-19_v00, UCSF-BR-19_v01, UCSF-BR-19_v02, UCSF-BR-19_v03]
+    67_Breast-MRI-NACT-Pilot :
+        yob : 1940
+        gender : Female
+        src : TCIA
+        handedness : right
+        weight : 119
+        height : 60
+        sessions : [UCSF-BR-67_v01]
+users :
+    owners : [owner]
+    members : [member]
+    collaborators : [collaborator]
+pi :
+    title : Dr
+    firstname : Dan
+    lastname : Marcus
+investigators : [{firstname : Jens, lastname : Aasgaard}, {firstname : Arthur, lastname : Compton}]
+resources :
+    about :
+        files : ["../../XNAT_Populate_Cheat_Sheet.docx"]

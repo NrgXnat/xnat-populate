@@ -1,0 +1,61 @@
+id : UXE_NYC
+runningTitle : UXE New York Project
+title : UXE New York Site Data Collection Project
+keywords : UXE site collection
+description : This collection contains data collected at the New York site of the multisite UXE study. 
+subjects :
+    Subj_007 :
+        gender : Male
+        yob : 1960
+        education : 20
+        share :
+            UXE :
+                label : UXE_NYC_001
+        complexSessions :
+            0000007 :
+                share :
+                    UXE : UXE_NYC_001_MR
+    Subj_013 :
+        gender : Female
+        yob : 1915
+        education : 16
+        share :
+            UXE :
+                label : UXE_NYC_002
+        complexSessions :
+            0000013 :
+                share :
+                    UXE : UXE_NYC_002_MR
+    Subj_025 :
+        gender : Male
+        yob : 1990
+        education : 16
+        share :
+            UXE :
+                label : UXE_NYC_003
+        complexSessions :
+            0000025 :
+                share :
+                    UXE : UXE_NYC_003_MR
+    Subj_028 :
+        gender : Male
+        yob : 1967
+        education : 12
+        share :
+            UXE :
+                label : UXE_NYC_004
+        complexSessions :
+            0000028 :
+                share :
+                    UXE : UXE_NYC_004_MR
+users :
+    owners : [owner]
+    members : [member]
+    collaborators : [collaborator]
+pi :
+    title : Mr
+    firstname : Charlie
+    lastname : Moore
+resources :
+    about :
+        files : ["../../XNAT_Populate_Cheat_Sheet.docx"]

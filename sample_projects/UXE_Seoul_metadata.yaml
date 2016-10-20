@@ -1,0 +1,50 @@
+id : UXE_Seoul
+runningTitle : UXE Seoul Project
+title : UXE Seoul Site Data Collection Project
+keywords : UXE site collection
+description : This collection contains data collected at the Seoul, South Korea site of the multisite UXE study. 
+subjects :
+    Subj_020 :
+        gender : Male
+        yob : 1970
+        education : 20
+        share :
+            UXE :
+                label : UXE_Seoul_001
+        complexSessions :
+            0000020 :
+                share :
+                    UXE : UXE_Seoul_001_MR
+    Subj_031 :
+        gender : Female
+        yob : 1925
+        education : 12
+        share :
+            UXE :
+                label : UXE_Seoul_002
+        complexSessions :
+            0000031 :
+                share :
+                    UXE : UXE_Seoul_002_MR
+    Subj_032 :
+        gender : Male
+        yob : 1950
+        education : 16
+        share :
+            UXE :
+                label : UXE_Seoul_003
+        complexSessions :
+            0000032 :
+                share :
+                    UXE : UXE_Seoul_003_MR
+users :
+    owners : [owner]
+    members : [member]
+    collaborators : [collaborator]
+pi :
+    title : Mr
+    firstname : Yo-hwan
+    lastname : Lim
+resources :
+    about :
+        files : ["../../XNAT_Populate_Cheat_Sheet.docx"]

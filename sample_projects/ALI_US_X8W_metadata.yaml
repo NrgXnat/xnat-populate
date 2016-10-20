@@ -1,0 +1,34 @@
+title : ALI Technologies Scanner Consistency Metaproject
+runningTitle : ALI US Scanner Project
+id : ALI_US_X8W
+description : This is a meta-project to study the differences in the ultrasound images produced by ALI scanners from session to session.
+keywords : ALI Technologies Scanner consistency
+subjects :
+    SD7D6 :
+        gender : Male
+        yob : 1920
+        handedness : right
+        education : 12
+        race : Caucasian
+        height : 70
+        weight : 200
+        sessions : [SD7D6_US1, SD7D6_US2]
+    8DJEJE33 :
+        gender : Female
+        yob : 1955
+        handedness : left
+        height : 60
+        weight : 140
+        sessions : [8DJEJE33_US1, 8DJEJE33_US2]
+    SIDJDD :
+        yob : 1980
+        height : 72
+        weight : 250
+        sessions : [SIDJDD_US1, SIDJDD_US2]
+users :
+    owners : [owner]
+    members : [member]
+    collaborators : [collaborator]
+resources :
+    about :
+        files : ["../../XNAT_Populate_Cheat_Sheet.docx"]

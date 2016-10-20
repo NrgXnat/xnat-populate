@@ -1,0 +1,30 @@
+id : Fruit_Struct
+runningTitle : Fruit/Vegetable Structure
+title : Fruit and Vegetable Internal Structure (MRI) study
+keywords : MRI MR Fruit Vegetable Structure
+description : This project contains MRI imaging data of various fruits and vegetables to study their internal structure before being exposed to sunlight.
+subjects :
+    Artichoke :
+        sessions : [Artichoke_MR1]
+    Bell_Pepper :
+        sessions : [Bell_Pepper_MR1]
+    Corn :
+        sessions : [Corn_MR1]
+    Cucumber :
+        sessions : [Cucumber_MR1]
+    Dragon_Fruit :
+        sessions : [Dragon_Fruit_MR1]
+    Tomato :
+        sessions : [Tomato_MR1]
+    Watermelon :
+        sessions : [Watermelon_MR1]
+users :
+    owners : [owner]
+    members : [member]
+    collaborators : [collaborator]
+pi :
+    firstname : Plum
+    lastname : Honeycombe
+resources :
+    about :
+        files : ["../../XNAT_Populate_Cheat_Sheet.docx"]

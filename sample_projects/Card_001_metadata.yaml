@@ -1,0 +1,26 @@
+id : Card_001
+runningTitle : Cardiac Study 001
+title : Initial Cardiac Data Study
+keywords : Cardiac heart NM
+description : Card_001 centralizes the new data coming off the dedicated cardiac-focused scanner.
+subjects :
+    card_x_001 :
+        yob : 1985
+        gender : Male
+        handedness : right
+        weight : 160
+        sessions : [card_x_001_MR]
+    NM_Card :
+        yob : 1970
+        gender : Female
+        handedness : right
+        weight : 132
+        height : 64
+        sessions : [NM_Card_NM1]
+users :
+    owners : [owner]
+    members : [member]
+    collaborators : [collaborator]
+resources :
+    about :
+        files : ["../../XNAT_Populate_Cheat_Sheet.docx"]

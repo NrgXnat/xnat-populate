@@ -1,5 +1,7 @@
 import org.apache.commons.net.ftp.*
 
+import java.nio.file.Files
+
 class DataManager {
     private final boolean refreshData
     private final boolean refreshYaml
@@ -39,8 +41,13 @@ class DataManager {
                 requiredData << project
             }
 
-            if (new File("data/${project}_metadata.yaml").exists()) {
+            String dataPath = "data/${project}_metadata.yaml"
+            String samplePath = "sample_projects/${project}_metadata.yaml"
+            if (new File(dataPath).exists()) {
                 println "Metadata.yaml for ${project} has already been downloaded. No need to download it again..."
+            } else if (new File(samplePath).exists()){
+                println "Metadata.yaml for ${project} found in sample_projects. Copying it over to data for use..."
+                Files.copy(new File(samplePath).toPath(), new File(dataPath).toPath())
             } else {
                 requiredYaml << project
             }

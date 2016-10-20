@@ -1,0 +1,254 @@
+id : Text_Detect
+runningTitle : Text Detection
+title : Text Detection Demo Project
+description : Demo project for the text detection pipeline
+keywords : Demo Text Detection Machine Learning
+subjects :
+    Patient_0:
+        sessions: [Patient_0]
+    Patient_1:
+        sessions: [Patient_1]
+    Patient_2:
+        sessions: [Patient_2]
+    Patient_3:
+        sessions: [Patient_3]
+    Patient_4:
+        sessions: [Patient_4]
+    Patient_5:
+        sessions: [Patient_5]
+    Patient_6:
+        sessions: [Patient_6]
+    Patient_7:
+        sessions: [Patient_7]
+    Patient_8:
+        sessions: [Patient_8]
+    Patient_9:
+        sessions: [Patient_9]
+    Patient_10:
+        sessions: [Patient_10]
+    Patient_11:
+        sessions: [Patient_11]
+    Patient_12:
+        sessions: [Patient_12]
+    Patient_13:
+        sessions: [Patient_13]
+    Patient_14:
+        sessions: [Patient_14]
+    Patient_15:
+        sessions: [Patient_15]
+    Patient_16:
+        sessions: [Patient_16]
+    Patient_17:
+        sessions: [Patient_17]
+    Patient_18:
+        sessions: [Patient_18]
+    #Patient_19:
+        #sessions: [Patient_19]
+    #Patient_20:
+        #sessions: [Patient_20]
+    #Patient_21:
+        #sessions: [Patient_21]
+    Patient_22:
+        sessions: [Patient_22]
+    Patient_23:
+        sessions: [Patient_23]
+    Patient_24:
+        sessions: [Patient_24]
+    Patient_25:
+        sessions: [Patient_25]
+    Patient_26:
+        sessions: [Patient_26]
+    Patient_27:
+        sessions: [Patient_27]
+    Patient_28:
+        sessions: [Patient_28]
+    Patient_29:
+        sessions: [Patient_29]
+    Patient_30:
+        sessions: [Patient_30]
+    Patient_31:
+        sessions: [Patient_31]
+    Patient_32:
+        sessions: [Patient_32]
+    Patient_33:
+        sessions: [Patient_33]
+    Patient_34:
+        sessions: [Patient_34]
+    Patient_35:
+        sessions: [Patient_35]
+    Patient_36:
+        sessions: [Patient_36]
+    Patient_37:
+        sessions: [Patient_37]
+    Patient_38:
+        sessions: [Patient_38]
+    Patient_39:
+        sessions: [Patient_39]
+    Patient_40:
+        sessions: [Patient_40]
+    Patient_41:
+        sessions: [Patient_41]
+    Patient_42:
+        sessions: [Patient_42]
+    Patient_43:
+        sessions: [Patient_43]
+    Patient_44:
+        sessions: [Patient_44]
+    Patient_45:
+        sessions: [Patient_45]
+    Patient_46:
+        sessions: [Patient_46]
+    Patient_47:
+        sessions: [Patient_47]
+    Patient_48:
+        sessions: [Patient_48]
+    Patient_49:
+        sessions: [Patient_49]
+    Patient_50:
+        sessions: [Patient_50]
+    Patient_51:
+        sessions: [Patient_51]
+    Patient_52:
+        sessions: [Patient_52]
+    Patient_53:
+        sessions: [Patient_53]
+    Patient_54:
+        sessions: [Patient_54]
+    Patient_55:
+        sessions: [Patient_55]
+    Patient_56:
+        sessions: [Patient_56]
+    Patient_57:
+        sessions: [Patient_57]
+    Patient_58:
+        sessions: [Patient_58]
+    Patient_59:
+        sessions: [Patient_59]
+    Patient_60:
+        sessions: [Patient_60]
+    #Patient_61:
+        #sessions: [Patient_61]
+    #Patient_62:
+        #sessions: [Patient_62]
+    #Patient_63:
+        #sessions: [Patient_63]
+    #Patient_64:
+        #sessions: [Patient_64]
+    #Patient_65:
+        #sessions: [Patient_65]
+    #Patient_66:
+        #sessions: [Patient_66]
+    #Patient_67:
+        #sessions: [Patient_67]
+    #Patient_68:
+        #sessions: [Patient_68]
+    Patient_69:
+        sessions: [Patient_69]
+    Patient_70:
+        sessions: [Patient_70]
+    Patient_71:
+        sessions: [Patient_71]
+    Patient_72:
+        sessions: [Patient_72]
+    Patient_73:
+        sessions: [Patient_73]
+    Patient_74:
+        sessions: [Patient_74]
+    Patient_75:
+        sessions: [Patient_75]
+    Patient_76:
+        sessions: [Patient_76]
+    Patient_77:
+        sessions: [Patient_77]
+    Patient_78:
+        sessions: [Patient_78]
+    Patient_79:
+        sessions: [Patient_79]
+    Patient_80:
+        sessions: [Patient_80]
+    Patient_81:
+        sessions: [Patient_81]
+    Patient_82:
+        sessions: [Patient_82]
+    Patient_83:
+        sessions: [Patient_83]
+    Patient_84:
+        sessions: [Patient_84]
+    Patient_85:
+        sessions: [Patient_85]
+    Patient_86:
+        sessions: [Patient_86]
+    Patient_87:
+        sessions: [Patient_87]
+    Patient_88:
+        sessions: [Patient_88]
+    Patient_89:
+        sessions: [Patient_89]
+    Patient_90:
+        sessions: [Patient_90]
+    Patient_91:
+        sessions: [Patient_91]
+    Patient_92:
+        sessions: [Patient_92]
+    Patient_93:
+        sessions: [Patient_93]
+    Patient_94:
+        sessions: [Patient_94]
+    Patient_95:
+        sessions: [Patient_95]
+    Patient_96:
+        sessions: [Patient_96]
+    Patient_97:
+        sessions: [Patient_97]
+    Patient_98:
+        sessions: [Patient_98]
+    Patient_99:
+        sessions: [Patient_99]
+    Patient_100:
+        sessions: [Patient_100]
+    Patient_101:
+        sessions: [Patient_101]
+    #Patient_102:
+        #sessions: [Patient_102]
+    Patient_103:
+        sessions: [Patient_103]
+    Patient_104:
+        sessions: [Patient_104]
+    Patient_105:
+        sessions: [Patient_105]
+    Patient_106:
+        sessions: [Patient_106]
+    Patient_107:
+        sessions: [Patient_107]
+    Patient_108:
+        sessions: [Patient_108]
+    Patient_109:
+        sessions: [Patient_109]
+    Patient_110:
+        sessions: [Patient_110]
+    Patient_111:
+        sessions: [Patient_111]
+    Patient_112:
+        sessions: [Patient_112]
+    Patient_113:
+        sessions: [Patient_113]
+    Patient_114:
+        sessions: [Patient_114]
+    Patient_115:
+        sessions: [Patient_115]
+    Patient_116:
+        sessions: [Patient_116]
+    Patient_117:
+        sessions: [Patient_117]
+    Patient_118:
+        sessions: [Patient_118]
+    Patient_119:
+        sessions: [Patient_119]
+    Patient_120:
+        sessions: [Patient_120]
+    Patient_121:
+        sessions: [Patient_121]
+    Patient_122:
+        sessions: [Patient_122]
+    Patient_123:
+        sessions: [Patient_123]

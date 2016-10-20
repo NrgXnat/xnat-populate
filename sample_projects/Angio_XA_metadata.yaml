@@ -1,0 +1,16 @@
+id : Angio_XA
+runningTitle : Xray Angiogram Demo
+title : Xray Angiogram Demo Imaging Project
+keywords : XA Xray Angiogram
+subjects :
+    Rubo_DEMO :
+        yob : 1995
+        gender : Male
+        sessions : [556342B, D97258_11053]
+users :
+    owners : [owner]
+    members : [member]
+    collaborators : [collaborator]
+resources :
+    about :
+        files : ["../../XNAT_Populate_Cheat_Sheet.docx"]

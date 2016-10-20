@@ -1,0 +1,32 @@
+id : IHE_MESA_test
+runningTitle : IHE MESA Test Data
+title : IHE MESA Test Data
+keywords : Patient PACS
+description : This project contains various data to be used with the IHE MESA software package.
+subjects :
+    PAPAYA_P :
+        yob : 1946
+        gender : Male
+        education : 12
+        sessions : ['3540']
+    TANAKA_HANAKO :
+        yob : 1925
+        gender : Female
+        sessions : [FUJI00001]
+    KOBAYASHI_MOMOE :
+        yob : 1979
+        gender : Female
+        sessions : [FUJI00006]
+    OBSR_WITH_MEAS :
+        yob : 1986
+        gender : Female
+        sessions : [12345-HD11]
+    HD11 :
+        sessions : ['54321']
+users :
+    owners : [owner]
+    members : [member]
+    collaborators : [collaborator]
+resources :
+    about :
+        files : ["../../XNAT_Populate_Cheat_Sheet.docx"]

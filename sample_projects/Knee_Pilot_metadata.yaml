@@ -1,0 +1,14 @@
+id : Knee_Pilot
+subjects :
+    _I_15_O_Knee_1_cyst :
+        yob : 1979
+        gender : Male
+        education : 12
+        sessions : [Ingenia-436]
+users :
+    owners : [owner]
+    members : [member]
+    collaborators : [collaborator]
+resources :
+    about :
+        files : ["../../XNAT_Populate_Cheat_Sheet.docx"]

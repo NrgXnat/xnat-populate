@@ -1,0 +1,81 @@
+id : Nifti_Proc
+runningTitle : Nifti Processing Project
+title : Dicom to Nifti Conversion Project
+description : This project performs processing on DICOM sessions to generate Nifti files.
+keywords : Pipeline Processing DicomToNifti Nifti
+pipelines :
+    DicomToNifti :
+users :
+    owners : [owner]
+    members : [member]
+    collaborators : [collaborator]
+pi :
+    title : Mrs
+    firstname : Kim
+    lastname : Clijsters
+subjects :
+    GSU001 :
+        gender : Female
+        yob : 1926
+        handedness : Left
+        complexSessions:
+            GSU001_v00_mr :
+                pipelines :
+                    DicomToNifti :
+                        create_nii : "N"
+            GSU001_v00_pet :
+                pipelines :
+                    DicomToNifti :
+                        create_nii : "Y"
+            GSU001_v01_mr :
+                pipelines :
+                    DicomToNifti :
+                        create_nii : "N"
+    GSU002 :
+        gender : Male
+        yob : 1921
+        handedness : Right
+        sessions : [GSU002_v00_mr, GSU002_v00_pet, GSU002_v01_mr]
+    OUA001 :
+        gender : Female
+        yob : 1937
+        handedness : Ambidextrous
+        complexSessions :
+            OUA001_v00_mr :
+                pipelines :
+                    DicomToNifti :
+                        create_nii : "N"
+            OUA001_v01_mr :
+                pipelines :
+                    DicomToNifti :
+                        create_nii : "Y"
+    OUA002 :
+        gender : Female
+        yob : 1947
+        handedness : Left
+        sessions : [OUA002_v00_mr, OUA002_v01_mr]
+    UCV001 :
+        gender : Male
+        yob : 1921
+        handedness : Right
+        complexSessions :
+            UCV001_v00_mr :
+                pipelines :
+                    DicomToNifti :
+                        create_nii : "Y"
+            UCV001_v00_pet :
+                pipelines :
+                    DicomToNifti :
+                        create_nii : "N"
+            UCV001_v01_mr :
+                pipelines :
+                    DicomToNifti :
+                        create_nii : "Y"
+    UCV002 :
+        gender : Female
+        yob : 1947
+        handedness : Right
+        sessions : [UCV002_v00_mr, UCV002_v00_pet, UCV002_v01_mr]
+resources :
+    about :
+        files : ["../../XNAT_Populate_Cheat_Sheet.docx"]

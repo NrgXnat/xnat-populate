@@ -1,0 +1,94 @@
+id : chestQ3
+runningTitle : CT/CR/DX Chest Q3
+title : CT, CR, DX Chest Imaging from Q3
+keywords : CT CR Chest Q3
+description : This project contains CT, CR, and DX imaging data of both healthy patients, and those who developed lung cancer after smoking.
+subjects :
+    P1 :
+        yob : 1980
+        gender : Male
+        handedness : right
+        sessions : [P1]
+    LIDC-IDRI-0001 :
+        yob : 1970
+        gender : Female
+        handedness : right
+        weight : 160
+        height : 68
+        sessions : [LIDC-IDRI-0001_DX, LIDC-IDRI-0001_CT]
+    LIDC-IDRI-0002 :
+        yob : 1975
+        gender : Female
+        handedness : ambidextrous
+        weight : 120
+        height : 62
+        sessions : [LIDC-IDRI-0002_DX, LIDC-IDRI-0002_CT]
+    LIDC-IDRI-0003 :
+        yob : 1975
+        gender : Male
+        handedness : right
+        weight : 185
+        height : 72
+        sessions : [LIDC-IDRI-0003_DX]
+    LIDC-IDRI-0004 :
+        yob : 1950
+        gender : Female
+        handedness : left
+        sessions : [LIDC-IDRI-0004_CT, LIDC-IDRI-0004_CR]
+    LIDC-IDRI-0005 :
+        yob : 1990
+        gender : Female
+        handedness : right
+        weight : 160
+        height : 68
+        sessions : [LIDC-IDRI-0005]
+    LIDC-IDRI-0010 :
+        yob : 1935
+        gender : Male
+        handedness : left
+        weight : 115
+        height : 64
+        sessions : [LIDC-IDRI-0010]
+    LIDC-IDRI-0011 :
+        yob : 1980
+        gender : Female
+        handedness : right
+        weight : 120
+        height : 65
+        sessions : [LIDC-IDRI-0011_DX, LIDC-IDRI-0011_CT]
+    LIDC-IDRI-0012 :
+        yob : 1955
+        gender : Male
+        handedness : right
+        sessions : [LIDC-IDRI-0012]
+    LIDC-IDRI-0013 :
+        sessions : [LIDC-IDRI-0013_DX, LIDC-IDRI-0013_CT]
+    LIDC-IDRI-0014 :
+        yob : 1958
+        gender : Male
+        handedness : right
+        weight : 250
+        height : 73
+        sessions : [LIDC-IDRI-0014]
+    LIDC-IDRI-0015 :
+        yob : 1976
+        gender : Male
+        handedness : right
+        weight : 187
+        height : 68
+        sessions : [LIDC-IDRI-0015]
+    LIDC-IDRI-0019 :
+        yob : 1966
+        gender : Male
+        sessions : [LIDC-IDRI-0019]
+users :
+    owners : [owner]
+    members : [member]
+    collaborators : [collaborator]
+pi :
+    title : Dr.
+    firstname : Greg
+    lastname : House
+resources :
+    about :
+        files : ["../../XNAT_Populate_Cheat_Sheet.docx"]

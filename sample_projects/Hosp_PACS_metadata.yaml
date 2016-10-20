@@ -1,0 +1,41 @@
+id : Hosp_PACS
+runningTitle : Hospital PACS Data
+title : Patient Imaging Data from Hospital PACS
+keywords : Patient PACS
+description : This project contains imaging data pulled from the hospital PACS. Strict IRB approval is required prior to being given access to the patient data.
+subjects :
+    patient_00x8 :
+        yob : 1948
+        gender : Female
+        weight : 125
+        height : 68
+        src : PACS
+        education : 12
+        race : Black
+        ethnicity : Latino
+        sessions : [patient_00x8_US]
+    patient_00xF :
+        yob : 2009
+        gender : Female
+        weight : 56
+        height : 40
+        src : PACS
+        education : 1
+        race : White
+        ethnicity : Not Latino
+        sessions : [patient_00xF_US]
+    patient_00xA :
+        yob : 2007
+        gender : Female
+        weight : 70
+        height : 50
+        src : PACS
+        education : 3
+        sessions : [patient_00xA_US]
+users :
+    owners : [owner]
+    members : [member]
+    collaborators : [collaborator]
+resources :
+    about :
+        files : ["../../XNAT_Populate_Cheat_Sheet.docx"]

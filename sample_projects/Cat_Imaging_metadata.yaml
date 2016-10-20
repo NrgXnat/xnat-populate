@@ -1,0 +1,14 @@
+id : Cat_Imaging
+runningTitle : Cat Imaging Project
+title : Felis Catus Imaging Project
+keywords : Felis Catus Cat
+subjects :
+    Cats :
+        sessions : [CatScan_MR]
+users :
+    owners : [owner]
+    members : [member]
+    collaborators : [collaborator]
+resources :
+    about :
+        files : ["../../XNAT_Populate_Cheat_Sheet.docx"]

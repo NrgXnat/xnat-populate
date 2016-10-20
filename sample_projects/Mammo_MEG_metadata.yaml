@@ -1,0 +1,29 @@
+id : Mammo_MEG
+runningTitle : MEG Mammography Screening
+title : MEG Mammographic Screening Data
+keywords : MEG MG Mammogram Mammography
+description : This project contains MEG Mammographic scans of women who came in for regular breast cancer screening checkups.
+subjects :
+    001001 :
+        yob : 1901
+        gender : Female
+        handedness : right
+        sessions : [001001_PRIOR, 001001_CUR]
+    009001 :
+        yob : 1901
+        gender : Female
+        handedness : left
+        weight : 100
+        height : 61
+        sessions : [009001_MEG]
+    009004 :
+        gender : Female
+        handedness : ambidextrous
+        sessions : ['009004']
+users :
+    owners : [owner]
+    members : [member]
+    collaborators : [collaborator]
+resources :
+    about :
+        files : ["../../XNAT_Populate_Cheat_Sheet.docx"]

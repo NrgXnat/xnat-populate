@@ -1,0 +1,61 @@
+id : UXE_London
+runningTitle : UXE London Project
+title : UXE London Site Data Collection Project
+keywords : UXE site collection
+description : This collection contains data collected at the London site of the multisite UXE study. 
+subjects :
+    Subj_004 :
+        gender : Male
+        yob : 1950
+        education : 16
+        share :
+            UXE :
+                label : UXE_London_001
+        complexSessions :
+            0000004 :
+                share :
+                    UXE : UXE_London_001_MR
+    Subj_008 :
+        gender : Female
+        yob : 1965
+        education : 20
+        share :
+            UXE :
+                label : UXE_London_002
+        complexSessions :
+            0000008 :
+                share :
+                    UXE : UXE_London_002_MR
+    Subj_010 :
+        gender : Female
+        yob : 1978
+        education : 12
+        share :
+            UXE :
+                label : UXE_London_003
+        complexSessions :
+            0000010 :
+                share :
+                    UXE : UXE_London_003_MR
+    Subj_012 :
+        gender : Female
+        yob : 1930
+        education : 16
+        share :
+            UXE :
+                label : UXE_London_004
+        complexSessions :
+            0000012 :
+                share :
+                    UXE : UXE_London_004_MR
+users :
+    owners : [owner]
+    members : [member]
+    collaborators : [collaborator]
+pi :
+    title : Dr
+    firstname : Atticus
+    lastname : Cromwell
+resources :
+    about :
+        files : ["../../XNAT_Populate_Cheat_Sheet.docx"]
