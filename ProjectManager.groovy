@@ -15,7 +15,7 @@ class ProjectManager extends XnatObjectManager {
         this.siteConfig = siteConfig
     }
 
-    void createProjects(List<JsonNode> projects) {
+    void createProjects(List<JsonNode> projects, String[] allUsers) {
         fullListofInvestigators = restClient.request(GET, JSON) { req ->
             uri.path = '/xapi/investigators'
         } as List
@@ -54,13 +54,28 @@ class ProjectManager extends XnatObjectManager {
             if (projectData.has('users')) {
                 JsonNode users = projectData.users
                 for (user in users.path('owners')) {
-                    addUserToGroup(user.asText() as String, "${id}_owner")
+                    String owner = user.asText()
+                    if (allUsers.contains(owner)) {
+                        addUserToGroup(owner, "${id}_owner")
+                    } else {
+                        println "User ${owner} was specified to be added to project ${id}, but the user does not exist and the secure-users setting is enabled. Skipping user..."
+                    }
                 }
                 for (user in users.path('members')) {
-                    addUserToGroup(user.asText() as String, "${id}_member")
+                    String member = user.asText()
+                    if (allUsers.contains(member)) {
+                        addUserToGroup(member, "${id}_member")
+                    } else {
+                        println "User ${member} was specified to be added to project ${id}, but the user does not exist and the secure-users setting is enabled. Skipping user..."
+                    }
                 }
                 for (user in users.path('collaborators')) {
-                    addUserToGroup(user.asText() as String, "${id}_collaborator")
+                    String collaborator = user.asText()
+                    if (allUsers.contains(collaborator)) {
+                        addUserToGroup(collaborator, "${id}_collaborator")
+                    } else {
+                        println "User ${collaborator} was specified to be added to project ${id}, but the user does not exist and the secure-users setting is enabled. Skipping user..."
+                    }
                 }
             }
 

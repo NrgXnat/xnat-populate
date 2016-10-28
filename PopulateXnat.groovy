@@ -20,16 +20,17 @@ def cli = new CliBuilder(
         footer: 'The data parameter specifies a text file that contains newline separated data to populate XNAT (version 1.7 required).')
 
 cli.with {
-    h(longOpt: 'help', 'Usage Information', required: false)
-    u(longOpt: 'user', 'Username', args: 1, required: true)
-    p(longOpt: 'pass', 'Password', args: 1, required: true)
-    s(longOpt: 'url', 'XNAT URL', args: 1, required: true)
-    d(longOpt: 'data', 'List of data', args: 1, required: true)
-    c(longOpt: 'clean', 'Delete projects matching data on start (DANGEROUS)', required: false)
-    r(longOpt: 'refresh-data', 'Delete contents of ./data to grab all new data and metadata YAML', required: false)
-    y(longOpt: 'refresh-yaml', 'Delete all YAML files in ./data and download new ones.', required: false)
-    g(longOpt: 'config', 'YAML file to specify site config properties', args: 1, required: false)
-    k(longOpt: 'insecure', 'Ignore SSL errors for dev/test environments.', required: false)
+    h( longOpt: 'help', 'Usage Information', required: false)
+    u( longOpt: 'user', 'Username', args: 1, required: true)
+    p( longOpt: 'pass', 'Password', args: 1, required: true)
+    s( longOpt: 'url', 'XNAT URL', args: 1, required: true)
+    d( longOpt: 'data', 'List of data', args: 1, required: true)
+    c( longOpt: 'clean', 'Delete projects matching data on start (DANGEROUS)', required: false)
+    r( longOpt: 'refresh-data', 'Delete contents of ./data to grab all new data and metadata YAML', required: false)
+    y( longOpt: 'refresh-yaml', 'Delete all YAML files in ./data and download new ones.', required: false)
+    g( longOpt: 'config', 'YAML file to specify site config properties', args: 1, required: false)
+    k( longOpt: 'insecure', 'Ignore SSL errors for dev/test environments.', required: false)
+    su(longOpt: 'secure-users', 'Only add existing users to projects (new users will not be created)', required: false)
 }
 def params = cli.parse(args)
 if (!params) return
@@ -38,7 +39,7 @@ DataManager dataManager = new DataManager(params.r, params.y, new File(params.da
 dataManager.clean()
 dataManager.downloadData()
 
-XnatInteraction xnat = new XnatInteraction(params.u, params.p, params.url, new File(params.data as String), params.k, params.config)
+XnatInteraction xnat = new XnatInteraction(params.u, params.p, params.url, new File(params.data as String), params.k, params.config, params.su)
 xnat.initialize()
 xnat.configureXnat()
 if (params.clean) xnat.fresh()

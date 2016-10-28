@@ -9,6 +9,7 @@ class XnatInteraction {
     private JsonNode siteConfig = null
     private final HTTPBuilder restClient
     private final String[] projects
+    private String[] allUsers
     private final ObjectMapper om = new ObjectMapper()
     private List fullListofInvestigators
     private final ProjectManager projectManager
@@ -16,8 +17,9 @@ class XnatInteraction {
     private final SessionManager sessionManager
     private final ScanManager scanManager
     private final Scope scope
+    private final boolean skipUserCreation
 
-    XnatInteraction(String username, String password, String url, File data, boolean insecure, String siteYaml) {
+    XnatInteraction(String username, String password, String url, File data, boolean insecure, String siteYaml, boolean skipUserCreation) {
         restClient = new HTTPBuilder( url )
         if (insecure) restClient.ignoreSSLIssues()
         restClient.auth.basic(username, password)
@@ -30,6 +32,7 @@ class XnatInteraction {
         subjectManager = new SubjectManager(restClient, scope)
         sessionManager = new SessionManager(restClient, scope)
         scanManager = new ScanManager(restClient, scope)
+        this.skipUserCreation = skipUserCreation
     }
 
     void initialize() {
@@ -148,7 +151,7 @@ class XnatInteraction {
 
         createUsers(projectMetadata)
         createInvestigators(projectMetadata)
-        projectManager.createProjects(projectMetadata)
+        projectManager.createProjects(projectMetadata, allUsers)
         subjectManager.createSubjects(projectMetadata)
         sessionManager.createSessions(projectMetadata)
         sessionManager.createSecondarySessions(projectMetadata)
@@ -156,29 +159,34 @@ class XnatInteraction {
     }
 
     void createUsers(List<JsonNode> projectMetadata) {
-        String[] allUsers = restClient.request(GET, JSON) { req ->
+        allUsers = restClient.request(GET, JSON) { req ->
             uri.path = "/xapi/users"
         }
-        def alreadyExist = [] // users specified that already exist in XNAT
-        def requiredUsers = [] // users specified that need to be created
-        for (JsonNode project in projectMetadata) {
-            if (project.has('users')) {
-                for (user in project.users.path('owners') + project.users.path('members') + project.users.path('collaborators')) {
-                    if (!alreadyExist.contains(user.asText()) && !requiredUsers.contains(user.asText())) { // If we haven't already handled this user in another project
-                        (allUsers.contains(user.asText()) ? alreadyExist : requiredUsers) << user.asText()
+        if (!skipUserCreation) {
+            def alreadyExist = [] // users specified that already exist in XNAT
+            def requiredUsers = [] // users specified that need to be created
+            for (JsonNode project in projectMetadata) {
+                if (project.has('users')) {
+                    for (user in project.users.path('owners') + project.users.path('members') + project.users.path('collaborators')) {
+                        if (!alreadyExist.contains(user.asText()) && !requiredUsers.contains(user.asText())) { // If we haven't already handled this user in another project
+                            (allUsers.contains(user.asText()) ? alreadyExist : requiredUsers) << user.asText()
+                        }
                     }
                 }
             }
-        }
-        for (user in alreadyExist) {
-            println "XNAT user ${user} already exists..."
-        }
-        for (user in requiredUsers) {
-            println "Creating XNAT user ${user}..."
-            restClient.request(POST) { req ->
-                uri.path = '/xapi/users'
-                requestContentType = JSON
-                body = ['email': 'xnatselenium@gmail.com', 'username': user, 'password': user, 'enabled': 'true', 'verified': 'true', 'firstName': 'Sample', 'lastName': 'User']
+            for (user in alreadyExist) {
+                println "XNAT user ${user} already exists..."
+            }
+            for (user in requiredUsers) {
+                println "Creating XNAT user ${user}..."
+                restClient.request(POST) { req ->
+                    uri.path = '/xapi/users'
+                    requestContentType = JSON
+                    body = ['email': 'xnatselenium@gmail.com', 'username': user, 'password': user, 'enabled': 'true', 'verified': 'true', 'firstName': 'Sample', 'lastName': 'User']
+                }
+            }
+            allUsers = restClient.request(GET, JSON) { req ->
+                uri.path = "/xapi/users"
             }
         }
     }

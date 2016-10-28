@@ -21,6 +21,7 @@ class SubjectManager extends XnatObjectManager {
                         uri.path = "/data/projects/${projectData.id.asText()}/subjects/${subjectLabel}"
                         Map params = [:]
                         YamlUtils.addData(['gender', 'yob', 'handedness', 'education', 'race', 'ethnicity', 'height', 'weight', 'src'] as String[], subject, params)
+                        if (params.get('gender')) params.put('gender', params.gender.toLowerCase())
                         uri.query = params
 
                         response.success = { resp, reader ->
