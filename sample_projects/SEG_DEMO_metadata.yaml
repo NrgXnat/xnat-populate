@@ -1,0 +1,57 @@
+id : SEG_DEMO
+runningTitle : SEG Demo Project
+title : Segmentation (SEG) Modality DICOM Demo Project
+description : This project contains SEG modality DICOM data to demonstrate XNAT's recently improved handling of this type of data.
+keywords : ["SEG", "Segmentation"]
+users :
+    owners : [owner]
+    members : [member]
+    collaborators : [collaborator]
+subjects :
+    UCSF-BR-20 :
+        gender : female
+        yob : 1936
+        sessions : [UCSF-BR-20_T3]
+    UCSF-BR-21 :
+        gender : female
+        yob : 1959
+        sessions : [UCSF-BR-21_T2]
+    UCSF-BR-22 :
+        gender : female
+        yob : 1930
+        sessions : [UCSF-BR-22_T3]
+    UCSF-BR-23 :
+        gender : female
+        yob : 1958
+        sessions : [UCSF-BR-23_T2]
+    UCSF-BR-30 :
+        gender : female
+        yob : 1936
+        sessions : [UCSF-BR-30_T1]
+    UCSF-BR-33 :
+        gender : female
+        yob : 1934
+        sessions : [UCSF-BR-33_T1]
+    UCSF-BR-34 :
+        gender : female
+        yob : 1942
+        sessions : [UCSF-BR-34_T1]
+    UCSF-BR-40 :
+        gender : female
+        yob : 1930
+        sessions : [UCSF-BR-40_T1]
+    UCSF-BR-41 :
+        gender : female
+        yob : 1955
+        sessions : [UCSF-BR-41_T1]
+    UCSF-BR-42 :
+        gender : female
+        yob : 1940
+        sessions : [UCSF-BR-42_T4]
+resources :
+    about :
+        files : ["../../XNAT_Populate_Cheat_Sheet.docx"]
+pi :
+    title : Mr
+    firstname : David
+    lastname : Maffitt
