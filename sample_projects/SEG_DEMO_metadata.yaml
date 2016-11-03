@@ -48,10 +48,10 @@ subjects :
         gender : female
         yob : 1950
         sessions : [QIN-HEADNECK-01-0028]
-    4482356 :
+    "4482356" :
         gender : male
         yob : 1956
-        sessions : [4482356]
+        sessions : ["4482356"]
 resources :
     about :
         files : ["../../XNAT_Populate_Cheat_Sheet.docx"]
