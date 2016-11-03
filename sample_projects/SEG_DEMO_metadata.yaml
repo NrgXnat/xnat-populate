@@ -40,14 +40,18 @@ subjects :
         gender : female
         yob : 1930
         sessions : [UCSF-BR-40_T1]
-    UCSF-BR-41 :
+    QIN-HEADNECK-01-0017 :
+        gender : male
+        yob : 1930
+        sessions : [QIN-HEADNECK-01-0017]
+    QIN-HEADNECK-01-0028 :
         gender : female
-        yob : 1955
-        sessions : [UCSF-BR-41_T1]
-    UCSF-BR-42 :
-        gender : female
-        yob : 1940
-        sessions : [UCSF-BR-42_T4]
+        yob : 1950
+        sessions : [QIN-HEADNECK-01-0028]
+    4482356 :
+        gender : male
+        yob : 1956
+        sessions : [4482356]
 resources :
     about :
         files : ["../../XNAT_Populate_Cheat_Sheet.docx"]
