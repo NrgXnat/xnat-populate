@@ -1,5 +1,5 @@
 siteConfig :
-    siteDescriptionText : "Welcome to the XNAT sandbox server!\n\nAccess to this XNAT is open; you can log in to the default 'admin' account with the default password of 'admin'. As such, please be aware that if you put any data on this server, anyone will be able to freely access it. This server is built on the latest release of XNAT code. If instead you need a dev instance of XNAT with the latest code, try [dev.xnat.org](https://dev.xnat.org).\n\nTo read more about the data used in this server, follow this [link](https://bitbucket.org/xnatdev/xnat_populate/raw/master/XNAT_Populate_Cheat_Sheet.docx)."
+    siteDescriptionText : "Welcome to the XNAT sandbox server!\n\nAccess to this XNAT is open; you can log in to the default 'admin' account with the default password of 'admin'. As such, please be aware that if you put any data on this server, anyone will be able to freely access it. This server is built on the latest release of XNAT code. If instead you need a dev instance of XNAT with the latest code, try [develop.xnat.org](https://develop.xnat.org).\n\nTo read more about the data used in this server, follow this [link](https://bitbucket.org/xnatdev/xnat_populate/raw/master/XNAT_Populate_Cheat_Sheet.docx)."
     siteDescriptionType : Text
     enableCsrfToken : false
     enableSitewideAnonymizationScript : false

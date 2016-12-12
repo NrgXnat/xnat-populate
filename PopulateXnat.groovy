@@ -1,4 +1,6 @@
 #!/usr/bin/env groovy
+import org.nrg.populate.DataManager
+import org.nrg.populate.XnatInteraction
 
 @GrabResolver(name='NRG Repo', root='https://nrgxnat.jfrog.io/nrgxnat/libs-release')
 @Grapes([

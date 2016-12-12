@@ -1,4 +1,7 @@
+package org.nrg.populate.xnat_managers
+
 import groovyx.net.http.HTTPBuilder
+import org.nrg.populate.Scope
 
 class XnatObjectManager {
     protected final HTTPBuilder restClient

@@ -1,11 +1,13 @@
+package org.nrg.populate.xnat_managers
+
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.node.TextNode
 import groovyx.net.http.HTTPBuilder
 import org.apache.http.entity.mime.MultipartEntity
 import org.apache.http.entity.mime.content.FileBody
+import org.nrg.populate.Scope
 
 import static groovyx.net.http.Method.*
-import static groovyx.net.http.ContentType.*
 
 class ResourceManager {
     private final HTTPBuilder restClient

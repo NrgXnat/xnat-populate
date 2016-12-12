@@ -1,6 +1,10 @@
+package org.nrg.populate.xnat_managers
+
 import com.fasterxml.jackson.databind.JsonNode
 import groovyx.net.http.HTTPBuilder
-import static groovyx.net.http.ContentType.*
+import org.nrg.populate.Scope
+import org.nrg.populate.YamlUtils
+
 import static groovyx.net.http.Method.*
 
 class SubjectManager extends XnatObjectManager {
@@ -20,7 +24,7 @@ class SubjectManager extends XnatObjectManager {
                     restClient.request(PUT) { req ->
                         uri.path = "/data/projects/${projectData.id.asText()}/subjects/${subjectLabel}"
                         Map params = [:]
-                        YamlUtils.addData(['gender', 'yob', 'handedness', 'education', 'race', 'ethnicity', 'height', 'weight', 'src'] as String[], subject, params)
+                        YamlUtils.addData(['gender', 'yob', 'age', 'handedness', 'education', 'race', 'ethnicity', 'height', 'weight', 'src'] as String[], subject, params)
                         if (params.get('gender')) params.put('gender', params.gender.toLowerCase())
                         uri.query = params
 

@@ -1,3 +1,5 @@
+package org.nrg.populate
+
 import com.fasterxml.jackson.databind.node.TextNode
 
 class Scope {
