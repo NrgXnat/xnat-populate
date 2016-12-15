@@ -40,7 +40,7 @@ __SEG_DEMO__: Contains segmentation (SEG) modality data to demonstrate XNAT’s 
 
 Reason for inclusion: modality diversity (SEG), SEG demo.
 
-__SPEC_OP_OPR__: Contains Spectralis test data. Reason for inclusion: modality diversity (OP, OPT).
+__SPEC_OP_OPT__: Contains Spectralis test data. Reason for inclusion: modality diversity (OP, OPT).
 
 __Text_Detect__: Contains RSNA2000 dataset to provide a demo sample for the text detection pipeline. Reason for inclusion: text detection pipeline, modality diversity (RTIMAGE, RTSTRUCT, RTPLAN scans in OT Session).
 
