@@ -45,3 +45,5 @@ __SPEC_OP_OPR__: Contains Spectralis test data. Reason for inclusion: modality d
 __Text_Detect__: Contains RSNA2000 dataset to provide a demo sample for the text detection pipeline. Reason for inclusion: text detection pipeline, modality diversity (RTIMAGE, RTSTRUCT, RTPLAN scans in OT Session).
 
 __UXE/UXE_London/UXE_NYC/UXE_Seoul__: This is a simulated umbrella project. UXE is the main project (umbrella project), and the data is uploaded into the other projects (the sites) with some labels. The data (subjects, sessions) is then shared into the main project and reassigned labels matching the sites. Reason for inclusion: sharing, umbrella project.
+
+An up-to-date copy of this file can always be found [here](https://bitbucket.org/xnatdev/xnat_populate/src/master/xnat_populate_cheat_sheet.md?fileviewer=file-view-default).
