@@ -1,5 +1,5 @@
 siteConfig :
-    siteDescriptionText : "Welcome to the XNAT demo server!\n\nAccess to this XNAT is restricted; if you need a public XNAT sandbox instance with the latest release code, try [sandbox1.xnat.org](https://sandbox1.xnat.org) or [sandbox2.xnat.org](https://sandbox2.xnat.org). If you need a dev instance of XNAT with the latest code, try [develop](https://develop.xnat.org).\n\nTo read more about the data used in this server, follow this [link](https://bitbucket.org/xnatdev/xnat_populate/raw/master/XNAT_Populate_Cheat_Sheet.docx)."
+    siteDescriptionText : "Welcome to the XNAT demo server!\n\nAccess to this XNAT is restricted; if you need a public XNAT sandbox instance with the latest release code, try [sandbox1.xnat.org](https://sandbox1.xnat.org) or [sandbox2.xnat.org](https://sandbox2.xnat.org). If you need a dev instance of XNAT with the latest code, try [develop](https://develop.xnat.org).\n\nTo read more about the data used in this server, follow this [link](https://bitbucket.org/xnatdev/xnat_populate/src/master/xnat_populate_cheat_sheet.md?fileviewer=file-view-default)."
     siteDescriptionType : Text
     enableCsrfToken : false
     enableSitewideAnonymizationScript : false

@@ -1,5 +1,5 @@
 siteConfig :
-    siteDescriptionText : "Welcome to the XNAT 1.7 demo server!\n\nTo read more about the data used in this server, follow this [link](https://bitbucket.org/xnatdev/xnat_populate/raw/master/XNAT_Populate_Cheat_Sheet.docx)."
+    siteDescriptionText : "Welcome to the XNAT 1.7 demo server!\n\nTo read more about the data used in this server, follow this [link](https://bitbucket.org/xnatdev/xnat_populate/src/master/xnat_populate_cheat_sheet.md?fileviewer=file-view-default)."
     siteDescriptionType : Text
     enableCsrfToken : false
     enableSitewideAnonymizationScript : false
