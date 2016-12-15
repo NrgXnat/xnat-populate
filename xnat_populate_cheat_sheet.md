@@ -33,9 +33,11 @@ __OT_Arc_001__: Contains various “other modality” imaging data. Reason for i
 __PETCT_x9__: Contains various PET-CT imaging data. Reason for inclusion: data quality, modality diversity (PET, CT), moderately large number of files.
 
 __SEG_DEMO__: Contains segmentation (SEG) modality data to demonstrate XNAT’s recently improved ability to handle this type of data. More specifically:
-⋅⋅* UCSF* sessions are MR sessions with SEG scans.
-⋅⋅* QIN-HEADNECK* sessions are PET/CT sessions with SEG scans.
-⋅⋅* 4482356 is a CT scan with a large number (100+!) of SEG scans.
+
+* UCSF* sessions are MR sessions with SEG scans.
+* QIN-HEADNECK* sessions are PET/CT sessions with SEG scans.
+* 4482356 is a CT scan with a large number (100+!) of SEG scans.
+
 Reason for inclusion: modality diversity (SEG), SEG demo.
 
 __SPEC_OP_OPR__: Contains Spectralis test data. Reason for inclusion: modality diversity (OP, OPT).
