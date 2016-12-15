@@ -91,4 +91,4 @@ pi :
     lastname : House
 resources :
     about :
-        files : ["../../XNAT_Populate_Cheat_Sheet.docx"]
+        files : ["../../xnat_populate_cheat_sheet.md"]

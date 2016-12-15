@@ -54,7 +54,7 @@ subjects :
         sessions : ["4482356"]
 resources :
     about :
-        files : ["../../XNAT_Populate_Cheat_Sheet.docx"]
+        files : ["../../xnat_populate_cheat_sheet.md"]
 pi :
     title : Mr
     firstname : David

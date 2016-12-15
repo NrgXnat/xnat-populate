@@ -78,4 +78,4 @@ subjects :
         sessions : [UCV002_v00_mr, UCV002_v00_pet, UCV002_v01_mr]
 resources :
     about :
-        files : ["../../XNAT_Populate_Cheat_Sheet.docx"]
+        files : ["../../xnat_populate_cheat_sheet.md"]
