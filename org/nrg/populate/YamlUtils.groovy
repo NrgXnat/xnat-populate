@@ -37,7 +37,7 @@ class YamlUtils {
         String scriptContents = ""
         if (anon.has('file')) scriptContents = new File(anon.file.asText() as String).text
         else if (anon.has('url')) {
-            new HTTPBuilder().request(GET, TEXT) {
+            new HTTPBuilder(anon.url.asText()).request(GET) { req ->
                 uri = anon.url.asText()
                 response.success = { resp, reader ->
                     assert resp.statusLine.statusCode == 200
