@@ -26,7 +26,7 @@ __Knee_Pilot__: Contains knee imaging data. Reason for inclusion: modality diver
 
 __Mammo_MEG__: Contains breast imaging data. Reason for inclusion: modality diversity (MG).
 
-__Nifti_Proc__: Contains BOGUS imaging data from XNAT Workshop 2012. Any subjects labeled *001 have DicomToNifti run on all their sessions, while subjects labeled *002 do not, so the results of a pipeline, or launching a new one can be demonstrated. So, for example, GSU001_v00_mr would already have Nifti generated, but GSU002_v01_mr would not. Reason for inclusion: pipelines (DicomToNifti).
+__Nifti_Proc__: Contains BOGUS imaging data from XNAT Workshop 2012. Any subjects labeled \*001 have DicomToNifti run on all their sessions, while subjects labeled \002 do not, so the results of a pipeline, or launching a new one can be demonstrated. So, for example, GSU001_v00_mr would already have Nifti generated, but GSU002_v01_mr would not. Reason for inclusion: pipelines (DicomToNifti).
 
 __OT_Arc_001__: Contains various “other modality” imaging data. Reason for inclusion: modality diversity (OT), public XNAT project accessibility.
 
