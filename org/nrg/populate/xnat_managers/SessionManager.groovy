@@ -87,8 +87,12 @@ class SessionManager extends XnatObjectManager {
                     String sessionLabel = entry.key
                     scope.setSession(sessionLabel)
 
-                    if (entry.value.has('src') && entry.value.src.asText() == 'empty') {
-                        createEmptySession(entry)
+                    if (entry.value.has('src')) {
+                        if (entry.value.src.asText() == 'empty') {
+                            createEmptySession(entry)
+                        } else {
+                            uploadSession(sessionLabel, entry.value.src.asText() as String)
+                        }
                     } else {
                         uploadSession(sessionLabel)
                     }
@@ -122,9 +126,13 @@ class SessionManager extends XnatObjectManager {
     }
 
     void uploadSession(String session) {
+        uploadSession(session, "data/${scope.project}/${session}.zip")
+    }
+
+    void uploadSession(String session, String sessionPath) {
         String project = scope.getProject()
         restClient.request(POST) { req ->
-            File zip = new File("data/${project}/${session}.zip")
+            File zip = new File(sessionPath)
             uri.path = "/data/services/import"
             uri.query = ['dest': '/archive', 'PROJECT_ID': project, 'inbody': 'true']
             send("application/zip", zip)
