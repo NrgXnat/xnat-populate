@@ -1,5 +1,6 @@
 package org.nrg.populate
 
+import com.fasterxml.jackson.databind.JsonNode
 import org.apache.commons.net.ftp.*
 
 import java.nio.file.Files
@@ -72,11 +73,18 @@ class DataManager {
             }
 
             for (project in requiredData) {
-                OutputStream output = new FileOutputStream(new File("data/${project}.zip"))
-                println "Downloading data for ${project}..."
-                ftp.retrieveFile("/pub/data/xnat_populate/${project}.zip", output)
-                output.close()
-                assert ftp.getReplyCode() != 550
+                JsonNode projectMetadata = YamlUtils.getYaml("data/${project}_metadata.yaml");
+                if (projectMetadata.has('src')) {
+                    if (projectMetadata.src != 'empty') {
+                        new AntBuilder().unzip(src: projectMetadata.src, dest: "data")
+                    }
+                } else {
+                    OutputStream output = new FileOutputStream(new File("data/${project}.zip"))
+                    println "Downloading data for ${project}..."
+                    ftp.retrieveFile("/pub/data/xnat_populate/${project}.zip", output)
+                    output.close()
+                    assert ftp.getReplyCode() != 550
+                }
             }
             ftp.logout()
             ftp.disconnect()
