@@ -3,7 +3,7 @@
     $ groovy PopulateXnat.groovy -u adminUsername -p adminPassword -s siteUrl -d targetData
     Parameters:
      -c,--clean           Delete projects matching data on start (DANGEROUS)
-     -d,--data <arg>      List of data
+     -d,--data <arg>      Text file containing list of projects to be uploaded (separated by newlines)
      -g,--config <arg>    YAML file to specify site config properties
      -h,--help            Usage Information
      -k,--insecure        Ignore SSL errors for dev/test environments.
