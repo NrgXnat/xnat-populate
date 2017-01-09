@@ -146,15 +146,7 @@ class XnatInteraction {
     }
 
     void postData() {
-        List<JsonNode> projectMetadata = []
-        for (project in projects) {
-            File metadata = new File("data/${project}_metadata.yaml")
-            if (metadata.exists()) {
-                projectMetadata << YamlUtils.getYaml("data/${project}_metadata.yaml");
-            } else {
-                println "${project} project has no metadata.yaml file. Skipping data..."
-            }
-        }
+        List<JsonNode> projectMetadata = YamlUtils.getProjectYamls()
 
         createUsers(projectMetadata)
         createInvestigators(projectMetadata)

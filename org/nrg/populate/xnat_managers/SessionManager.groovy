@@ -11,6 +11,7 @@ import static groovyx.net.http.Method.*
 class SessionManager extends XnatObjectManager {
     private final SubjectManager subjectManager
     private final ScanManager scanManager
+    private String projectSessionsPath
 
     public SessionManager(HTTPBuilder restClient, Scope scope) {
         super(restClient, scope)
@@ -22,6 +23,7 @@ class SessionManager extends XnatObjectManager {
         for (JsonNode projectData in projects) {
             scope.setProject(projectData.id)
             if (projectData.has('subjects')) {
+                projectSessionsPath = projectData.data_path.asText()
                 handleSessions(projectData.subjects)
             }
         }
@@ -31,6 +33,7 @@ class SessionManager extends XnatObjectManager {
         for (JsonNode project in projects) {
             scope.setProject(project.id)
             if (project.has('secondarySubjects')) {
+                projectSessionsPath = projectData.data_path.asText()
                 handleSessions(project.secondarySubjects)
             } else {
                 println "Project ${project.id} has no secondary subjects requiring sessions. Skipping..."
@@ -71,7 +74,6 @@ class SessionManager extends XnatObjectManager {
     }
 
     void handleSessions(JsonNode subjectsNode) {
-        String project = scope.project
         subjectsNode.fields().each {
             String subjectLabel = it.key
             scope.setSubject(subjectLabel)
@@ -126,7 +128,7 @@ class SessionManager extends XnatObjectManager {
     }
 
     void uploadSession(String session) {
-        uploadSession(session, "data/${scope.project}/${session}.zip")
+        uploadSession(session, "${projectSessionsPath}/${session}.zip")
     }
 
     void uploadSession(String session, String sessionPath) {
