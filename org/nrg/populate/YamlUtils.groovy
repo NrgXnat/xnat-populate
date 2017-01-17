@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.node.ObjectNode
 import groovyx.net.http.HTTPBuilder
 import org.nrg.framework.services.YamlObjectMapper
+import java.nio.file.Files
 
 import static groovyx.net.http.Method.GET
 
@@ -20,7 +21,11 @@ class YamlUtils {
         }
     }
 
-    static JsonNode getYaml(String filePath) {
+    static JsonNode getYaml(String yaml) {
+        yamlObjectMapper.readTree(yaml.replace('\r', ''))
+    }
+
+    static JsonNode getYamlFromFile(String filePath) {
         yamlObjectMapper.readTree(new File(filePath))
     }
 
@@ -60,7 +65,7 @@ class YamlUtils {
         for (project in projects) {
             File metadata = new File(PathUtils.defaultYamlPath(project))
             if (metadata.exists()) {
-                projectMetadata << getYaml(PathUtils.defaultYamlPath(project));
+                projectMetadata << getYamlFromFile(PathUtils.defaultYamlPath(project));
             } else {
                 println "${project} project has no metadata.yaml file. Skipping data..."
             }

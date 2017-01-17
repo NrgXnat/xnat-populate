@@ -34,7 +34,7 @@ class XnatInteraction {
         restClient.parser.'text/uri-list' = restClient.parser.'text/plain'
         projects = data.readLines()
         scope = new Scope()
-        if (siteYaml) siteConfig = YamlUtils.getYaml(siteYaml)
+        if (siteYaml) siteConfig = YamlUtils.getYamlFromFile(siteYaml)
         projectManager = new ProjectManager(restClient, scope, siteConfig)
         subjectManager = new SubjectManager(restClient, scope)
         sessionManager = new SessionManager(restClient, scope)
@@ -124,7 +124,7 @@ class XnatInteraction {
         if (siteConfig.has('pipelines')) {
             for (Map.Entry<String, JsonNode> pipeline in siteConfig.pipelines.fields()) {
                 String pipelineName = pipeline.key
-                JsonNode pipelineYaml = YamlUtils.getYaml("pipelines/${pipelineName}.yaml")
+                JsonNode pipelineYaml = YamlUtils.getYamlFromFile("pipelines/${pipelineName}.yaml")
                 Map bodyContent = ['eventSubmit_doAdd': 'Add', 'pipe:pipelineDetails.path': pipelineYaml.pipeline_path.asText()]
                 bodyContent.putAll(YamlUtils.jsonToStringMap(pipeline.value))
 
@@ -140,6 +140,18 @@ class XnatInteraction {
                     response.failure = { resp ->
                         println "Failed to setup pipeline ${pipelineName} due to ${resp.statusLine}."
                     }
+                }
+            }
+        }
+
+        if (siteConfig.has('dataTypes')) {
+            for (TextNode datatype in siteConfig.dataTypes) {
+                String code = datatype.asText()
+                String datatypeYaml = new File('data_types/generic_session.yaml').getText('UTF-8').replace('$lc', "${code.toLowerCase()}").replace('$uc', "${code.toUpperCase()}")
+
+                restClient.request(POST) { req ->
+                    uri.path = '/app/action/ElementSecurityWizard'
+                    send URLENC, YamlUtils.jsonToStringMap(YamlUtils.getYaml(datatypeYaml))
                 }
             }
         }

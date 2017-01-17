@@ -3,7 +3,6 @@ package org.nrg.populate.xnat_managers
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.node.ObjectNode
 import groovyx.net.http.HTTPBuilder
-import org.nrg.populate.PathUtils
 import org.nrg.populate.Scope
 import org.nrg.populate.YamlUtils
 
@@ -118,7 +117,7 @@ class ProjectManager extends XnatObjectManager {
             if (projectData.has('pipelines')) {
                 for (Map.Entry<String, JsonNode> pipelineEntry in projectData.pipelines.fields()) {
                     String pipeline = pipelineEntry.key
-                    ObjectNode pipelineConfig = YamlUtils.getYaml("pipelines/${pipeline}.yaml") as ObjectNode
+                    ObjectNode pipelineConfig = YamlUtils.getYamlFromFile("pipelines/${pipeline}.yaml") as ObjectNode
                     pipelineConfig.put('project', id)
                     if (pipelineEntry.value instanceof ObjectNode) pipelineConfig.setAll(pipelineEntry.value as ObjectNode) // Allow project to overwrite settings
                     if (siteConfig != null) {

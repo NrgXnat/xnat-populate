@@ -6,3 +6,4 @@ siteConfig :
 pipelines :
     DicomToNifti :
         "pipe:pipelineDetails.path" : "/data/xnat/pipeline/catalog/mricron/DicomToNifti.xml"
+dataTypes : [DX, MG, NM, OPT, OT, US, XA]
