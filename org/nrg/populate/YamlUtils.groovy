@@ -114,4 +114,16 @@ class YamlUtils {
         return projectNode.has('data_path')
     }
 
+    static String formDataToYaml(String formData) {
+        String yaml = ''
+        String[] pairs = formData.split('&')
+        for (String pair in pairs) {
+            String[] splitPair = pair.split('=')
+            String parameter = URLDecoder.decode(splitPair[0], 'UTF-8').replace("'", "\\'")
+            String value = (splitPair.length > 1) ? URLDecoder.decode(pair.split('=')[1], 'UTF-8').replace("'", "\\'") : ''
+            yaml += "'${parameter}' : '${value}'\n"
+        }
+        yaml
+    }
+
 }

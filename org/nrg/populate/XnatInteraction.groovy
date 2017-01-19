@@ -1,9 +1,10 @@
 package org.nrg.populate
 
 import groovyx.net.http.HTTPBuilder
+import org.nrg.populate.xnat_managers.DataTypeManager
 import org.nrg.populate.xnat_managers.ProjectManager
 import org.nrg.populate.xnat_managers.ScanManager
-import org.nrg.populate.xnat_managers.SessionManager
+import org.nrg.populate.xnat_managers.ExperimentManager
 import org.nrg.populate.xnat_managers.SubjectManager
 
 import static groovyx.net.http.ContentType.*
@@ -21,7 +22,7 @@ class XnatInteraction {
     private List fullListofInvestigators
     private final ProjectManager projectManager
     private final SubjectManager subjectManager
-    private final SessionManager sessionManager
+    private final ExperimentManager experimentManager
     private final ScanManager scanManager
     private final Scope scope
     private final boolean skipUserCreation
@@ -37,7 +38,7 @@ class XnatInteraction {
         if (siteYaml) siteConfig = YamlUtils.getYamlFromFile(siteYaml)
         projectManager = new ProjectManager(restClient, scope, siteConfig)
         subjectManager = new SubjectManager(restClient, scope)
-        sessionManager = new SessionManager(restClient, scope)
+        experimentManager = new ExperimentManager(restClient, scope)
         scanManager = new ScanManager(restClient, scope)
         this.skipUserCreation = skipUserCreation
     }
@@ -145,15 +146,7 @@ class XnatInteraction {
         }
 
         if (siteConfig.has('dataTypes')) {
-            for (TextNode datatype in siteConfig.dataTypes) {
-                String code = datatype.asText()
-                String datatypeYaml = new File('data_types/generic_session.yaml').getText('UTF-8').replace('$lc', "${code.toLowerCase()}").replace('$uc', "${code.toUpperCase()}")
-
-                restClient.request(POST) { req ->
-                    uri.path = '/app/action/ElementSecurityWizard'
-                    send URLENC, YamlUtils.jsonToStringMap(YamlUtils.getYaml(datatypeYaml))
-                }
-            }
+            new DataTypeManager(restClient, scope, siteConfig.dataTypes as JsonNode).setupDataTypes()
         }
     }
 
@@ -164,9 +157,9 @@ class XnatInteraction {
         createInvestigators(projectMetadata)
         projectManager.createProjects(projectMetadata, allUsers)
         subjectManager.createSubjects(projectMetadata)
-        sessionManager.createSessions(projectMetadata)
-        sessionManager.createSecondarySessions(projectMetadata)
-        sessionManager.shareSessions(projectMetadata)
+        experimentManager.createExperiments(projectMetadata)
+        experimentManager.createSecondarySessions(projectMetadata)
+        experimentManager.shareSessions(projectMetadata)
     }
 
     void createUsers(List<JsonNode> projectMetadata) {

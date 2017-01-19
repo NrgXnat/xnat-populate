@@ -63,4 +63,8 @@ class SubjectManager extends XnatObjectManager {
         }
         return request.ResultSet.Result.find{it.label == subject}.ID
     }
+
+    String getCurrentSubjectID() {
+        getSubjectID(scope.project, scope.subject)
+    }
 }

@@ -4,6 +4,8 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.node.ObjectNode
 import org.apache.commons.net.ftp.*
 
+import java.nio.file.Files
+
 class DataManager {
     private final boolean refreshData
     private final boolean refreshYaml
@@ -24,8 +26,10 @@ class DataManager {
         }
         if (new File('data').exists()) {
             if (refreshYaml) {
-                new File('data').eachFile { file ->
-                    if (file.getName().endsWith("yaml")) file.delete()
+                for (String project in projects) {
+                    if (new File(PathUtils.defaultYamlPath(project)).exists()) {
+                        new File(PathUtils.defaultYamlPath(project)).delete()
+                    }
                 }
             }
         }
@@ -38,11 +42,13 @@ class DataManager {
 
         for (project in projects) {
             String samplePath = "sample_projects/${project}_metadata.yaml"
+            String defaultPath = PathUtils.defaultYamlPath(project)
 
-            if (new File(PathUtils.defaultYamlPath(project)).exists()) {
-                println "Metadata.yaml for ${project} has been found in default location: ${PathUtils.defaultYamlPath(project)}..."
+            if (new File(defaultPath).exists()) {
+                println "Metadata.yaml for ${project} has been found in default location: ${defaultPath}..."
             } else if (new File(samplePath).exists()) {
                 println "Metadata.yaml for ${project} found in sample_projects. Copying it over to data for use..."
+                Files.copy(new File(samplePath).toPath(), new File(defaultPath).toPath())
             } else {
                 println "WARNING: Metadata.yaml for ${project} not found."
             }

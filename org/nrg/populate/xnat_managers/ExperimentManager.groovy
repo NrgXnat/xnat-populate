@@ -6,25 +6,26 @@ import groovyx.net.http.HTTPBuilder
 import org.nrg.populate.Scope
 import org.nrg.populate.YamlUtils
 
+import static groovyx.net.http.ContentType.URLENC
 import static groovyx.net.http.Method.*
 
-class SessionManager extends XnatObjectManager {
+class ExperimentManager extends XnatObjectManager {
     private final SubjectManager subjectManager
     private final ScanManager scanManager
-    private String projectSessionsPath
+    private String projectExperimentPath
 
-    public SessionManager(HTTPBuilder restClient, Scope scope) {
+    public ExperimentManager(HTTPBuilder restClient, Scope scope) {
         super(restClient, scope)
         subjectManager = new SubjectManager(restClient, scope)
         scanManager = new ScanManager(restClient, scope)
     }
 
-    void createSessions(List<JsonNode> projects) {
+    void createExperiments(List<JsonNode> projects) {
         for (JsonNode projectData in projects) {
             scope.setProject(projectData.id)
             if (projectData.has('subjects')) {
-                projectSessionsPath = projectData.data_path.asText()
-                handleSessions(projectData.subjects)
+                projectExperimentPath = projectData.data_path.asText()
+                handleExperiments(projectData.subjects)
             }
         }
     }
@@ -33,8 +34,8 @@ class SessionManager extends XnatObjectManager {
         for (JsonNode project in projects) {
             scope.setProject(project.id)
             if (project.has('secondarySubjects')) {
-                projectSessionsPath = projectData.data_path.asText()
-                handleSessions(project.secondarySubjects)
+                projectExperimentPath = projectData.data_path.asText()
+                handleExperiments(project.secondarySubjects)
             } else {
                 println "Project ${project.id} has no secondary subjects requiring sessions. Skipping..."
             }
@@ -73,7 +74,7 @@ class SessionManager extends XnatObjectManager {
         }
     }
 
-    void handleSessions(JsonNode subjectsNode) {
+    void handleExperiments(JsonNode subjectsNode) {
         subjectsNode.fields().each {
             String subjectLabel = it.key
             scope.setSubject(subjectLabel)
@@ -109,6 +110,11 @@ class SessionManager extends XnatObjectManager {
                     runPipelines(entry.value)
                 }
             }
+            if (subject.has('assessors')) {
+                for (TextNode assessor in subject.assessors) {
+                    uploadAssessor(assessor.asText())
+                }
+            }
         }
     }
 
@@ -128,7 +134,7 @@ class SessionManager extends XnatObjectManager {
     }
 
     void uploadSession(String session) {
-        uploadSession(session, "${projectSessionsPath}/${session}.zip")
+        uploadSession(session, "${projectExperimentPath}/${session}.zip")
     }
 
     void uploadSession(String session, String sessionPath) {
@@ -144,6 +150,30 @@ class SessionManager extends XnatObjectManager {
 
             response.failure = { resp ->
                 println "Failed to create session ${session} due to ${resp.statusLine}."
+            }
+        }
+    }
+
+    void uploadAssessor(String assessor) {
+        uploadAssessor(assessor, "${projectExperimentPath}/${assessor}.yaml")
+    }
+
+    void uploadAssessor(String assessor, String assessorPath) {
+        JsonNode assessorYaml = YamlUtils.getYamlFromFile(assessorPath)
+        final String xsiType = assessorYaml.get('ELEMENT_0').asText()
+        Map<String, String> params = ['project': scope.project, "${xsiType}/project": scope.project, "${xsiType}/label": assessor, "${xsiType}.subject_ID": subjectManager.getCurrentSubjectID()]
+        params.putAll(YamlUtils.jsonToStringMap(assessorYaml))
+
+        restClient.request(POST) { req ->
+            uri.path = '/app/action/ModifySubjectAssessorData'
+            send URLENC, params
+
+            response.success = { resp, reader ->
+                println "Successfully added subject assessor: ${assessor}."
+            }
+
+            response.failure = { resp ->
+                println "Failed to add subject assessor ${assessor} due to ${resp.statusLine}."
             }
         }
     }
@@ -165,7 +195,7 @@ class SessionManager extends XnatObjectManager {
     void runPipelines(JsonNode session) {
         if (!session.has('pipelines')) return
 
-        String subjectID = subjectManager.getSubjectID(scope.project, scope.subject)
+        String subjectID = subjectManager.getCurrentSubjectID()
         String sessionID = getSessionID(scope.project, scope.session)
 
         for (Map.Entry<String, JsonNode> pipelineEntry in session.pipelines.fields()) {
