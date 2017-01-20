@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xnat_a:UPDRS3 ID="XNAT_E00053" project="Behavior_DB" label="BDB_003B_UPDRS_01"
+    xmlns:arc="http://nrg.wustl.edu/arc" xmlns:val="http://nrg.wustl.edu/val"
+    xmlns:pipe="http://nrg.wustl.edu/pipe" xmlns:wrk="http://nrg.wustl.edu/workflow"
+    xmlns:scr="http://nrg.wustl.edu/scr" xmlns:xdat="http://nrg.wustl.edu/security"
+    xmlns:cat="http://nrg.wustl.edu/catalog" xmlns:prov="http://www.nbirn.net/prov"
+    xmlns:xnat="http://nrg.wustl.edu/xnat" xmlns:xnat_a="http://nrg.wustl.edu/xnat_assessments"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://nrg.wustl.edu/workflow $url/schemas/workflow.xsd http://nrg.wustl.edu/catalog $url/schemas/catalog.xsd http://nrg.wustl.edu/pipe $url/schemas/repository.xsd http://nrg.wustl.edu/scr $url/schemas/screeningAssessment.xsd http://nrg.wustl.edu/arc $url/schemas/project.xsd http://nrg.wustl.edu/val $url/schemas/protocolValidation.xsd http://nrg.wustl.edu/xnat $url/schemas/xnat.xsd http://nrg.wustl.edu/xnat_assessments $url/schemas/assessments.xsd http://www.nbirn.net/prov $url/schemas/birnprov.xsd http://nrg.wustl.edu/security $url/schemas/security.xsd">
+    <xnat:date>2017-01-05</xnat:date>
+    <xnat:age>25.0</xnat:age>
+    <xnat_a:inScanner>0</xnat_a:inScanner>
+    <xnat_a:clicker>
+        <xnat_a:right>245</xnat_a:right>
+        <xnat_a:left>260</xnat_a:left>
+        <xnat_a:interval>30</xnat_a:interval>
+    </xnat_a:clicker>
+    <xnat_a:tremorRest>
+        <xnat_a:face>0</xnat_a:face>
+        <xnat_a:rue>0</xnat_a:rue>
+        <xnat_a:lue>0</xnat_a:lue>
+        <xnat_a:rle>0</xnat_a:rle>
+        <xnat_a:lle>0</xnat_a:lle>
+    </xnat_a:tremorRest>
+    <xnat_a:rigidity>
+        <xnat_a:neck>0</xnat_a:neck>
+        <xnat_a:rue>0</xnat_a:rue>
+        <xnat_a:lue>0</xnat_a:lue>
+        <xnat_a:rle>1</xnat_a:rle>
+        <xnat_a:lle>0</xnat_a:lle>
+    </xnat_a:rigidity>
+    <xnat_a:handMovementsGrip>
+        <xnat_a:right>0</xnat_a:right>
+        <xnat_a:left>0</xnat_a:left>
+    </xnat_a:handMovementsGrip>
+    <xnat_a:facialExpression>0</xnat_a:facialExpression>
+    <xnat_a:gait>1</xnat_a:gait>
+    <xnat_a:speech>0</xnat_a:speech>
+    <xnat_a:writing>0</xnat_a:writing>
+    <xnat_a:ariseFromChair>2</xnat_a:ariseFromChair>
+    <xnat_a:actionPosturalTremor>
+        <xnat_a:right>0</xnat_a:right>
+        <xnat_a:left>0</xnat_a:left>
+    </xnat_a:actionPosturalTremor>
+    <xnat_a:handsRAM>
+        <xnat_a:right>0</xnat_a:right>
+        <xnat_a:left>0</xnat_a:left>
+    </xnat_a:handsRAM>
+    <xnat_a:fingerTaps>
+        <xnat_a:right>0</xnat_a:right>
+        <xnat_a:left>0</xnat_a:left>
+    </xnat_a:fingerTaps>
+    <xnat_a:posture>0</xnat_a:posture>
+    <xnat_a:posturalStability>0</xnat_a:posturalStability>
+    <xnat_a:footTaps>
+        <xnat_a:right>1</xnat_a:right>
+        <xnat_a:left>0</xnat_a:left>
+    </xnat_a:footTaps>
+    <xnat_a:bodyBradykinesiaHypokinesia>1</xnat_a:bodyBradykinesiaHypokinesia>
+    <xnat_a:problem>0</xnat_a:problem>
+</xnat_a:UPDRS3>

@@ -1,4 +1,4 @@
-package org.nrg.populate
+package org.nrg.populate.util
 
 import com.fasterxml.jackson.core.type.TypeReference
 import com.fasterxml.jackson.databind.JsonNode
@@ -6,7 +6,6 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.node.ObjectNode
 import groovyx.net.http.HTTPBuilder
 import org.nrg.framework.services.YamlObjectMapper
-import java.nio.file.Files
 
 import static groovyx.net.http.Method.GET
 
@@ -61,57 +60,14 @@ class YamlUtils {
         return scriptContents
     }
 
-    static void setProjectYamls(List<String> projects) {
-        for (project in projects) {
-            File metadata = new File(PathUtils.defaultYamlPath(project))
-            if (metadata.exists()) {
-                projectMetadata << getYamlFromFile(PathUtils.defaultYamlPath(project));
-            } else {
-                println "${project} project has no metadata.yaml file. Skipping data..."
-            }
+    static void setProjectYamls(List<String> paths) {
+        for (String path in paths) {
+            projectMetadata << getYamlFromFile(path);
         }
     }
 
     static List<JsonNode> getProjectYamls() {
         projectMetadata
-    }
-
-    // Returns true iff data folder is found or it is not required (src empty)
-    static boolean findDataFolder(JsonNode project) {
-        String projectId = project.id.asText()
-        ObjectNode projectNode = (ObjectNode)project
-
-        if (new File(PathUtils.defaultDataPath(projectId)).exists()) {
-            projectNode.put('data_path', PathUtils.defaultDataPath(projectId))
-        } else {
-            if (project.has('src')) {
-                String src = project.src.asText()
-                if ('empty'.equals(src)) {
-                    projectNode.put('data_path', 'empty')
-                } else if (new File(src).exists() && new File(src).isDirectory()) {
-                    projectNode.put('data_path', src)
-                }
-            }
-        }
-        return projectNode.has('data_path')
-    }
-
-    // Returns true iff data zip found
-    static boolean findDataZip(JsonNode project) {
-        String projectId = project.id.asText()
-        ObjectNode projectNode = (ObjectNode)project
-
-        if (new File(PathUtils.defaultDataZip(projectId)).exists()) {
-            projectNode.put('data_path', PathUtils.defaultDataZip(projectId))
-        } else if (project.has('src')) {
-            String src = project.src.asText()
-            if (new File(src).exists()) {
-                projectNode.put('data_path', src)
-            } else {
-                println "WARNING: project src specified, but project data could not be found at the path: ${src}"
-            }
-        }
-        return projectNode.has('data_path')
     }
 
     static String formDataToYaml(String formData) {

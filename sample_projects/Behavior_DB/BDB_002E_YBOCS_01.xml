@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xnat_a:YBOCS ID="XNAT_E00050" project="Behavior_DB" label="BDB_002E_YBOCS_01"
+    xmlns:arc="http://nrg.wustl.edu/arc" xmlns:val="http://nrg.wustl.edu/val"
+    xmlns:pipe="http://nrg.wustl.edu/pipe" xmlns:wrk="http://nrg.wustl.edu/workflow"
+    xmlns:scr="http://nrg.wustl.edu/scr" xmlns:xdat="http://nrg.wustl.edu/security"
+    xmlns:cat="http://nrg.wustl.edu/catalog" xmlns:prov="http://www.nbirn.net/prov"
+    xmlns:xnat="http://nrg.wustl.edu/xnat" xmlns:xnat_a="http://nrg.wustl.edu/xnat_assessments"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://nrg.wustl.edu/workflow $url/schemas/workflow.xsd http://nrg.wustl.edu/catalog $url/schemas/catalog.xsd http://nrg.wustl.edu/pipe $url/schemas/repository.xsd http://nrg.wustl.edu/scr $url/schemas/screeningAssessment.xsd http://nrg.wustl.edu/arc $url/schemas/project.xsd http://nrg.wustl.edu/val $url/schemas/protocolValidation.xsd http://nrg.wustl.edu/xnat $url/schemas/xnat.xsd http://nrg.wustl.edu/xnat_assessments $url/schemas/assessments.xsd http://www.nbirn.net/prov $url/schemas/birnprov.xsd http://nrg.wustl.edu/security $url/schemas/security.xsd">
+    <xnat:date>2016-11-11</xnat:date>
+    <xnat:age>55.0</xnat:age>
+    <xnat_a:timeOccupiedWithThoughts>1</xnat_a:timeOccupiedWithThoughts>
+    <xnat_a:thoughtsInterfereFunctioning>2</xnat_a:thoughtsInterfereFunctioning>
+    <xnat_a:distressCaused>3</xnat_a:distressCaused>
+    <xnat_a:effortToResistThoughts>2</xnat_a:effortToResistThoughts>
+    <xnat_a:controlOverThoughts>1</xnat_a:controlOverThoughts>
+    <xnat_a:timePerforming>2</xnat_a:timePerforming>
+    <xnat_a:behaviorsInterfereFunctioning>1</xnat_a:behaviorsInterfereFunctioning>
+    <xnat_a:feelingIfPrevented>3</xnat_a:feelingIfPrevented>
+    <xnat_a:effortToResistBehaviors>1</xnat_a:effortToResistBehaviors>
+    <xnat_a:behaviorDriveStrength>1</xnat_a:behaviorDriveStrength>
+    <xnat_a:untilJustRight>0</xnat_a:untilJustRight>
+</xnat_a:YBOCS>

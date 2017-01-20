@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<xnat_a:YGTSS ID="XNAT_E00054" project="Behavior_DB" label="BDB_003B_YGTSS_01"
+    xmlns:arc="http://nrg.wustl.edu/arc" xmlns:val="http://nrg.wustl.edu/val"
+    xmlns:pipe="http://nrg.wustl.edu/pipe" xmlns:wrk="http://nrg.wustl.edu/workflow"
+    xmlns:scr="http://nrg.wustl.edu/scr" xmlns:xdat="http://nrg.wustl.edu/security"
+    xmlns:cat="http://nrg.wustl.edu/catalog" xmlns:prov="http://www.nbirn.net/prov"
+    xmlns:xnat="http://nrg.wustl.edu/xnat" xmlns:xnat_a="http://nrg.wustl.edu/xnat_assessments"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://nrg.wustl.edu/workflow $url/schemas/workflow.xsd http://nrg.wustl.edu/catalog $url/schemas/catalog.xsd http://nrg.wustl.edu/pipe $url/schemas/repository.xsd http://nrg.wustl.edu/scr $url/schemas/screeningAssessment.xsd http://nrg.wustl.edu/arc $url/schemas/project.xsd http://nrg.wustl.edu/val $url/schemas/protocolValidation.xsd http://nrg.wustl.edu/xnat $url/schemas/xnat.xsd http://nrg.wustl.edu/xnat_assessments $url/schemas/assessments.xsd http://www.nbirn.net/prov $url/schemas/birnprov.xsd http://nrg.wustl.edu/security $url/schemas/security.xsd">
+    <xnat:date>2017-01-05</xnat:date>
+    <xnat_a:filledOutBy>J. Aasgaard</xnat_a:filledOutBy>
+    <xnat_a:worstEverAge>14.0</xnat_a:worstEverAge>
+    <xnat_a:motor>
+        <xnat_a:number>1</xnat_a:number>
+        <xnat_a:frequency>1</xnat_a:frequency>
+        <xnat_a:intensity>1</xnat_a:intensity>
+        <xnat_a:complexity>2</xnat_a:complexity>
+        <xnat_a:interference>1</xnat_a:interference>
+        <xnat_a:inventory>1</xnat_a:inventory>
+    </xnat_a:motor>
+    <xnat_a:phonic>
+        <xnat_a:number>1</xnat_a:number>
+        <xnat_a:frequency>1</xnat_a:frequency>
+        <xnat_a:intensity>1</xnat_a:intensity>
+        <xnat_a:complexity>2</xnat_a:complexity>
+        <xnat_a:interference>1</xnat_a:interference>
+        <xnat_a:inventory>1</xnat_a:inventory>
+    </xnat_a:phonic>
+    <xnat_a:impairment>10</xnat_a:impairment>
+</xnat_a:YGTSS>

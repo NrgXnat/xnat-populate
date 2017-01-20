@@ -4,9 +4,10 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.node.TextNode
 import groovyx.net.http.HTTPBuilder
 import org.nrg.populate.Scope
-import org.nrg.populate.YamlUtils
+import org.nrg.populate.util.XMLUtils
+import org.nrg.populate.util.YamlUtils
 
-import static groovyx.net.http.ContentType.URLENC
+import static groovyx.net.http.ContentType.XML
 import static groovyx.net.http.Method.*
 
 class ExperimentManager extends XnatObjectManager {
@@ -87,27 +88,7 @@ class ExperimentManager extends XnatObjectManager {
             }
             if (subject.has('complexSessions')) {
                 for (Map.Entry<String, JsonNode> entry in subject.complexSessions.fields()) {
-                    String sessionLabel = entry.key
-                    scope.setSession(sessionLabel)
-
-                    if (entry.value.has('src')) {
-                        if (entry.value.src.asText() == 'empty') {
-                            createEmptySession(entry)
-                        } else {
-                            uploadSession(sessionLabel, entry.value.src.asText() as String)
-                        }
-                    } else {
-                        uploadSession(sessionLabel)
-                    }
-
-                    resourceManager.uploadResources(entry.value)
-
-                    if (entry.value.has('scans')) {
-                        for (Map.Entry<String, JsonNode> scanEntry in entry.value.scans.fields()) {
-                            scanManager.handleScan(scanEntry.key, scanEntry.value)
-                        }
-                    }
-                    runPipelines(entry.value)
+                    uploadComplexSession(entry)
                 }
             }
             if (subject.has('assessors')) {
@@ -154,19 +135,47 @@ class ExperimentManager extends XnatObjectManager {
         }
     }
 
+    void uploadComplexSession(Map.Entry<String, JsonNode> entry) {
+        String sessionLabel = entry.key
+        scope.setSession(sessionLabel)
+
+        if (entry.value.has('src')) {
+            if (entry.value.src.asText() == 'empty') {
+                createEmptySession(entry)
+            } else {
+                uploadSession(sessionLabel, entry.value.src.asText() as String)
+            }
+        } else {
+            uploadSession(sessionLabel)
+        }
+
+        resourceManager.uploadResources(entry.value)
+
+        if (entry.value.has('scans')) {
+            for (Map.Entry<String, JsonNode> scanEntry in entry.value.scans.fields()) {
+                scanManager.handleScan(scanEntry.key, scanEntry.value)
+            }
+        }
+
+        if (entry.value.has('assessors')) {
+            for (TextNode assessor in entry.value.assessors) {
+                uploadSessionAssessor(assessor.asText())
+            }
+        }
+
+        runPipelines(entry.value)
+    }
+
     void uploadAssessor(String assessor) {
-        uploadAssessor(assessor, "${projectExperimentPath}/${assessor}.yaml")
+        uploadAssessor(assessor, "${projectExperimentPath}/${assessor}.xml")
     }
 
     void uploadAssessor(String assessor, String assessorPath) {
-        JsonNode assessorYaml = YamlUtils.getYamlFromFile(assessorPath)
-        final String xsiType = assessorYaml.get('ELEMENT_0').asText()
-        Map<String, String> params = ['project': scope.project, "${xsiType}/project": scope.project, "${xsiType}/label": assessor, "${xsiType}.subject_ID": subjectManager.getCurrentSubjectID()]
-        params.putAll(YamlUtils.jsonToStringMap(assessorYaml))
+        String xml = XMLUtils.readXML(assessorPath)
 
-        restClient.request(POST) { req ->
-            uri.path = '/app/action/ModifySubjectAssessorData'
-            send URLENC, params
+        restClient.request(PUT) { req ->
+            uri.path = "/data/projects/${scope.project}/subjects/${scope.subject}/experiments/${assessor}"
+            send XML, xml
 
             response.success = { resp, reader ->
                 println "Successfully added subject assessor: ${assessor}."
@@ -174,6 +183,27 @@ class ExperimentManager extends XnatObjectManager {
 
             response.failure = { resp ->
                 println "Failed to add subject assessor ${assessor} due to ${resp.statusLine}."
+            }
+        }
+    }
+
+    void uploadSessionAssessor(String assessor) {
+        uploadSessionAssessor(assessor, "${projectExperimentPath}/${assessor}.xml")
+    }
+
+    void uploadSessionAssessor(String assessor, String assessorPath) {
+        String xml = XMLUtils.readXML(assessorPath)
+
+        restClient.request(PUT) { req ->
+            uri.path = "/data/projects/${scope.project}/subjects/${scope.subject}/experiments/${scope.session}/assessors/${assessor}"
+            send XML, xml
+
+            response.success = { resp, reader ->
+                println "Successfully added session assessor: ${assessor}."
+            }
+
+            response.failure = { resp ->
+                println "Failed to add session assessor ${assessor} due to ${resp.statusLine}."
             }
         }
     }

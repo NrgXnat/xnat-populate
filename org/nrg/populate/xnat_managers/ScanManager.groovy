@@ -4,7 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode
 import groovyx.net.http.HTTPBuilder
 import groovyx.net.http.Method
 import org.nrg.populate.Scope
-import org.nrg.populate.YamlUtils
+import org.nrg.populate.util.YamlUtils
 
 class ScanManager extends XnatObjectManager {
     public ScanManager(HTTPBuilder restClient, Scope scope) {

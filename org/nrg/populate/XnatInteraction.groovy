@@ -1,6 +1,8 @@
 package org.nrg.populate
 
 import groovyx.net.http.HTTPBuilder
+import org.nrg.populate.util.XMLUtils
+import org.nrg.populate.util.YamlUtils
 import org.nrg.populate.xnat_managers.DataTypeManager
 import org.nrg.populate.xnat_managers.ProjectManager
 import org.nrg.populate.xnat_managers.ScanManager
@@ -28,7 +30,8 @@ class XnatInteraction {
     private final boolean skipUserCreation
 
     XnatInteraction(String username, String password, String url, File data, boolean insecure, String siteYaml, boolean skipUserCreation) {
-        restClient = new HTTPBuilder( url )
+        restClient = new HTTPBuilder(url)
+        XMLUtils.setUrl(url)
         if (insecure) restClient.ignoreSSLIssues()
         restClient.auth.basic(username, password)
         restClient.encoder.'application/zip' = this.&encodeZipFile

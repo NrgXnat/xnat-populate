@@ -1,0 +1,20 @@
+id : Rad_In_QC
+runningTitle : Radiology Intake QC
+title : Radiologist Intake QC Project
+keywords : QC Intake Radiology Radiologist
+subjects :
+    RIQ_AA :
+        complexSessions :
+            RIQ_AA_MR1 :
+                assessors : [RIQ_AA_MR1_QC_2017_01_01, RIQ_AA_MR1_QC_2017_01_04]
+    RIQ_HL :
+        complexSessions :
+            RIQ_HL_PET1 :
+                assessors : [RIQ_HL_PET1_QC_2016_12_19, RIQ_HL_PET1_QC_2016_12_24]
+users :
+    owners : [owner]
+    members : [member]
+    collaborators : [collaborator]
+resources :
+    about :
+        files : ["../../xnat_populate_cheat_sheet.md"]

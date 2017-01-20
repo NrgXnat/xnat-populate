@@ -4,7 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.node.ObjectNode
 import groovyx.net.http.HTTPBuilder
 import org.nrg.populate.Scope
-import org.nrg.populate.YamlUtils
+import org.nrg.populate.util.YamlUtils
 
 import static groovyx.net.http.ContentType.*
 import static groovyx.net.http.Method.*

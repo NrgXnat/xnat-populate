@@ -3,7 +3,7 @@ package org.nrg.populate.xnat_managers
 import com.fasterxml.jackson.databind.JsonNode
 import groovyx.net.http.HTTPBuilder
 import org.nrg.populate.Scope
-import org.nrg.populate.YamlUtils
+import org.nrg.populate.util.YamlUtils
 
 import static groovyx.net.http.Method.*
 
