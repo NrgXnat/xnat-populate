@@ -2,6 +2,7 @@ package org.nrg.populate
 
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.node.ObjectNode
+import com.fasterxml.jackson.databind.node.TextNode
 import org.apache.commons.net.ftp.*
 import org.nrg.populate.util.PathUtils
 import org.nrg.populate.util.YamlUtils
@@ -68,7 +69,8 @@ class DataManager {
             ftp.setFileTransferMode(FTPClient.BLOCK_TRANSFER_MODE)
             ftp.setFileType(FTPClient.BINARY_FILE_TYPE)
 
-            for (String project in requiredData.id) {
+            for (TextNode projectNode in requiredData.id) {
+                String project = projectNode.asText()
                 OutputStream output = new FileOutputStream(new File(PathUtils.dataPathForZip(project)))
                 println "Downloading data for ${project}..."
                 ftp.retrieveFile("/pub/data/xnat_populate/${project}.zip", output)

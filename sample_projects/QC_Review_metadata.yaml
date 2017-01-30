@@ -1,7 +1,8 @@
-id : Rad_In_QC
-runningTitle : Radiology Intake QC
-title : Radiologist Intake QC Project
-keywords : QC Intake Radiology Radiologist
+id : QC_Review
+runningTitle : QC Review Project
+title : QC Review Project
+keywords : Review Manual QC QA
+description : Contains sessions copied from other projects on the system to perform manual QC checks.
 subjects :
     RIQ_AA :
         complexSessions :

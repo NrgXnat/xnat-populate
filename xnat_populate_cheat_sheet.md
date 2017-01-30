@@ -34,7 +34,9 @@ __OT_Arc_001__: Contains various “other modality” imaging data. Reason for i
 
 __PETCT_x9__: Contains various PET-CT imaging data. Reason for inclusion: data quality, modality diversity (PET, CT), moderately large number of files.
 
-__Rad_In_QC__: Contains some DICOM sessions with attached Manual QCs. Reason for inclusion: session assessors (Manual QC).
+__QC_Review__: Contains some DICOM sessions with attached Manual QCs. Reason for inclusion: session assessors (Manual QC).
+
+__Rad_Review__: Contains some DICOM sessions with attached Radiology Reads. Requires XNAT Radiology Read plugin. Reason for inclusion: session assessors (Radiology Read), data type from plugin.
 
 __SEG_DEMO__: Contains segmentation (SEG) modality data to demonstrate XNAT’s recently improved ability to handle this type of data. More specifically:
 

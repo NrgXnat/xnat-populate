@@ -1,0 +1,31 @@
+id : Rad_Review
+runningTitle : Neuroradiology Reads
+title : Neuroradiology Reads
+keywords : Neuroradiology Neuro Radiology Brain Rad Read
+description : Contains neuroimaging studies with radiology reads performed by radiologists.
+subjects :
+    5-XP-33D-K_E :
+        yob : 1980
+        gender : male
+        complexSessions :
+            5-XP-33D-K_E_00001 :
+                assessors : [5-XP-33D-K_E_00001_RR1, 5-XP-33D-K_E_00001_RR2]
+    7-OV-44B-Z_M :
+        yob : 1976
+        gender : female
+        complexSessions :
+            7-OV-44B-Z_M_00001 :
+                assessors : [7-OV-44B-Z_M_00001_RR1]
+    9-BZ-02V-L_L :
+        yob : 1985
+        gender : male
+        complexSessions :
+            9-BZ-02V-L_L_00001 :
+                assessors : [9-BZ-02V-L_L_00001_RR1, 9-BZ-02V-L_L_00001_RR2]
+users :
+    owners : [owner]
+    members : [member]
+    collaborators : [collaborator]
+resources :
+    about :
+        files : ["../../xnat_populate_cheat_sheet.md"]
