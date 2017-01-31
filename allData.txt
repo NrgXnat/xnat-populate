@@ -15,7 +15,7 @@ Mammo_MEG
 Nifti_Proc
 OT_Arc_001
 PETCT_X9
-Rad_In_QC
+QC_Review
 SEG_DEMO
 SPEC_OP_OPT
 Text_Detect
