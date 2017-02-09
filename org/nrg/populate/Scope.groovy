@@ -1,17 +1,17 @@
 package org.nrg.populate
 
+import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.node.TextNode
 
 class Scope {
-    private String project, subject, session, scan
+    private String project, subject, session, scan, filePath
 
     public Scope() {}
 
-    public void setProject(Object project) {
-        if (project instanceof String) this.project = project
-        else if (project instanceof TextNode) this.project = project.asText()
-        else if (project == null) this.project = null
-        else throw new RuntimeException("Unexpected object type for project: ${project.getClass().getSimpleName()}")
+    public void setProject(JsonNode projectNode) {
+        final String projectId = projectNode.id.asText()
+        project = projectId
+        filePath = projectNode.data_path.asText()
         subject = null // Setting project should null out previous subfields
         session = null
         scan = null
@@ -55,6 +55,10 @@ class Scope {
 
     public String getScan() {
         return scan
+    }
+
+    public String getFilePath() {
+        return filePath
     }
 
 }

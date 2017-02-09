@@ -26,7 +26,7 @@ class ProjectManager extends XnatObjectManager {
 
         for (JsonNode projectData in projects) {
             String id = projectData.id.asText()
-            scope.setProject(projectData.id)
+            scope.setProject(projectData)
             restClient.request(PUT) { req ->
                 uri.path = "/data/projects/${id}"
                 Map params = [:]

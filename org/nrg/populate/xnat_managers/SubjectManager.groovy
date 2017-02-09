@@ -15,7 +15,7 @@ class SubjectManager extends XnatObjectManager {
 
     void createSubjects(List<JsonNode> projects) {
         for (JsonNode projectData in projects) {
-            scope.setProject(projectData.id)
+            scope.setProject(projectData)
             if (projectData.has('subjects')) {
                 for (Map.Entry<String, JsonNode> entry in projectData.subjects.fields()) {
                     JsonNode subject = entry.value

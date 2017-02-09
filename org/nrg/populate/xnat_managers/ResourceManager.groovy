@@ -51,7 +51,7 @@ class ResourceManager {
             requestContentType: 'multipart/form-data'
 
             MultipartEntity entity = new MultipartEntity()
-            entity.addPart('content', new FileBody(new File("data/${scope.project}/${file}")))
+            entity.addPart('content', new FileBody(new File("${scope.filePath}/${file}")))
             it.entity = entity
 
             response.success = { resp ->

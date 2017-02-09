@@ -23,7 +23,7 @@ class ExperimentManager extends XnatObjectManager {
 
     void createExperiments(List<JsonNode> projects) {
         for (JsonNode projectData in projects) {
-            scope.setProject(projectData.id)
+            scope.setProject(projectData)
             if (projectData.has('subjects')) {
                 projectExperimentPath = projectData.data_path.asText()
                 handleExperiments(projectData.subjects)
@@ -33,7 +33,7 @@ class ExperimentManager extends XnatObjectManager {
 
     void createSecondarySessions(List<JsonNode> projects) {
         for (JsonNode project in projects) {
-            scope.setProject(project.id)
+            scope.setProject(project)
             if (project.has('secondarySubjects')) {
                 projectExperimentPath = projectData.data_path.asText()
                 handleExperiments(project.secondarySubjects)
@@ -45,7 +45,7 @@ class ExperimentManager extends XnatObjectManager {
 
     void shareSessions(List<JsonNode> projects) {
         for (JsonNode project in projects) {
-            scope.setProject(project.id)
+            scope.setProject(project)
             List<Map.Entry<String, JsonNode>> allSubjects = project.path('subjects').fields().findAll{true} + project.path('secondarySubjects').fields.findAll{true}
             if (allSubjects.size() > 0) {
                 for (Map.Entry<String, JsonNode> subjectMapEntry in allSubjects) {
