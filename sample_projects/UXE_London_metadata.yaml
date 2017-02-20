@@ -9,8 +9,7 @@ subjects :
         yob : 1950
         education : 16
         share :
-            UXE :
-                label : UXE_London_001
+            UXE : UXE_London_001
         complexSessions :
             0000004 :
                 share :
@@ -20,8 +19,7 @@ subjects :
         yob : 1965
         education : 20
         share :
-            UXE :
-                label : UXE_London_002
+            UXE : UXE_London_002
         complexSessions :
             0000008 :
                 share :
@@ -31,8 +29,7 @@ subjects :
         yob : 1978
         education : 12
         share :
-            UXE :
-                label : UXE_London_003
+            UXE : UXE_London_003
         complexSessions :
             0000010 :
                 share :
@@ -42,8 +39,7 @@ subjects :
         yob : 1930
         education : 16
         share :
-            UXE :
-                label : UXE_London_004
+            UXE : UXE_London_004
         complexSessions :
             0000012 :
                 share :

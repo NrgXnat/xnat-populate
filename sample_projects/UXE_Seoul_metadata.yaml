@@ -9,8 +9,7 @@ subjects :
         yob : 1970
         education : 20
         share :
-            UXE :
-                label : UXE_Seoul_001
+            UXE : UXE_Seoul_001
         complexSessions :
             0000020 :
                 share :
@@ -20,8 +19,7 @@ subjects :
         yob : 1925
         education : 12
         share :
-            UXE :
-                label : UXE_Seoul_002
+            UXE : UXE_Seoul_002
         complexSessions :
             0000031 :
                 share :
@@ -31,8 +29,7 @@ subjects :
         yob : 1950
         education : 16
         share :
-            UXE :
-                label : UXE_Seoul_003
+            UXE : UXE_Seoul_003
         complexSessions :
             0000032 :
                 share :

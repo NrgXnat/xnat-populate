@@ -9,8 +9,7 @@ subjects :
         yob : 1960
         education : 20
         share :
-            UXE :
-                label : UXE_NYC_001
+            UXE : UXE_NYC_001
         complexSessions :
             0000007 :
                 share :
@@ -20,8 +19,7 @@ subjects :
         yob : 1915
         education : 16
         share :
-            UXE :
-                label : UXE_NYC_002
+            UXE : UXE_NYC_002
         complexSessions :
             0000013 :
                 share :
@@ -31,8 +29,7 @@ subjects :
         yob : 1990
         education : 16
         share :
-            UXE :
-                label : UXE_NYC_003
+            UXE : UXE_NYC_003
         complexSessions :
             0000025 :
                 share :
@@ -42,8 +39,7 @@ subjects :
         yob : 1967
         education : 12
         share :
-            UXE :
-                label : UXE_NYC_004
+            UXE : UXE_NYC_004
         complexSessions :
             0000028 :
                 share :

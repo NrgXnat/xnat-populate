@@ -1,73 +1,47 @@
 package org.nrg.populate.util
 
-import com.fasterxml.jackson.core.type.TypeReference
-import com.fasterxml.jackson.databind.JsonNode
+import com.fasterxml.jackson.databind.DeserializationFeature
 import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.databind.node.ObjectNode
-import groovyx.net.http.HTTPBuilder
 import org.nrg.framework.services.YamlObjectMapper
-
-import static groovyx.net.http.Method.GET
+import org.nrg.populate.xnat_objects.Pipeline
+import org.nrg.populate.xnat_objects.Project
 
 class YamlUtils {
     private static final ObjectMapper om = new ObjectMapper()
-    private static final YamlObjectMapper yamlObjectMapper = new YamlObjectMapper()
-    private static List<JsonNode> projectMetadata = []
+    private static final List<Project> projectList = new ArrayList<>()
 
-    static void addData(String[] fields, JsonNode inputYaml, Map inputMap) {
-        for (field in fields) {
-            if (inputYaml.has(field)) inputMap.put(field, inputYaml.get(field).asText())
+    static List<Project> deserializeProjects(List<String> projects) {
+        projectList.clear()
+        for (String project in projects) {
+            final String yamlPath = PathUtils.findYaml(project)
+            if (yamlPath != null) projectList << deserializeYaml(yamlPath, Project.class)
         }
+        Globals.projects = projectList
+        return projectList
     }
 
-    static JsonNode getYaml(String yaml) {
-        yamlObjectMapper.readTree(yaml.replace('\r', ''))
+    static Pipeline deserializePipeline(String pipeline) {
+        new Pipeline(pipeline, deserializeYaml("pipelines/${pipeline}.yaml", Map.class))
     }
 
-    static JsonNode getYamlFromFile(String filePath) {
-        yamlObjectMapper.readTree(new File(filePath))
+    static List<Project> getProjects() {
+        return projectList
     }
 
-    static Map<String, String> jsonToStringMap(JsonNode jsonNode) {
-        jsonToMap(jsonNode) as Map<String, String>
+    static <X> X deserializeYaml(String yamlPath, Class<X> deserializedObjectClass) {
+        final YamlObjectMapper yamlObjectMapper = new YamlObjectMapper()
+        yamlObjectMapper.enable(DeserializationFeature.ACCEPT_EMPTY_STRING_AS_NULL_OBJECT) // need to do this for empty pipeline "maps"
+        yamlObjectMapper.readValue(new File(yamlPath), deserializedObjectClass)
     }
 
-    static Map<String, Object> jsonToMap(JsonNode jsonNode) {
-        TypeReference<HashMap<String, Object>> typeRef = new TypeReference<HashMap<String, Object>>() {}
-        if (jsonNode.toString().length() <= 2) return [:]
-        om.readValue(jsonNode.toString(), typeRef)
+    static <X> X deserializeString(String yaml, Class<X> deserializedObjectClass) {
+        final YamlObjectMapper yamlObjectMapper = new YamlObjectMapper()
+        yamlObjectMapper.enable(DeserializationFeature.ACCEPT_EMPTY_STRING_AS_NULL_OBJECT) // need to do this for empty pipeline "maps"
+        yamlObjectMapper.readValue(yaml, deserializedObjectClass)
     }
 
-    static String getAnonScript(JsonNode anon) {
-        String scriptContents = ""
-        if (anon.has('file')) scriptContents = new File(anon.file.asText() as String).text
-        else if (anon.has('url')) {
-            new HTTPBuilder(anon.url.asText()).request(GET) { req ->
-                uri = anon.url.asText()
-                response.success = { resp, reader ->
-                    assert resp.statusLine.statusCode == 200
-                    println "Anon script found at URL: ${anon.url}"
-                    scriptContents = reader.text
-                }
-
-                response.failure = { resp ->
-                    println "Anon script could not be retrieved from ${anon.url} due to ${resp.statusLine}"
-                }
-            }
-        } else {
-            println "Config YAML has 'anon' section, but neither file source nor URL source is specified for script."
-        }
-        return scriptContents
-    }
-
-    static void setProjectYamls(List<String> paths) {
-        for (String path in paths) {
-            projectMetadata << getYamlFromFile(path);
-        }
-    }
-
-    static List<JsonNode> getProjectYamls() {
-        projectMetadata
+    static <X> List<X> deserializeResources(Map<String, Map> resourceMap, Class<X> resourceClass) {
+        SerializationUtils.deserializeMapList(resourceMap, 'folder', resourceClass)
     }
 
     static String formDataToYaml(String formData) {

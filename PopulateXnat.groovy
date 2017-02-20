@@ -1,6 +1,10 @@
 #!/usr/bin/env groovy
+import org.apache.commons.lang.StringUtils
 import org.nrg.populate.DataManager
-import org.nrg.populate.XnatInteraction
+import org.nrg.populate.XnatDriver
+import org.nrg.populate.util.Globals
+import org.nrg.populate.util.YamlUtils
+import org.nrg.populate.xnat_objects.SiteConfiguration
 
 @GrabResolver(name='NRG Repo', root='https://nrgxnat.jfrog.io/nrgxnat/libs-release')
 @Grapes([
@@ -11,12 +15,13 @@ import org.nrg.populate.XnatInteraction
         @Grab(group='com.fasterxml.jackson.core', module='jackson-annotations', version='2.6.5'),
         @Grab(group='com.fasterxml.jackson.core', module='jackson-databind', version='2.6.5'),
         @Grab(group='com.fasterxml.jackson.dataformat', module='jackson-dataformat-yaml', version='2.6.5'),
-        @Grab(group='com.fasterxml.jackson.datatype', module='jackson-datatype-hibernate4', version='2.6.5'), 
+        @Grab(group='com.fasterxml.jackson.datatype', module='jackson-datatype-hibernate4', version='2.6.5'),
         @Grab(group='commons-net', module='commons-net', version='3.5'),
-        @Grab(group='commons-beanutils', module='commons-beanutils', version='1.9.3') 
+        @Grab(group='commons-beanutils', module='commons-beanutils', version='1.9.3'),
+        @Grab(group='org.hibernate.javax.persistence', module='hibernate-jpa-2.1-api', version='1.0.0.Final')
 ])
 
-def cli = new CliBuilder(
+cli = new CliBuilder(
         usage: 'groovy PopulateXnat.groovy -u adminUsername -p adminPassword -s siteUrl -d targetData',
         header: '\nParameters:\n',
         footer: 'The data parameter specifies a text file that contains newline separated data to populate XNAT (version 1.7 required).')
@@ -36,13 +41,27 @@ cli.with {
 }
 def params = cli.parse(args)
 if (!params) return
+final String config = params.config as String
+final boolean refreshData = params.r as boolean
+final boolean refreshYaml = params.y as boolean
+final String data = params.d as String
+final String user = params.u as String
+final String pass = params.p as String
+final String url = StringUtils.stripEnd(params.s as String, "/")
+final boolean clear = params.c as boolean
+final boolean insecureSSL = params.k as boolean
+final boolean secureUsers = params.su as boolean
+Globals.siteUrl = url
 
-DataManager dataManager = new DataManager(params.r, params.y, new File(params.data as String))
+final SiteConfiguration siteConfiguration = (config) ? YamlUtils.deserializeYaml(config, SiteConfiguration.class) : null
+final DataManager dataManager = new DataManager(refreshData, refreshYaml, new File(data))
 dataManager.clean()
 dataManager.downloadData()
 
-XnatInteraction xnat = new XnatInteraction(params.u, params.p, params.url, new File(params.data as String), params.k, params.config ?: null, params.su)
+XnatDriver xnat = new XnatDriver(user, pass, url, insecureSSL, secureUsers)
 xnat.initialize()
-xnat.configureXnat()
-if (params.clean) xnat.fresh()
+siteConfiguration.post()
+
+if (clear) xnat.fresh()
 xnat.postData()
+System.exit(0)

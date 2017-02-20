@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<xnat_a:YGTSS ID="XNAT_E00049" project="Behavior_DB" label="BDB_002E_YGTSS_01"
+<xnat_a:YGTSS project="Behavior_DB" label="BDB_002E_YGTSS_01"
     xmlns:arc="http://nrg.wustl.edu/arc" xmlns:val="http://nrg.wustl.edu/val"
     xmlns:pipe="http://nrg.wustl.edu/pipe" xmlns:wrk="http://nrg.wustl.edu/workflow"
     xmlns:scr="http://nrg.wustl.edu/scr" xmlns:xdat="http://nrg.wustl.edu/security"

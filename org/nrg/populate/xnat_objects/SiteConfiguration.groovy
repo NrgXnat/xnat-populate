@@ -1,0 +1,134 @@
+package org.nrg.populate.xnat_objects
+
+import com.fasterxml.jackson.annotation.JsonProperty
+import org.nrg.populate.xnat_collections.Pipelines
+import org.nrg.populate.util.Globals
+import org.nrg.populate.util.SerializationUtils
+import org.nrg.populate.util.YamlUtils
+
+import static groovyx.net.http.ContentType.*
+import static groovyx.net.http.Method.*
+
+class SiteConfiguration {
+
+    private Map<String, Map<String, String>> pipelineMaps
+    private List<Pipeline> pipelines = []
+    private Anonymization anonymization
+    private Map<String, String> siteConfig = [:]
+    private List<DataType> dataTypes = []
+
+    List<Pipeline> getPipelines() {
+        return pipelines
+    }
+
+    void setPipelines(Map<String, Map> maps) {
+        pipelineMaps = maps ?: [:]
+    }
+
+    void readPipelines() {
+        pipelineMaps.each { pipelineName, otherData ->
+            final Pipeline pipeline = YamlUtils.deserializePipeline(pipelineName)
+            if (otherData != null) {
+                if (otherData.containsKey('path')) {
+                    ['pipe:pipelineDetails.path', 'arc:project_descendant_pipeline.location', 'pipeline_path'].each { key ->
+                        pipeline.put(key, otherData['path']) // insert value for 'path' for each of these keys
+                    }
+                }
+                otherData.remove('path')
+                pipeline.putAll(otherData)
+            }
+            pipelines << pipeline
+            Pipelines.addPipeline(pipelineName, pipeline)
+        }
+    }
+
+    Anonymization getAnonymization() {
+        return anonymization
+    }
+
+    @JsonProperty('anon')
+    void setAnonymization(Map<String, String> anonMap) {
+        this.anonymization = new Anonymization(anonMap)
+    }
+
+    Map<String, String> getSiteConfig() {
+        return siteConfig
+    }
+
+    @JsonProperty('siteConfig')
+    void setSiteConfig(Map<String, String> config) {
+        siteConfig.putAll(config)
+    }
+
+    List<DataType> getDataTypes() {
+        return dataTypes
+    }
+
+    @JsonProperty('dataTypes')
+    void setDataTypes(Map<String, Object> types) {
+        if (types.containsKey('sessions')) {
+            types['sessions'].each { session ->
+                dataTypes << new DataType(session as String)
+            }
+            types.remove('sessions')
+        }
+        dataTypes.addAll(SerializationUtils.deserializeMapList(types as Map, 'code', DataType.class))
+    }
+
+    void post() {
+        postConfig()
+        postAnon()
+        postPipelines()
+        postDataTypes()
+    }
+
+    private void postConfig() {
+        if (!siteConfig.isEmpty()) {
+            Globals.xnatClient.request(POST, JSON) {
+                uri.path = '/xapi/siteConfig'
+                body = siteConfig
+
+                response.success = {
+                    assert it.statusLine.statusCode == 200
+                    println "Properties were successfully posted to /xapi/siteConfig"
+                }
+
+                response.failure = {
+                    println "Could not post properties to /xapi/siteConfig due to: ${it.statusLine}"
+                }
+            }
+        }
+    }
+
+    private void postAnon() {
+        if (anonymization != null) {
+            anonymization.uploadToSite()
+        }
+    }
+
+    private void postPipelines() {
+        pipelines.each { pipeline ->
+            Pipelines.addToSite(pipeline)
+        }
+    }
+
+    private void postDataTypes() {
+        if (!dataTypes.isEmpty()) {
+            final String genericDataType = new File('data_types/generic_data_type.yaml').getText('UTF-8')
+
+            dataTypes.each { dataType ->
+                final String dataTypeYaml = genericDataType.replace('$xsiType', dataType.xsiType).replace('$code', dataType.code).replace('$singularName', dataType.singularName).replace('$pluralName', dataType.pluralName)
+
+                Globals.xnatClient.request(POST) {
+                    uri.path = '/app/action/ElementSecurityWizard'
+                    send(URLENC, YamlUtils.deserializeString(dataTypeYaml, Map.class))
+
+                    response.success = { resp, reader ->
+                        println "Successfully set up data type: ${dataType.xsiType}..."
+                    }
+                }
+            }
+        }
+    }
+
+}
