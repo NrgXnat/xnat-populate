@@ -5,4 +5,4 @@ siteConfig :
     enableSitewideAnonymizationScript : false
 pipelines :
     DicomToNifti :
-        "pipe:pipelineDetails.path" : "/data/xnat/pipeline/catalog/mricron/DicomToNifti.xml"
+        path : "/data/xnat/pipeline/catalog/mricron/DicomToNifti.xml"
