@@ -4,9 +4,9 @@ This contains a list of all of the projects available by default with XNAT Popul
 
 __ALI_US_X8W__: Contains ALI Technologies Scanner data. Reason for inclusion: scanner diversity, modality diversity (US/Ultrasound).
 
-__Behavior_DB__: Contains various non-imaging subject assessors (shipped with XNAT by default, but not set up by default) focusing on clinical-style forms. Reason for inclusion: non-imaging subject assessors, added data types.
-
 __Angio_XA__: Contains Xray Angiogram imaging data. Reason for inclusion: modality diversity (XA).
+
+__Behavior_DB__: Contains various non-imaging subject assessors (shipped with XNAT by default, but not set up by default) focusing on clinical-style forms. Reason for inclusion: non-imaging subject assessors, added data types.
 
 __BJC_Pat/BJC_Pat_Res__: These two projects contain DICOM that was identical on upload. The difference is that BJC_Pat contains an anonymization script, while BJC_Pat_Res does not. Hence, the BJC_Pat_Res project contains sessions with “PHI” (faked PHI of Charlie, Jenny, and Rick), while the corresponding data can be viewed in BJC_Pat to see how the anonymization script added removed the PHI. Reason for inclusion: anonymization.
 
@@ -37,6 +37,8 @@ __PETCT_x9__: Contains various PET-CT imaging data. Reason for inclusion: data q
 __QC_Review__: Contains some DICOM sessions with attached Manual QCs. Reason for inclusion: session assessors (Manual QC).
 
 __Rad_Review__: Contains some DICOM sessions with attached Radiology Reads. Requires XNAT Radiology Read plugin. Reason for inclusion: session assessors (Radiology Read), data type from plugin.
+
+__ResourceDemo__: Contains mocked ECG sessions from some simple text files and jpegs. Also includes a couple of medical history forms as subject resources. Reason for inclusion: subject resources, custom scan resources (custom snapshots).
 
 __SEG_DEMO__: Contains segmentation (SEG) modality data to demonstrate XNAT’s recently improved ability to handle this type of data. More specifically:
 
