@@ -41,7 +41,7 @@ cli.with {
 }
 def params = cli.parse(args)
 if (!params) return
-final String config = params.config as String
+final String config = (params.config) ? params.config : null
 final boolean refreshData = params.r as boolean
 final boolean refreshYaml = params.y as boolean
 final String data = params.d as String

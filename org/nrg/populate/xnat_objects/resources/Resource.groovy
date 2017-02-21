@@ -1,8 +1,8 @@
 package org.nrg.populate.xnat_objects.resources
 
-import org.apache.http.entity.mime.MultipartEntity
-import org.apache.http.entity.mime.content.FileBody
+import com.fasterxml.jackson.annotation.JsonProperty
 import org.nrg.populate.util.Globals
+import org.nrg.populate.util.SerializationUtils
 
 import static groovyx.net.http.Method.*
 
@@ -10,10 +10,10 @@ abstract class Resource {
     protected String project, subject, experiment, scan, assessor
     protected String path
     protected String folder
-    protected String[] files
+    protected List<ResourceFile> resourceFiles = new ArrayList<>()
     protected boolean unzip = false
 
-    protected abstract String resourceUrl()
+    abstract String resourceUrl()
 
     protected void createResourceFolder() {
         Globals.xnatClient.request(PUT) {
@@ -29,31 +29,10 @@ abstract class Resource {
         }
     }
 
-    protected void uploadFile(String file) {
-        Globals.xnatClient.request(PUT) {
-            uri.path = "${resourceUrl()}/resources/${folder}/files"
-            uri.query = ['extract': unzip]
-
-            requestContentType: 'multipart/form-data'
-
-            MultipartEntity entity = new MultipartEntity()
-            entity.addPart('content', new FileBody(new File("${path}/${file}")))
-            it.entity = entity
-
-            response.success = { resp ->
-                println "Uploaded file '${file}' to resource folder '${folder}'..."
-            }
-
-            response.failure = { resp ->
-                println "Could not create '${file}' due to ${resp.statusLine}..."
-            }
-        }
-    }
-
     void uploadResources() {
         createResourceFolder()
-        files.each { file ->
-            uploadFile(file)
+        resourceFiles.each { file ->
+            file.upload()
         }
     }
 
@@ -113,12 +92,20 @@ abstract class Resource {
         this.folder = folder
     }
 
-    String[] getFiles() {
-        return files
+    List<ResourceFile> getResourceFiles() {
+        return resourceFiles
     }
 
-    void setFiles(String[] files) {
-        this.files = files
+    @JsonProperty('files')
+    void setResourceFiles(String[] files) {
+        files.each { file ->
+            resourceFiles << new ResourceFile(file)
+        }
+    }
+
+    @JsonProperty('complexFiles')
+    void extractComplexFiles(Map<String, Map> fileMaps) {
+        resourceFiles.addAll(SerializationUtils.deserializeMapList(fileMaps, 'name', ResourceFile.class))
     }
 
     boolean getUnzip() {
@@ -127,5 +114,12 @@ abstract class Resource {
 
     void setUnzip(boolean unzip) {
         this.unzip = unzip
+    }
+
+    void setAdditionalValues(String path) {
+        setPath(path)
+        resourceFiles.each { file ->
+            file.setResourceFolder(this)
+        }
     }
 }

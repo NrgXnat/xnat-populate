@@ -98,7 +98,7 @@ abstract class Experiment {
             resource.setProject(project.id)
             resource.setSubject(subject.label)
             resource.setExperiment(label)
-            resource.setPath(project.dataPath)
+            resource.setAdditionalValues(project.dataPath)
         }
         assessors.each { assessor ->
             assessor.setAdditionalValues(project, subject, this as SubjectAssessor)

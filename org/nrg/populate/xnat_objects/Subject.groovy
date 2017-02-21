@@ -44,7 +44,7 @@ class Subject {
             resources.each { resource ->
                 resource.setProject(project.getId())
                 resource.setSubject(label)
-                resource.setPath(project.getDataPath())
+                resource.setAdditionalValues(project.getDataPath())
             }
         }
         experiments.each { experiment ->

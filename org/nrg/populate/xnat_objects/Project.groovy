@@ -184,7 +184,7 @@ class Project {
         if (projectResources != null) {
             projectResources.each { resource ->
                 resource.setProject(id)
-                resource.setPath(dataPath)
+                resource.setAdditionalValues(dataPath)
             }
         }
         if (subjects != null) {

@@ -32,7 +32,7 @@ class SessionAssessor extends Experiment {
             resource.setSubject(subject.label)
             resource.setExperiment(parentExperiment.label)
             resource.setAssessor(label)
-            resource.setPath(project.dataPath)
+            resource.setAdditionalValues(project.dataPath)
         }
     }
 

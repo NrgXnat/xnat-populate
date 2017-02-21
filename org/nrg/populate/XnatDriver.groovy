@@ -100,10 +100,6 @@ class XnatDriver {
                 }
             }
         }
-
-        //experimentManager.createExperiments(projectMetadata)
-        //experimentManager.createSecondarySessions(projectMetadata)
-        //experimentManager.shareSessions(projectMetadata)
     }
 
     void createUsers() {

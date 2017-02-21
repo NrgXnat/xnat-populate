@@ -12,9 +12,12 @@ class YamlUtils {
 
     static List<Project> deserializeProjects(List<String> projects) {
         projectList.clear()
-        for (String project in projects) {
+        projects.each { project ->
             final String yamlPath = PathUtils.findYaml(project)
-            if (yamlPath != null) projectList << deserializeYaml(yamlPath, Project.class)
+            if (yamlPath != null) {
+                projectList << deserializeYaml(yamlPath, Project.class)
+                println "Parsed YAML for project ${project}."
+            }
         }
         Globals.projects = projectList
         return projectList

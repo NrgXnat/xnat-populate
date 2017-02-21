@@ -94,7 +94,7 @@ class Scan {
             resource.setSubject(session.subject.label)
             resource.setExperiment(session.label)
             resource.setScan(id)
-            resource.setPath(session.primaryProject.dataPath)
+            resource.setAdditionalValues(session.primaryProject.dataPath)
         }
     }
 
