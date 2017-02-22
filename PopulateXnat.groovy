@@ -1,6 +1,7 @@
 #!/usr/bin/env groovy
 import org.apache.commons.lang.StringUtils
 import org.nrg.populate.DataManager
+import org.nrg.populate.Exporter
 import org.nrg.populate.XnatDriver
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.YamlUtils
@@ -37,6 +38,7 @@ cli.with {
     y( longOpt: 'refresh-yaml', 'Delete all YAML files in ./data and download new ones.', required: false)
     g( longOpt: 'config', 'YAML file to specify site config properties', args: 1, required: false)
     k( longOpt: 'insecure', 'Ignore SSL errors for dev/test environments.', required: false)
+    e( longOpt: 'export-mode', 'Specify to export projects in data list FROM XNAT instead of adding them TO XNAT.', required: false)
     su(longOpt: 'secure-users', 'Only add existing users to projects (new users will not be created)', required: false)
 }
 def params = cli.parse(args)
@@ -51,17 +53,23 @@ final String url = StringUtils.stripEnd(params.s as String, "/")
 final boolean clear = params.c as boolean
 final boolean insecureSSL = params.k as boolean
 final boolean secureUsers = params.su as boolean
+final boolean exportMode = params.e as boolean
 Globals.siteUrl = url
 
-final SiteConfiguration siteConfiguration = (config) ? YamlUtils.deserializeYaml(config, SiteConfiguration.class) : null
-final DataManager dataManager = new DataManager(refreshData, refreshYaml, new File(data))
-dataManager.clean()
-dataManager.downloadData()
+if (exportMode) {
+    new Exporter(user, pass, url, insecureSSL, data).export()
+} else {
+    final SiteConfiguration siteConfiguration = (config) ? YamlUtils.deserializeYaml(config, SiteConfiguration.class) : null
+    final DataManager dataManager = new DataManager(refreshData, refreshYaml, new File(data))
+    dataManager.clean()
+    dataManager.downloadData()
 
-XnatDriver xnat = new XnatDriver(user, pass, url, insecureSSL, secureUsers)
-xnat.initialize()
-siteConfiguration.post()
+    XnatDriver xnat = new XnatDriver(user, pass, url, insecureSSL, secureUsers)
+    xnat.initialize()
+    siteConfiguration.post()
 
-if (clear) xnat.fresh()
-xnat.postData()
+    if (clear) xnat.fresh()
+    xnat.postData()
+}
+
 System.exit(0)

@@ -9,7 +9,6 @@ import org.nrg.populate.xnat_objects.Project
 
 import static groovyx.net.http.ContentType.*
 import static groovyx.net.http.Method.*
-import org.apache.http.entity.FileEntity
 
 class XnatDriver {
     private final HTTPBuilder restClient
@@ -17,11 +16,7 @@ class XnatDriver {
     private final boolean skipUserCreation
 
     XnatDriver(String username, String password, String url, boolean insecure, boolean skipUserCreation) {
-        restClient = new HTTPBuilder(url)
-        if (insecure) restClient.ignoreSSLIssues()
-        restClient.auth.basic(username, password)
-        restClient.encoder.'application/zip' = this.&encodeZipFile
-        restClient.parser.'text/uri-list' = restClient.parser.'text/plain'
+        restClient = RestManager.buildClient(username, password, url, insecure)
         Globals.xnatClient = restClient
         this.skipUserCreation = skipUserCreation
         projects = Globals.projects
@@ -154,17 +149,6 @@ class XnatDriver {
             investigator.create()
         }
         Investigators.fullListInvestigators = Investigators.queryAllFromXnat()
-    }
-
-    private static FileEntity encodeZipFile(Object data ) throws UnsupportedEncodingException {
-        // Taken from http://agileice.blogspot.com/2009/08/groovy-restclient-and-putting-zip-files.html
-        if (data instanceof File) {
-            def entity = new FileEntity((File) data, "application/zip")
-            entity.setContentType("application/zip")
-            return entity
-        } else {
-            throw new IllegalArgumentException("Don't know how to encode ${data.class.name} as a zip file")
-        }
     }
 
 }
