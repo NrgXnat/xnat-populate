@@ -1,13 +1,12 @@
 package org.nrg.populate.util
 
 import com.fasterxml.jackson.core.type.TypeReference
-import com.fasterxml.jackson.databind.DeserializationFeature
-import com.fasterxml.jackson.databind.ObjectMapper
+import org.nrg.populate.jackson.object_mapping.GeneralObjectMapper
 
 class SerializationUtils {
 
-    private static final ObjectMapper om = new ObjectMapper()
-    private static final ObjectMapper looseOm = getLooseOm()
+    private static GeneralObjectMapper om = new GeneralObjectMapper()
+    private static GeneralObjectMapper looseOm = new GeneralObjectMapper(false)
     private static final TypeReference<Map<String, Object>> mapTypeRef = new TypeReference<Map<String, Object>>(){}
 
     static <X> List<X> deserializeMapList(Map<String, Map> map, String insertKeyAs, Class<X> deserializedObjectClass, boolean strict = true) {
@@ -38,9 +37,13 @@ class SerializationUtils {
         om.readValue(stringRep, mapTypeRef)
     }
 
-    private static ObjectMapper getLooseOm() {
-        final ObjectMapper loose = new ObjectMapper()
-        loose.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
-        loose
+    static int readInt(Object number) {
+        if (Integer.isInstance(number)) {
+            return number as int
+        } else if (number instanceof String) {
+            return (number == '') ? 0 : Integer.parseInt(number.split("\\.")[0])
+        }
+        throw new ClassCastException("Object is not an int: ${number.class.name}.")
     }
+
 }

@@ -40,6 +40,7 @@ class ImagingSession extends SubjectAssessor {
         uploadSession()
         addScans()
         uploadResources()
+        createAssessors()
         runPipelines()
         shareSession()
     }
@@ -91,6 +92,12 @@ class ImagingSession extends SubjectAssessor {
                     println "Could not launch pipeline ${pipeline} for session '${label}' due to ${resp.statusLine}."
                 }
             }
+        }
+    }
+
+    protected void createAssessors() {
+        assessors.each { assessor ->
+            assessor.create()
         }
     }
 

@@ -7,19 +7,19 @@ import org.nrg.populate.util.Globals
 import org.nrg.populate.util.YamlUtils
 import org.nrg.populate.xnat_objects.SiteConfiguration
 
-@GrabResolver(name='NRG Repo', root='https://nrgxnat.jfrog.io/nrgxnat/libs-release')
 @Grapes([
         @Grab(group='org.codehaus.groovy.modules.http-builder', module='http-builder', version='0.7.1'),
-        @Grab(group='org.nrg', module='framework', version='1.7.0', transitive = false),
         @Grab(group='org.apache.httpcomponents', module='httpclient', version='4.2.5'),
         @Grab(group='org.apache.httpcomponents', module='httpmime', version='4.2.5'),
-        @Grab(group='com.fasterxml.jackson.core', module='jackson-annotations', version='2.6.5'),
-        @Grab(group='com.fasterxml.jackson.core', module='jackson-databind', version='2.6.5'),
-        @Grab(group='com.fasterxml.jackson.dataformat', module='jackson-dataformat-yaml', version='2.6.5'),
-        @Grab(group='com.fasterxml.jackson.datatype', module='jackson-datatype-hibernate4', version='2.6.5'),
+        @Grab(group='com.fasterxml.jackson.core', module='jackson-annotations', version='2.8.2'),
+        @Grab(group='com.fasterxml.jackson.core', module='jackson-databind', version='2.8.2'),
+        @Grab(group='com.fasterxml.jackson.dataformat', module='jackson-dataformat-yaml', version='2.8.2'),
+        @Grab(group='com.fasterxml.jackson.datatype', module='jackson-datatype-hibernate4', version='2.8.2'),
         @Grab(group='commons-net', module='commons-net', version='3.5'),
         @Grab(group='commons-beanutils', module='commons-beanutils', version='1.9.3'),
-        @Grab(group='org.hibernate.javax.persistence', module='hibernate-jpa-2.1-api', version='1.0.0.Final')
+        @Grab(group='org.hibernate.javax.persistence', module='hibernate-jpa-2.1-api', version='1.0.0.Final'),
+        @Grab(group='org.hibernate', module='hibernate-core', version='4.3.11.Final'),
+        @GrabExclude('xml-apis:xml-apis')
 ])
 
 cli = new CliBuilder(

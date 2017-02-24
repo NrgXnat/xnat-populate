@@ -3,7 +3,7 @@ package org.nrg.populate.xnat_objects.experiments
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.databind.annotation.JsonSerialize
 import groovyx.net.http.Method
-import org.nrg.populate.serializers.ScanSerializer
+import org.nrg.populate.jackson.serializers.ScanSerializer
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.SerializationUtils
 import org.nrg.populate.util.YamlUtils

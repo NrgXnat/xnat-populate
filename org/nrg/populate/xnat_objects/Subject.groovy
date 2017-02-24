@@ -2,7 +2,7 @@ package org.nrg.populate.xnat_objects
 
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.databind.annotation.JsonSerialize
-import org.nrg.populate.serializers.SubjectSerializer
+import org.nrg.populate.jackson.serializers.SubjectSerializer
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.SerializationUtils
 import org.nrg.populate.util.YamlUtils
@@ -120,16 +120,16 @@ class Subject {
         return height
     }
 
-    void setHeight(int height) {
-        this.height = height
+    void setHeight(Object height) {
+        this.height = SerializationUtils.readInt(height)
     }
 
     int getWeight() {
         return weight
     }
 
-    void setWeight(int weight) {
-        this.weight = weight
+    void setWeight(Object weight) {
+        this.weight = SerializationUtils.readInt(weight)
     }
 
     String getSrc() {

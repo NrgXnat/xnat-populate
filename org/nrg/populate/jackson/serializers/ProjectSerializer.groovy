@@ -1,0 +1,57 @@
+package org.nrg.populate.jackson.serializers
+
+import com.fasterxml.jackson.core.JsonGenerator
+import com.fasterxml.jackson.databind.SerializerProvider
+import org.nrg.populate.enums.ExecutionMode
+import org.nrg.populate.jackson.object_mapping.YamlPrinter
+import org.nrg.populate.util.Globals
+import org.nrg.populate.xnat_collections.Investigators
+import org.nrg.populate.xnat_objects.Investigator
+import org.nrg.populate.xnat_objects.Project
+
+class ProjectSerializer extends CustomSerializer<Project> {
+
+    @Override
+    void serialize(Project value, JsonGenerator gen, SerializerProvider provider) throws IOException {
+        gen.writeStartObject()
+
+        // fields exactly the same as in YAML versus PUT to XNAT
+        writeStringFieldIfNonnull(gen, 'description', value.description)
+        writeStringFieldIfNonnull(gen, 'keywords', value.keywords)
+        writeStringFieldIfNonnull(gen, 'accessibility', value.accessibility.name)
+
+        // fields that depend if we're PUTting to XNAT (CREATE or ADD) or exporting from XNAT (EXPORT)
+        switch (Globals.mode) {
+            case ExecutionMode.CREATE:
+            case ExecutionMode.ADD:
+                writeStringFieldIfNonnull(gen, 'name', value.title)
+                writeStringFieldIfNonnull(gen, 'secondary_ID', value.runningTitle)
+
+                if (value.pi != null) {
+                    gen.writeStringField('xnat:projectData/pi_xnat_investigatordata_id', Investigators.getId(value.pi))
+                }
+                if (!value.investigators.isEmpty()) {
+                    value.investigators.eachWithIndex { Investigator investigator, int i ->
+                        gen.writeStringField("xnat:projectData/investigators/investigator[${i + 1}]/xnat_investigatordata_id", Investigators.getId(investigator))
+                    }
+                }
+                break
+            case ExecutionMode.EXPORT:
+                writeStringFieldIfNonnull(gen, 'id', value.id)
+                writeStringFieldIfNonnull(gen, 'title', value.title)
+                writeStringFieldIfNonnull(gen, 'runningTitle', value.runningTitle)
+                if ((value.owners + value.members + value.collaborators).size() > 0) {
+                    gen.writeObjectFieldStart('users')
+                    writeListFieldIfNonempty(gen, 'owners', value.owners)
+                    writeListFieldIfNonempty(gen, 'members', value.members)
+                    writeListFieldIfNonempty(gen, 'collaborators', value.collaborators)
+                    gen.writeEndObject()
+                }
+                break
+            // TODO: investigators, PI, anon, resources, subjects?
+        }
+
+        gen.writeEndObject()
+    }
+
+}

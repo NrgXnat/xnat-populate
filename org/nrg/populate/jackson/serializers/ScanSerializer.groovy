@@ -1,4 +1,4 @@
-package org.nrg.populate.serializers
+package org.nrg.populate.jackson.serializers
 
 import com.fasterxml.jackson.core.JsonGenerator
 import com.fasterxml.jackson.databind.SerializerProvider
@@ -10,11 +10,11 @@ class ScanSerializer extends CustomSerializer<Scan> {
     void serialize(Scan value, JsonGenerator gen, SerializerProvider provider) throws IOException {
         gen.writeStartObject()
 
-        addStringPropertyIfNonnull(gen, 'xsiType', value.xsiType)
-        addStringPropertyIfNonnull(gen, 'type', value.type)
-        addStringPropertyIfNonnull(gen, 'series_description', value.seriesDescription)
-        addStringPropertyIfNonnull(gen, 'note', value.note)
-        addStringPropertyIfNonnull(gen, 'quality', value.quality)
+        writeStringFieldIfNonnull(gen, 'xsiType', value.xsiType)
+        writeStringFieldIfNonnull(gen, 'type', value.type)
+        writeStringFieldIfNonnull(gen, 'series_description', value.seriesDescription)
+        writeStringFieldIfNonnull(gen, 'note', value.note)
+        writeStringFieldIfNonnull(gen, 'quality', value.quality)
 
         gen.writeEndObject()
     }

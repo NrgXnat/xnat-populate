@@ -1,14 +1,12 @@
 package org.nrg.populate.util
 
-import com.fasterxml.jackson.databind.DeserializationFeature
-import com.fasterxml.jackson.databind.ObjectMapper
-import org.nrg.framework.services.YamlObjectMapper
+import org.nrg.populate.jackson.object_mapping.YamlObjectMapper
 import org.nrg.populate.xnat_objects.Pipeline
 import org.nrg.populate.xnat_objects.Project
 
 class YamlUtils {
-    private static final ObjectMapper om = new ObjectMapper()
     private static final List<Project> projectList = new ArrayList<>()
+    private static final YamlObjectMapper yamlObjectMapper = new YamlObjectMapper()
 
     static List<Project> deserializeProjects(List<String> projects) {
         projectList.clear()
@@ -32,19 +30,19 @@ class YamlUtils {
     }
 
     static <X> X deserializeYaml(String yamlPath, Class<X> deserializedObjectClass) {
-        final YamlObjectMapper yamlObjectMapper = new YamlObjectMapper()
-        yamlObjectMapper.enable(DeserializationFeature.ACCEPT_EMPTY_STRING_AS_NULL_OBJECT) // need to do this for empty pipeline "maps"
         yamlObjectMapper.readValue(new File(yamlPath), deserializedObjectClass)
     }
 
     static <X> X deserializeString(String yaml, Class<X> deserializedObjectClass) {
-        final YamlObjectMapper yamlObjectMapper = new YamlObjectMapper()
-        yamlObjectMapper.enable(DeserializationFeature.ACCEPT_EMPTY_STRING_AS_NULL_OBJECT) // need to do this for empty pipeline "maps"
         yamlObjectMapper.readValue(yaml, deserializedObjectClass)
     }
 
     static <X> List<X> deserializeResources(Map<String, Map> resourceMap, Class<X> resourceClass) {
         SerializationUtils.deserializeMapList(resourceMap, 'folder', resourceClass)
+    }
+
+    static void writeToFile(File file, Object object) {
+        yamlObjectMapper.writeValue(file, object)
     }
 
     static String formDataToYaml(String formData) {

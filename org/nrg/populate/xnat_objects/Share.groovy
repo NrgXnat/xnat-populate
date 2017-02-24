@@ -42,7 +42,7 @@ class Share {
             }
 
             response.failure = { resp, reader ->
-                println "Failed to share session '${session}' from ${session.primaryProject} to ${destinationProject} as ${destinationLabel}. Status code ${resp.statusLine}."
+                println "Failed to share session '${session.label}' from ${session.primaryProject.id} to ${destinationProject} as ${destinationLabel}. Status code ${resp.statusLine}."
             }
         }
     }

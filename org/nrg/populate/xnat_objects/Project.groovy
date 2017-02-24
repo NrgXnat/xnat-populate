@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.databind.annotation.JsonSerialize
 import org.nrg.populate.xnat_collections.Pipelines
 import org.nrg.populate.enums.Accessibility
-import org.nrg.populate.serializers.ProjectSerializer
+import org.nrg.populate.jackson.serializers.ProjectSerializer
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.PathUtils
 import org.nrg.populate.util.SerializationUtils
@@ -102,23 +102,35 @@ class Project {
         subjects = SerializationUtils.deserializeMapList(subjectMaps, 'label', Subject.class)
     }
 
-    String[] getOwners() {
+    List<String> getOwners() {
         return owners
     }
 
-    String[] getMembers() {
+    void setOwners(List<String> owners) {
+        this.owners = owners
+    }
+
+    List<String> getMembers() {
         return members
     }
 
-    String[] getCollaborators() {
+    void setMembers(List<String> members) {
+        this.members = members
+    }
+
+    List<String> getCollaborators() {
         return collaborators
+    }
+
+    void setCollaborators(List<String> collaborators) {
+        this.collaborators = collaborators
     }
 
     @JsonProperty("users")
     private void unpackUsers(Map<String, String[]> users) {
-        if (users['owners'] != null) owners = users['owners'].toList()
-        if (users['members'] != null) members = users['members'].toList()
-        if (users['collaborators'] != null) collaborators = users['collaborators'].toList()
+        if (users['owners'] != null) setOwners(users['owners'].toList())
+        if (users['members'] != null) setMembers(users['members'].toList())
+        if (users['collaborators'] != null) setCollaborators(users['collaborators'].toList())
     }
 
     Investigator getPi() {
@@ -178,6 +190,16 @@ class Project {
 
     void setAccessibility(String accessibility) {
         this.accessibility = Accessibility.get(accessibility)
+    }
+
+    @JsonProperty('secondary_ID')
+    void extractSecondaryId(String secondaryId) {
+        setRunningTitle(secondaryId)
+    }
+
+    @JsonProperty('name')
+    void extractName(String name) {
+        setTitle(name)
     }
 
     void setAdditionalValues() {
@@ -260,5 +282,87 @@ class Project {
         projectResources.each { resource ->
             resource.uploadResources()
         }
+    }
+
+    // extraction (from XNAT) methods:
+
+    static Project extractProject(String projectId) {
+        final Project project = extractProjectFields(projectId)
+        project.extractAccessibility()
+        project.extractUsers()
+        project
+        // TODO: resources, anonymization, pipelines
+    }
+
+    private static Project extractProjectFields(String projectId) {
+        final Map projectResponse = Globals.xnatClient.request(GET) {
+            uri.path = "/data/projects/${projectId}"
+            uri.query = ['format' : 'json']
+        } as Map
+        final Project project = SerializationUtils.deserializeObject(projectResponse.items.data_fields.get(0), Project.class, false)
+        project.extractInvestigators(projectResponse)
+        project
+    }
+
+    void extractInvestigators(Map projectResponse) {
+        final List<Map> children = projectResponse.items.children.get(0)
+
+        Map investigatorResp = children.find { it['field'] == 'investigators/investigator' }
+        if (investigatorResp != null) {
+            investigatorResp.items.each { investigator ->
+                investigators << SerializationUtils.deserializeObject(investigator.data_fields, Investigator.class, false)
+            }
+        }
+
+        Map piMap = children.find { it['field'] == 'PI' }
+        if (piMap != null) {
+            pi = SerializationUtils.deserializeObject(piMap.items.get(0).data_fields, Investigator.class, false)
+        }
+    }
+
+    void extractAccessibility() {
+        Globals.xnatClient.request(GET) {
+            uri.path = "/data/projects/${id}/accessibility"
+
+            response.success = { resp, reader ->
+                setAccessibility((reader as InputStreamReader).getText())
+            }
+
+            response.failure = { resp, reader ->
+                println "Could not extract accessibility for project ${id} due to ${resp}."
+            }
+        }
+    }
+
+    void extractUsers() {
+        Map userList = Globals.xnatClient.request(GET) {
+            uri.path = "/data/projects/${id}/users"
+            uri.query = ['format' : 'json']
+        } as Map
+
+        userList.ResultSet.Result.each { userMap ->
+            final String user = userMap['login'] as String
+            switch (userMap['GROUP_ID']) {
+                case "${id}_owner":
+                    owners << user
+                    break
+                case "${id}_member":
+                    members << user
+                    break
+                case "${id}_collaborator":
+                    collaborators << user
+                    break
+                default:
+                    println "Unknown group name: ${userMap['GROUP_ID']}"
+            }
+        }
+    }
+
+    void extractSubjects() {
+        final Map subjectResponse = Globals.xnatClient.request(GET) {
+            uri.path = "/data/projects/${id}/subjects"
+            uri.query = ['format' : 'json', 'columns' : 'label,gender,handedness,education,race,ethnicity,group,yob,dob,age,height,weight']
+        } as Map
+        subjects = SerializationUtils.deserializeList(subjectResponse.ResultSet.Result as List, Subject.class, false)
     }
 }

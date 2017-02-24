@@ -1,8 +1,7 @@
-package org.nrg.populate.serializers
+package org.nrg.populate.jackson.serializers
 
 import com.fasterxml.jackson.core.JsonGenerator
 import com.fasterxml.jackson.databind.SerializerProvider
-import org.nrg.populate.xnat_objects.experiments.Scan
 import org.nrg.populate.xnat_objects.resources.ResourceFile
 
 class ResourceFileSerializer extends CustomSerializer<ResourceFile> {
@@ -12,7 +11,7 @@ class ResourceFileSerializer extends CustomSerializer<ResourceFile> {
         gen.writeStartObject()
 
         gen.writeBooleanField('extract', value.unzip)
-        addStringPropertyIfNonnull(gen, 'content', value.content)
+        writeStringFieldIfNonnull(gen, 'content', value.content)
 
         gen.writeEndObject()
     }

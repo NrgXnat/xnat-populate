@@ -3,7 +3,7 @@ package org.nrg.populate.xnat_objects.resources
 import com.fasterxml.jackson.databind.annotation.JsonSerialize
 import org.apache.http.entity.mime.MultipartEntity
 import org.apache.http.entity.mime.content.FileBody
-import org.nrg.populate.serializers.ResourceFileSerializer
+import org.nrg.populate.jackson.serializers.ResourceFileSerializer
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.SerializationUtils
 
