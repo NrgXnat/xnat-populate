@@ -26,4 +26,8 @@ abstract class CustomSerializer<T> extends StdSerializer<T> {
         if (list != null && !list.isEmpty()) generator.writeObjectField(field, list)
     }
 
+    protected writeObjectFieldIfNonnull = { JsonGenerator generator, String field, Object object ->
+        if (object != null) generator.writeObjectField(field, object)
+    }
+
 }

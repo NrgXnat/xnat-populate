@@ -3,7 +3,6 @@ package org.nrg.populate.jackson.serializers
 import com.fasterxml.jackson.core.JsonGenerator
 import com.fasterxml.jackson.databind.SerializerProvider
 import org.nrg.populate.enums.ExecutionMode
-import org.nrg.populate.jackson.object_mapping.YamlPrinter
 import org.nrg.populate.util.Globals
 import org.nrg.populate.xnat_collections.Investigators
 import org.nrg.populate.xnat_objects.Investigator
@@ -47,6 +46,7 @@ class ProjectSerializer extends CustomSerializer<Project> {
                     writeListFieldIfNonempty(gen, 'collaborators', value.collaborators)
                     gen.writeEndObject()
                 }
+                writeObjectFieldIfNonnull(gen, 'pi', value.pi)
                 break
             // TODO: investigators, PI, anon, resources, subjects?
         }
