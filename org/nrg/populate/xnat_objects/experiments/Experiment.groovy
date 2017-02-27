@@ -76,7 +76,6 @@ abstract class Experiment {
     }
 
     void setAssessors(List<String> assessors) {
-        assessors.clear()
         assessors.each { assessor ->
             this.assessors << new SessionAssessor(assessor)
         }

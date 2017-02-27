@@ -1,9 +1,7 @@
 package org.nrg.populate.jackson.object_mapping
 
+import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.core.JsonParser
-import com.fasterxml.jackson.core.PrettyPrinter
-import com.fasterxml.jackson.core.util.DefaultIndenter
-import com.fasterxml.jackson.core.util.DefaultPrettyPrinter
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.SerializationFeature
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
@@ -18,6 +16,7 @@ class YamlObjectMapper extends ObjectMapper {
         disable(SerializationFeature.WRITE_NULL_MAP_VALUES)
         enable(JsonParser.Feature.ALLOW_YAML_COMMENTS)
         enable(SerializationFeature.INDENT_OUTPUT)
+        setSerializationInclusion(JsonInclude.Include.NON_NULL)
         registerModule(new Hibernate4Module())
     }
 
