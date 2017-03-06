@@ -3,6 +3,7 @@ package org.nrg.populate
 import groovyx.net.http.HTTPBuilder
 import org.nrg.populate.enums.ExecutionMode
 import org.nrg.populate.util.Globals
+import org.nrg.populate.util.PathUtils
 import org.nrg.populate.util.YamlUtils
 import org.nrg.populate.xnat_objects.Project
 
@@ -26,21 +27,29 @@ class Exporter {
     }
 
     void export() {
+        prepDirectories()
         buildFullProjects()
         writeProjectsToYaml()
+    }
+
+    void prepDirectories() {
+        Paths.get('export').deleteDir()
+        Files.createDirectory(Paths.get('export'))
+        projectList.each { id ->
+            Files.createDirectory(PathUtils.exportDir(id))
+        }
     }
 
     void buildFullProjects() {
         projectList.each { id ->
             final Project project = Project.extractProject(id)
-            project.extractSubjects()
             projects << project
+            project.setAdditionalValues()
+            println "Project ${id} processed from XNAT..."
         }
     }
 
     void writeProjectsToYaml() {
-        Paths.get('export').deleteDir()
-        Files.createDirectory(Paths.get('export'))
         projects.each { project ->
             YamlUtils.writeToFile(new File("export/${project.id}_metadata.yaml"), project)
         }

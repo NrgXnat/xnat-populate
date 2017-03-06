@@ -20,4 +20,11 @@ abstract class SubjectAssessor extends Experiment {
         }.ResultSet.Result.find{ it.label == label }.ID
     }
 
+    static boolean assessorHasResources(String project, String subject, String assessor) {
+        Globals.xnatClient.request(GET) {
+            uri.path = "/data/projects/${project}/subjects/${subject}/experiments/${assessor}"
+            uri.query = ['format' : 'json']
+        }.items.children.any { it.field == 'resources/resource' }
+    }
+
 }

@@ -11,6 +11,8 @@ class RestManager {
         restClient.auth.basic(username, password)
         restClient.encoder.'application/zip' = this.&encodeZipFile
         restClient.parser.'text/uri-list' = restClient.parser.'text/plain'
+        restClient.parser.'text/xml' = restClient.parser.'text/plain'
+        restClient.parser.'application/zip' = restClient.parser.'application/octet-stream'
         restClient
     }
 

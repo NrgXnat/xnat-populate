@@ -4,14 +4,18 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import com.fasterxml.jackson.databind.annotation.JsonSerialize
 import org.nrg.populate.jackson.serializers.SubjectSerializer
 import org.nrg.populate.util.Globals
+import org.nrg.populate.util.PathUtils
 import org.nrg.populate.util.SerializationUtils
+import org.nrg.populate.util.XMLUtils
 import org.nrg.populate.util.YamlUtils
 import org.nrg.populate.xnat_objects.experiments.EmptySession
 import org.nrg.populate.xnat_objects.experiments.Experiment
 import org.nrg.populate.xnat_objects.experiments.ImagingSession
 import org.nrg.populate.xnat_objects.experiments.NonimagingAssessor
 import org.nrg.populate.xnat_objects.experiments.SimpleSession
+import org.nrg.populate.xnat_objects.experiments.SubjectAssessor
 import org.nrg.populate.xnat_objects.resources.Resource
+import org.nrg.populate.xnat_objects.resources.SubjectAssessorResource
 import org.nrg.populate.xnat_objects.resources.SubjectResource
 
 import static groovyx.net.http.Method.*
@@ -30,9 +34,9 @@ class Subject {
     private int height
     private int weight
     private String src
-    private List<Resource> resources
-    private List<Experiment> experiments = new ArrayList<>()
-    private List<Share> shares = new ArrayList<>()
+    private List<Resource> resources = []
+    private List<SubjectAssessor> experiments = []
+    private List<Share> shares = []
 
     Project getProject() {
         return project
@@ -148,6 +152,10 @@ class Subject {
         resources = YamlUtils.deserializeResources(resourceMaps, SubjectResource.class)
     }
 
+    void addResources(List<Resource> resources) {
+        this.resources.addAll(resources)
+    }
+
     @JsonProperty('sessions')
     void unpackSessions(List<String> sessions) {
         sessions.each { session ->
@@ -190,7 +198,7 @@ class Subject {
         return shares
     }
 
-    List<Experiment> getExperiments() {
+    List<SubjectAssessor> getExperiments() {
         return experiments
     }
 
@@ -233,4 +241,57 @@ class Subject {
             uri.query = ['columns': 'ID,label', 'format': 'json']
         }.ResultSet.Result.find{ it.label == label }.ID
     }
+
+    void extractExperiments() {
+        final List experimentResponse = Globals.xnatClient.request(GET) {
+            uri.path = "/data/projects/${project.id}/subjects/${label}/experiments"
+            uri.query = ['format' : 'json']
+        }.ResultSet.Result
+
+        List<Map> imagingSessions, nonimagingSessions
+
+        (imagingSessions, nonimagingSessions) = experimentResponse.split { it.xsiType.matches('xnat:.+SessionData') }
+
+        final List<SubjectAssessor> nonimagingSessionObjects = SerializationUtils.deserializeList(nonimagingSessions, NonimagingAssessor, false)
+        final List<SubjectAssessor> imagingSessionObjects = []
+
+        experiments.addAll(nonimagingSessionObjects) // to populate via setAdditionalValues
+
+        setAdditionalValues(project)
+        extractResourcesFor(nonimagingSessionObjects)
+
+        nonimagingSessionObjects.each { assessor ->
+            XMLUtils.extractExperimentXmlFromXnat("/data/projects/${project}/subjects/${label}/experiments/${assessor}", PathUtils.exportDir(project.id).resolve("${assessor}.xml").toFile())
+        }
+
+        imagingSessions.each { sessionMap ->
+            imagingSessionObjects << ImagingSession.parseSession(project.id, label, sessionMap)
+        }
+
+        extractResourcesFor(imagingSessionObjects)
+
+        experiments.addAll(imagingSessionObjects)
+
+        setAdditionalValues(project)
+
+        experiments.each { experiment ->
+            experiment.extractAssessors()
+        }
+
+    }
+
+    private void extractResourcesFor(List<SubjectAssessor> listOfExperiments) {
+        listOfExperiments.each { experiment ->
+            final Resource dummyResource = new SubjectAssessorResource()
+            dummyResource.setProject(project.id)
+            dummyResource.setSubject(label)
+            dummyResource.setExperiment(experiment.label)
+            experiment.addResources(dummyResource.extractResources())
+        }
+    }
+
+    String toString() {
+        label
+    }
+
 }

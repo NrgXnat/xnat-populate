@@ -1,6 +1,7 @@
 package org.nrg.populate.xnat_objects.resources
 
 import com.fasterxml.jackson.databind.annotation.JsonSerialize
+import org.apache.commons.lang.StringUtils
 import org.apache.http.entity.mime.MultipartEntity
 import org.apache.http.entity.mime.content.FileBody
 import org.nrg.populate.jackson.serializers.ResourceFileSerializer
@@ -15,7 +16,7 @@ class ResourceFile {
     private String name
     private Resource resourceFolder
     private boolean unzip = false
-    private String content
+    private String content = null
 
     ResourceFile(String name) {
         this.name = name
@@ -55,6 +56,10 @@ class ResourceFile {
         this.content = content
     }
 
+    boolean isComplex() {
+        (name != null && name.contains('/')) || unzip || StringUtils.isNotEmpty(content)
+    }
+
     void upload() {
         Globals.xnatClient.request(PUT) {
             uri.path = "${resourceFolder.resourceUrl()}/resources/${resourceFolder.folder}/files"
@@ -63,7 +68,7 @@ class ResourceFile {
             requestContentType: 'multipart/form-data'
 
             MultipartEntity entity = new MultipartEntity()
-            entity.addPart('content', new FileBody(new File("${resourceFolder.path}/${name}")))
+            entity.addPart('content', new FileBody(new File("${resourceFolder.effectivePath}/${name}")))
             it.entity = entity
 
             response.success = { resp ->

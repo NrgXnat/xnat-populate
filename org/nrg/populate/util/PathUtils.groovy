@@ -5,6 +5,9 @@ import com.fasterxml.jackson.databind.node.ObjectNode
 import org.nrg.populate.enums.ActionRequired
 import org.nrg.populate.xnat_objects.Project
 
+import java.nio.file.Path
+import java.nio.file.Paths
+
 class PathUtils {
 
     static String defaultPathForYaml(String project) {
@@ -90,5 +93,9 @@ class PathUtils {
 
         println "Data zip for ${projectId} not found. Download from FTP site will be attempted."
         return ActionRequired.DOWNLOAD
+    }
+
+    static Path exportDir(String projectId) {
+        Paths.get('export').resolve(projectId)
     }
 }

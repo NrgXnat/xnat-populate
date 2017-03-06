@@ -14,11 +14,6 @@ class ProjectSerializer extends CustomSerializer<Project> {
     void serialize(Project value, JsonGenerator gen, SerializerProvider provider) throws IOException {
         gen.writeStartObject()
 
-        // fields exactly the same as in YAML versus PUT to XNAT
-        writeStringFieldIfNonnull(gen, 'description', value.description)
-        writeStringFieldIfNonnull(gen, 'keywords', value.keywords)
-        writeStringFieldIfNonnull(gen, 'accessibility', value.accessibility.name)
-
         // fields that depend if we're PUTting to XNAT (CREATE or ADD) or exporting from XNAT (EXPORT)
         switch (Globals.mode) {
             case ExecutionMode.CREATE:
@@ -29,6 +24,7 @@ class ProjectSerializer extends CustomSerializer<Project> {
                 if (value.pi != null) {
                     gen.writeStringField('xnat:projectData/pi_xnat_investigatordata_id', Investigators.getId(value.pi))
                 }
+
                 if (!value.investigators.isEmpty()) {
                     value.investigators.eachWithIndex { Investigator investigator, int i ->
                         gen.writeStringField("xnat:projectData/investigators/investigator[${i + 1}]/xnat_investigatordata_id", Investigators.getId(investigator))
@@ -39,6 +35,7 @@ class ProjectSerializer extends CustomSerializer<Project> {
                 writeStringFieldIfNonnull(gen, 'id', value.id)
                 writeStringFieldIfNonnull(gen, 'title', value.title)
                 writeStringFieldIfNonnull(gen, 'runningTitle', value.runningTitle)
+                writeObjectListIfNonempty(gen, 'subjects', value.subjects)
                 if ((value.owners + value.members + value.collaborators).size() > 0) {
                     gen.writeObjectFieldStart('users')
                     writeListFieldIfNonempty(gen, 'owners', value.owners)
@@ -47,9 +44,16 @@ class ProjectSerializer extends CustomSerializer<Project> {
                     gen.writeEndObject()
                 }
                 writeObjectFieldIfNonnull(gen, 'pi', value.pi)
+                writeListFieldIfNonempty(gen, 'investigators', value.investigators)
+                writeXnatResources(gen, value.projectResources)
                 break
-            // TODO: investigators, PI, anon, resources, subjects?
+            // TODO: anon
         }
+
+        // fields exactly the same as in YAML versus PUT to XNAT
+        writeStringFieldIfNonnull(gen, 'description', value.description)
+        writeStringFieldIfNonnull(gen, 'keywords', value.keywords)
+        writeStringFieldIfNonnull(gen, 'accessibility', value.accessibility.name)
 
         gen.writeEndObject()
     }

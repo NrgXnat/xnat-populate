@@ -17,6 +17,7 @@ import org.nrg.populate.xnat_objects.SiteConfiguration
         @Grab(group='com.fasterxml.jackson.datatype', module='jackson-datatype-hibernate4', version='2.8.2'),
         @Grab(group='commons-net', module='commons-net', version='3.5'),
         @Grab(group='commons-beanutils', module='commons-beanutils', version='1.9.3'),
+        @Grab(group='commons-io', module='commons-io', version='2.5'),
         @Grab(group='org.hibernate.javax.persistence', module='hibernate-jpa-2.1-api', version='1.0.0.Final'),
         @Grab(group='org.hibernate', module='hibernate-core', version='4.3.11.Final'),
         @GrabExclude('xml-apis:xml-apis')

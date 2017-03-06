@@ -87,6 +87,10 @@ class Scan {
         scanResources = YamlUtils.deserializeResources(scanResourceMaps, ScanResource.class)
     }
 
+    void addResources(List<Resource> resourceList) {
+        scanResources.addAll(resourceList)
+    }
+
     void setAdditionalValues(ImagingSession session) {
         this.session = session
         scanResources.each { resource ->
@@ -122,6 +126,20 @@ class Scan {
         scanResources.each { resource ->
             resource.uploadResources()
         }
+    }
+
+    static boolean scanIsSimple(Map scanResponse) {
+        final List<Map> scanResources = findResourceRepresentation(scanResponse)
+        scanResources.any { ['DICOM', 'secondary'].contains(it.label) } && !scanResources.any { !['DICOM', 'secondary', 'SNAPSHOTS'].contains(it.label) } // simple scan must have DICOM or secondary resources, and can only have DICOM, secondary, or SNAPSHOTS resources
+    }
+
+    static boolean scanHasResource(Map scanResponse, String resource) {
+        final List<Map> scanResources = findResourceRepresentation(scanResponse)
+        scanResources.any { it.label == resource }
+    }
+
+    static List findResourceRepresentation(Map scanResponse) {
+        scanResponse.children.items.collect { it.data_fields }.get(0)
     }
 
 }

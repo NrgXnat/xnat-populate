@@ -1,21 +1,26 @@
 package org.nrg.populate.xnat_objects.experiments
 
 import com.fasterxml.jackson.annotation.JsonProperty
+import org.nrg.populate.util.Globals
+import org.nrg.populate.util.PathUtils
+import org.nrg.populate.util.XMLUtils
 import org.nrg.populate.xnat_objects.Project
 import org.nrg.populate.xnat_objects.Share
 import org.nrg.populate.xnat_objects.Subject
 import org.nrg.populate.xnat_objects.resources.Resource
+
+import static groovyx.net.http.Method.*
 
 abstract class Experiment {
     protected Project primaryProject
     protected Subject subject
     protected String label
     protected String xsiType
-    protected List<Resource> resources = new ArrayList<>()
+    protected List<Resource> resources = []
     protected String src
     protected Map<String, Map> pipelines
-    protected List<SessionAssessor> assessors = new ArrayList<>()
-    protected List<Share> shares = new ArrayList<>()
+    protected List<SessionAssessor> assessors = []
+    protected List<Share> shares = []
 
     Project getPrimaryProject() {
         return primaryProject
@@ -54,6 +59,10 @@ abstract class Experiment {
     }
 
     abstract void setResources(Map<String, Map> resourceMaps)
+
+    void addResources(List<Resource> resources) {
+        this.resources.addAll(resources)
+    }
 
     String getSrc() {
         return src
@@ -110,5 +119,23 @@ abstract class Experiment {
         }
     }
 
+    void extractAssessors() {
+        List assessorMaps = Globals.xnatClient.request(GET) {
+            uri.path = "/data/projects/${primaryProject}/subjects/${subject}/experiments/${label}/assessors"
+            uri.query = ['format' : 'json']
+        }.ResultSet.Result
+
+        assessorMaps.each { assessor ->
+            final String assessorLabel = assessor.label
+            XMLUtils.extractExperimentXmlFromXnat("/data/projects/${primaryProject}/subjects/${subject}/experiments/${label}/assessors/${assessorLabel}", PathUtils.exportDir(primaryProject.id).resolve("${assessorLabel}.xml").toFile())
+            assessors << new SessionAssessor(assessorLabel)
+        }
+    }
+
     abstract void create()
+
+    String toString() {
+        label
+    }
+
 }

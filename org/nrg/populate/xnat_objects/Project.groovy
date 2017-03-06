@@ -12,6 +12,7 @@ import org.nrg.populate.util.YamlUtils
 import org.nrg.populate.xnat_collections.Users
 import org.nrg.populate.xnat_objects.resources.ProjectResource
 import org.nrg.populate.xnat_objects.resources.Resource
+import org.nrg.populate.xnat_objects.resources.SubjectResource
 
 import static groovyx.net.http.Method.*
 
@@ -290,8 +291,10 @@ class Project {
         final Project project = extractProjectFields(projectId)
         project.extractAccessibility()
         project.extractUsers()
+        project.extractResources()
+        project.extractSubjects()
+        // TODO: anonymization?
         project
-        // TODO: resources, anonymization, pipelines
     }
 
     private static Project extractProjectFields(String projectId) {
@@ -304,7 +307,7 @@ class Project {
         project
     }
 
-    void extractInvestigators(Map projectResponse) {
+    private void extractInvestigators(Map projectResponse) {
         final List<Map> children = projectResponse.items.children.get(0)
 
         Map investigatorResp = children.find { it['field'] == 'investigators/investigator' }
@@ -320,7 +323,7 @@ class Project {
         }
     }
 
-    void extractAccessibility() {
+    private void extractAccessibility() {
         Globals.xnatClient.request(GET) {
             uri.path = "/data/projects/${id}/accessibility"
 
@@ -334,7 +337,7 @@ class Project {
         }
     }
 
-    void extractUsers() {
+    private void extractUsers() {
         Map userList = Globals.xnatClient.request(GET) {
             uri.path = "/data/projects/${id}/users"
             uri.query = ['format' : 'json']
@@ -358,11 +361,37 @@ class Project {
         }
     }
 
-    void extractSubjects() {
-        final Map subjectResponse = Globals.xnatClient.request(GET) {
-            uri.path = "/data/projects/${id}/subjects"
-            uri.query = ['format' : 'json', 'columns' : 'label,gender,handedness,education,race,ethnicity,group,yob,dob,age,height,weight']
-        } as Map
-        subjects = SerializationUtils.deserializeList(subjectResponse.ResultSet.Result as List, Subject.class, false)
+    private void extractResources() {
+        final Resource dummyResource = new ProjectResource()
+        dummyResource.setProject(id)
+        projectResources.addAll(dummyResource.extractResources())
     }
+
+    private void extractSubjects() {
+        List subjectList = Globals.xnatClient.request(GET) {
+            uri.path = "/data/projects/${id}/subjects"
+            uri.query = ['format' : 'json', 'columns' : 'label,project,gender,handedness,education,race,ethnicity,group,yob,dob,age,height,weight']
+        }.ResultSet.Result
+
+        subjectList = subjectList.findAll { it.project == id }
+        subjectList.each { subject ->
+            (subject as Map).remove('project')
+        }
+
+        subjects = SerializationUtils.deserializeList(subjectList, Subject.class, false)
+        setAdditionalValues()
+        subjects.each { subject ->
+            final Resource dummyResource = new SubjectResource()
+            dummyResource.setProject(id)
+            dummyResource.setSubject(subject.label)
+            subject.addResources(dummyResource.extractResources())
+            subject.extractExperiments()
+        }
+        // TODO: experiments, shares
+    }
+
+    String toString() {
+        id
+    }
+
 }

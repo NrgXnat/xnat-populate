@@ -1,8 +1,14 @@
 package org.nrg.populate.xnat_objects.experiments
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize
 import groovyx.net.http.Method
+import org.nrg.populate.jackson.serializers.EmptySessionSerializer
 import org.nrg.populate.util.Globals
 
+/**
+ * 'Empty' in the sense that the session is created through the experiments API with things added later (instead of via session REST import)
+ */
+@JsonSerialize(using = EmptySessionSerializer)
 class EmptySession extends ImagingSession {
 
     @Override

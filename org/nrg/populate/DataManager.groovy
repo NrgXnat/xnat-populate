@@ -2,6 +2,7 @@ package org.nrg.populate
 
 import org.apache.commons.net.ftp.*
 import org.nrg.populate.enums.ActionRequired
+import org.nrg.populate.util.Globals
 import org.nrg.populate.util.PathUtils
 import org.nrg.populate.util.YamlUtils
 import org.nrg.populate.xnat_objects.Project
@@ -80,7 +81,7 @@ class DataManager {
         }
         if (requireUnzip.size() + requiredData.size() > 0) {
             (requiredData + requireUnzip).each { project ->
-                new AntBuilder().unzip(src: project.getDataPath(), dest: "data")
+                Globals.antBuilder.unzip(src: project.getDataPath(), dest: "data")
                 project.setDataPath(PathUtils.defaultPathForData(project.getId()))
             }
         }

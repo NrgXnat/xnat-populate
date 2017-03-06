@@ -10,5 +10,6 @@ class Globals {
     public static HTTPBuilder xnatClient
     public static List<Project> projects
     public static ExecutionMode mode = ExecutionMode.CREATE
+    public static final AntBuilder antBuilder = new AntBuilder()
 
 }

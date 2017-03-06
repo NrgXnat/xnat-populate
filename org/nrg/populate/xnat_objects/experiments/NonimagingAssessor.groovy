@@ -12,6 +12,8 @@ class NonimagingAssessor extends SubjectAssessor {
         this.label = label
     }
 
+    NonimagingAssessor() {}
+
     @Override
     void create() {
         upload()
