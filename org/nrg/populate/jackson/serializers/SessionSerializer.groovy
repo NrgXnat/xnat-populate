@@ -17,7 +17,7 @@ class SessionSerializer extends CustomSerializer<ImagingSession> {
     }
 
     private writeAssessors(JsonGenerator gen, ImagingSession session) {
-        final List<String> labels = session.collect { it.label }
+        final List<String> labels = session.assessors.collect { it.label }
         writeListFieldIfNonempty(gen, 'assessors', labels)
     }
 
