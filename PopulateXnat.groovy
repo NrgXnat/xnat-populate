@@ -67,7 +67,7 @@ if (exportMode) {
 
     XnatDriver xnat = new XnatDriver(user, pass, url, insecureSSL, secureUsers)
     xnat.initialize()
-    siteConfiguration.post()
+    if (siteConfiguration != null) siteConfiguration.post()
 
     if (clear) xnat.fresh()
     xnat.postData()
