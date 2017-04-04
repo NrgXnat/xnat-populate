@@ -2,8 +2,10 @@ package org.nrg.populate.jackson.serializers
 
 import com.fasterxml.jackson.core.JsonGenerator
 import com.fasterxml.jackson.databind.SerializerProvider
-import org.nrg.populate.xnat_objects.resources.Resource
-import org.nrg.populate.xnat_objects.resources.ResourceFile
+import org.nrg.populate.xnat_objects.extensions.ResourceExtension
+import org.nrg.populate.xnat_objects.extensions.ResourceFileExtension
+import org.nrg.xnat.pojo.resources.Resource
+import org.nrg.xnat.pojo.resources.ResourceFile
 
 class ResourceSerializer extends CustomSerializer<Resource> {
 
@@ -12,14 +14,14 @@ class ResourceSerializer extends CustomSerializer<Resource> {
         gen.writeObjectFieldStart(value.folder)
 
         final List<ResourceFile> complexFiles, simpleFiles
-        (complexFiles, simpleFiles) = value.resourceFiles.split { it.isComplex() }
+        (complexFiles, simpleFiles) = value.resourceFiles.split { (it.extension as ResourceFileExtension).isComplex() }
 
         if (!simpleFiles.isEmpty()) {
             gen.writeObjectField('files', simpleFiles.collect { it.name })
         }
 
         writeObjectListIfNonempty(gen, 'complexFiles', complexFiles)
-        writeStringFieldIfNonempty(gen, 'subFolder', value.subFolder)
+        writeStringFieldIfNonempty(gen, 'subFolder', (value.extension as ResourceExtension).subFolder)
 
         gen.writeEndObject()
     }

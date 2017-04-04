@@ -4,10 +4,10 @@ import com.fasterxml.jackson.core.JsonGenerator
 import com.fasterxml.jackson.databind.SerializerProvider
 import org.nrg.populate.enums.ExecutionMode
 import org.nrg.populate.util.Globals
-import org.nrg.populate.xnat_objects.Subject
-import org.nrg.populate.xnat_objects.experiments.Experiment
-import org.nrg.populate.xnat_objects.experiments.NonimagingAssessor
 import org.nrg.populate.xnat_objects.experiments.SimpleSession
+import org.nrg.xnat.pojo.Subject
+import org.nrg.xnat.pojo.experiments.Experiment
+import org.nrg.xnat.pojo.experiments.NonimagingAssessor
 
 class SubjectSerializer extends CustomSerializer<Subject> {
 
@@ -31,10 +31,10 @@ class SubjectSerializer extends CustomSerializer<Subject> {
     }
 
     private void writeStandardValues(JsonGenerator gen, Subject subject) {
-        writeStringFieldIfNonempty(gen, 'gender', subject.gender)
+        writeStringFieldIfNonempty(gen, 'gender', subject.gender.toString())
         writeIntFieldIfNonzero(gen, 'yob', subject.yob)
         writeIntFieldIfNonzero(gen, 'age', subject.age)
-        writeStringFieldIfNonempty(gen, 'handedness', subject.handedness)
+        writeStringFieldIfNonempty(gen, 'handedness', subject.handedness.toString())
         writeIntFieldIfNonzero(gen, 'education', subject.education)
         writeStringFieldIfNonempty(gen, 'race', subject.race)
         writeStringFieldIfNonempty(gen, 'ethnicity', subject.ethnicity)

@@ -2,8 +2,9 @@ package org.nrg.populate.jackson.serializers
 
 import com.fasterxml.jackson.core.JsonGenerator
 import com.fasterxml.jackson.databind.ser.std.StdSerializer
-import org.apache.commons.lang.StringUtils
+import org.apache.commons.lang3.StringUtils
 import org.nrg.populate.xnat_objects.resources.Resource
+import org.nrg.xnat.pojo.resources.Resource
 
 abstract class CustomSerializer<T> extends StdSerializer<T> {
 
@@ -19,7 +20,11 @@ abstract class CustomSerializer<T> extends StdSerializer<T> {
         if (value != null) generator.writeStringField(field, value)
     }
 
-    protected writeBooleanFileIfTrue = { JsonGenerator generator, String field, boolean value ->
+    protected writeListAsSpacedString = { JsonGenerator generator, String field, List value ->
+        if (value != null) generator.writeStringField(field, value.join(' '))
+    }
+
+    protected writeBooleanFieldIfTrue = { JsonGenerator generator, String field, boolean value ->
         if (value) generator.writeBooleanField(field, value)
     }
     

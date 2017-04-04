@@ -5,7 +5,8 @@ import org.nrg.populate.enums.ExecutionMode
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.PathUtils
 import org.nrg.populate.util.YamlUtils
-import org.nrg.populate.xnat_objects.Project
+import org.nrg.populate.xnat_objects.extensions.ProjectExtension
+import org.nrg.xnat.pojo.Project
 
 import java.nio.file.Files
 import java.nio.file.Paths
@@ -42,9 +43,9 @@ class Exporter {
 
     void buildFullProjects() {
         projectList.each { id ->
-            final Project project = Project.extractProject(id)
+            final Project project = ProjectExtension.extractProject(id)
             projects << project
-            project.setAdditionalValues()
+            (project.extension as ProjectExtension).setAdditionalValues()
             println "Project ${id} processed from XNAT..."
         }
     }

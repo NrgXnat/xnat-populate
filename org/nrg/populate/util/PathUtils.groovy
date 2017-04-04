@@ -1,9 +1,8 @@
 package org.nrg.populate.util
 
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.node.ObjectNode
 import org.nrg.populate.enums.ActionRequired
-import org.nrg.populate.xnat_objects.Project
+import org.nrg.populate.xnat_objects.extensions.ProjectExtension
+import org.nrg.xnat.pojo.Project
 
 import java.nio.file.Path
 import java.nio.file.Paths
@@ -48,18 +47,19 @@ class PathUtils {
     }
 
     static ActionRequired locateData(Project project) {
-        final String src = project.getSrc()
-        final String projectId = project.getId()
+        final ProjectExtension extension = project.extension as ProjectExtension
+        final String src = extension.src
+        final String projectId = project.id
         final File srcFile = (src != null) ? new File(src) : null
 
         if (src == 'empty') {
-            project.setDataPath(defaultPathForData(projectId))
+            extension.setDataPath(defaultPathForData(projectId))
             return ActionRequired.NONE
         }
 
         if (src != null) {
             if (srcFile.exists() && srcFile.isDirectory()) {
-                project.setDataPath(src)
+                extension.setDataPath(src)
                 println "Data folder for ${projectId} found in: ${src}"
                 return ActionRequired.NONE
             }
@@ -67,7 +67,7 @@ class PathUtils {
 
         for (String path in possibleDataPaths(project.getId())) {
             if (new File(path).exists() && new File(path).isDirectory()) {
-                project.setDataPath(path)
+                extension.setDataPath(path)
                 println "Data folder for ${projectId} found in: ${path}"
                 return ActionRequired.NONE
             }
@@ -75,7 +75,7 @@ class PathUtils {
 
         if (src != null) {
             if (srcFile.exists() && srcFile.isFile()) {
-                project.setDataPath(src)
+                extension.setDataPath(src)
                 println "Data zip for ${projectId} found in: ${src}"
                 return ActionRequired.UNZIP
             } else {
@@ -85,7 +85,7 @@ class PathUtils {
 
         for (String path in possibleZipPaths(projectId)) {
             if (new File(path).exists() && new File(path).isFile()) {
-                project.setDataPath(path)
+                extension.setDataPath(path)
                 println "Data zip for ${projectId} found in: ${path}"
                 return ActionRequired.UNZIP
             }

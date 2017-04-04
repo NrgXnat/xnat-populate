@@ -1,135 +1,51 @@
-package org.nrg.populate.xnat_objects.resources
+package org.nrg.populate.xnat_objects.extensions
 
-import com.fasterxml.jackson.annotation.JsonProperty
-import com.fasterxml.jackson.databind.annotation.JsonSerialize
 import groovy.io.FileType
 import org.apache.commons.io.FileUtils
-import org.apache.commons.lang.RandomStringUtils
-import org.apache.commons.lang.StringUtils
-import org.nrg.populate.jackson.serializers.ResourceSerializer
+import org.apache.commons.lang3.RandomStringUtils
+import org.apache.commons.lang3.StringUtils
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.PathUtils
 import org.nrg.populate.util.SerializationUtils
+import org.nrg.xnat.Extension
+import org.nrg.xnat.pojo.resources.Resource
+import org.nrg.xnat.pojo.resources.ResourceFile
 
 import java.nio.file.Files
 import java.nio.file.Path
 
 import static groovyx.net.http.Method.*
 
-@JsonSerialize(using = ResourceSerializer)
-abstract class Resource {
-    protected String project, subject, experiment, scan, assessor
-    protected String path
-    protected String subFolder
-    protected String folder
-    protected List<ResourceFile> resourceFiles = new ArrayList<>()
+class ResourceExtension implements Extension<Resource> {
 
-    abstract String resourceUrl()
+    Resource resource
+    String path
+    String subFolder // allow resources to sit in a folder within the project folder
 
-    protected void createResourceFolder() {
+    ResourceExtension(Resource resource) {
+        setResource(resource)
+        resource.extension(this)
+    }
+
+    private void createResourceFolder() {
         Globals.xnatClient.request(PUT) {
-            uri.path = "${resourceUrl()}/resources/${folder}"
+            uri.path = "${resource.resourceUrl()}/resources/${resource.folder}"
 
             response.success = { resp ->
-                println "Resource folder ${folder} created..."
+                println "Resource folder ${resource.folder} created..."
             }
 
             response.failure = { resp ->
-                println "Could not create resource folder ${folder} due to ${resp.statusLine}..."
+                println "Could not create resource folder ${resource.folder} due to ${resp.statusLine}..."
             }
         }
     }
 
     void uploadResources() {
         createResourceFolder()
-        resourceFiles.each { file ->
-            file.upload()
+        resource.resourceFiles.each { file ->
+            (file.extension as ResourceFileExtension).upload()
         }
-    }
-
-    String getProject() {
-        return project
-    }
-
-    void setProject(String project) {
-        this.project = project
-    }
-
-    String getSubject() {
-        return subject
-    }
-
-    void setSubject(String subject) {
-        this.subject = subject
-    }
-
-    String getExperiment() {
-        return experiment
-    }
-
-    void setExperiment(String experiment) {
-        this.experiment = experiment
-    }
-
-    String getScan() {
-        return scan
-    }
-
-    void setScan(String scan) {
-        this.scan = scan
-    }
-
-    String getAssessor() {
-        return assessor
-    }
-
-    void setAssessor(String assessor) {
-        this.assessor = assessor
-    }
-
-    String getPath() {
-        return path
-    }
-
-    void setPath(String path) {
-        this.path = path
-    }
-
-    String getSubFolder() {
-        return subFolder
-    }
-
-    void setSubFolder(String subFolder) {
-        this.subFolder = subFolder
-    }
-
-    String getFolder() {
-        return folder
-    }
-
-    void setFolder(String folder) {
-        this.folder = folder
-    }
-
-    @JsonProperty
-    void setLabel(String label) {
-        setFolder(label)
-    }
-
-    List<ResourceFile> getResourceFiles() {
-        return resourceFiles
-    }
-
-    @JsonProperty('files')
-    void setResourceFiles(String[] files) {
-        files.each { file ->
-            resourceFiles << new ResourceFile(file)
-        }
-    }
-
-    @JsonProperty('complexFiles')
-    void extractComplexFiles(Map<String, Map> fileMaps) {
-        resourceFiles.addAll(SerializationUtils.deserializeMapList(fileMaps, 'name', ResourceFile.class))
     }
 
     String getEffectivePath() {
@@ -142,31 +58,31 @@ abstract class Resource {
 
     void setAdditionalValues(String path) {
         setPath(path)
-        resourceFiles.each { file ->
-            file.setResourceFolder(this)
+        resource.resourceFiles.each { file ->
+            file.setResourceFolder(resource)
         }
     }
 
-    void copyValuesTo(Resource resource) {
-        if (project != null) resource.setProject(project)
-        if (subject != null) resource.setSubject(subject)
-        if (experiment != null) resource.setExperiment(experiment)
-        if (assessor != null) resource.setAssessor(assessor)
-        if (scan != null) resource.setScan(scan)
+    void copyValuesTo(Resource destination) {
+        if (resource.project != null) destination.setProject(resource.project)
+        if (resource.subject != null) destination.setSubject(resource.subject)
+        if (resource.subjectAssessor != null) destination.setSubjectAssessor(resource.subjectAssessor)
+        if (resource.sessionAssessor != null) destination.setSessionAssessor(resource.sessionAssessor)
+        if (resource.scan != null) destination.setScan(resource.scan)
     }
 
     // call on a dummy Resource object at the correct level
     List<Resource> extractResources() {
-        final Class<? extends Resource> resourceClass = this.class
+        final Class<? extends Resource> resourceClass = resource.class
         final List resourceMaps = Globals.xnatClient.request(GET) {
-            uri.path = "${resourceUrl()}/resources"
+            uri.path = "${resource.resourceUrl()}/resources"
             uri.query = ['format' : 'json']
         }.ResultSet.Result
 
         final List<Resource> resources = SerializationUtils.deserializeList(resourceMaps, resourceClass, false)
         resources.each { resource ->
             copyValuesTo(resource)
-            resource.extractFileData()
+            (resource.extension as ResourceExtension).extractFileData()
         }
         resources
     }
@@ -175,7 +91,7 @@ abstract class Resource {
         final Path download = Files.createTempFile('XNAT_temp_file', '.zip')
 
         Globals.xnatClient.request(GET) {
-            uri.path = "${resourceUrl()}/resources/${folder}/files"
+            uri.path = "${resource.resourceUrl()}/resources/${resource.folder}/files"
             uri.query = ['format' : 'zip']
 
             response.success = { resp, content ->
@@ -187,7 +103,7 @@ abstract class Resource {
 
     protected void extractFileData() {
         final List<Map> fileResponse = Globals.xnatClient.request(GET) {
-            uri.path = "${resourceUrl()}/resources/${folder}/files"
+            uri.path = "${resource.resourceUrl()}/resources/${resource.folder}/files"
             uri.query = ['format' : 'json']
         }.ResultSet.Result
 
@@ -203,7 +119,7 @@ abstract class Resource {
         final Path tempDir = Files.createTempDirectory('XP')
         final Path resourceZip = downloadResource()
         final String resourceDirName = "resource_${RandomStringUtils.randomAlphanumeric(10)}"
-        final Path resourceDir = PathUtils.exportDir(project).resolve(resourceDirName)
+        final Path resourceDir = PathUtils.exportDir(resource.project.id).resolve(resourceDirName)
 
         setSubFolder(resourceDirName)
         Files.createDirectory(resourceDir)
@@ -217,16 +133,18 @@ abstract class Resource {
 
             Files.copy(unzippedResources.resolve(name), resourceDir.resolve(name))
             Files.delete(unzippedResources.resolve(name))
-            final ResourceFile resourceFile = new ResourceFile(name)
+            final ResourceFile resourceFile = new ResourceFile(resource, name)
+            resourceFile.extension(new ResourceFileExtension(resourceFile))
             if (StringUtils.isNotEmpty(content)) resourceFile.setContent(content)
-            resourceFiles << resourceFile
+            resource.resourceFiles << resourceFile
         }
 
         if (!filesInSubdirs.isEmpty()) {
             Globals.antBuilder.zip(basedir: unzippedResources, destfile: resourceDir.resolve('otherfiles.zip'))
-            final ResourceFile resourceFile = new ResourceFile('otherfiles.zip')
+            final ResourceFile resourceFile = new ResourceFile(resource, 'otherfiles.zip')
+            resourceFile.extension(new ResourceFileExtension(resourceFile))
             resourceFile.setUnzip(true)
-            resourceFiles << resourceFile
+            resource.resourceFiles << resourceFile
         }
 
         tempDir.deleteDir()

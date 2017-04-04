@@ -35,10 +35,6 @@ class Anonymization {
         this.data = data
     }
 
-    Anonymization(Map<String, String> anonSingletonMap) {
-        this(anonSingletonMap.keySet()[0], anonSingletonMap[anonSingletonMap.keySet()[0]])
-    }
-
     private String readScript() {
         switch (location) {
             case ScriptLocation.FILE:

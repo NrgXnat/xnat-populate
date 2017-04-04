@@ -4,7 +4,7 @@ import com.fasterxml.jackson.core.JsonGenerator
 import com.fasterxml.jackson.databind.SerializerProvider
 import org.nrg.populate.enums.ExecutionMode
 import org.nrg.populate.util.Globals
-import org.nrg.populate.xnat_objects.experiments.Scan
+import org.nrg.xnat.pojo.experiments.Scan
 
 class ScanSerializer extends CustomSerializer<Scan> {
 

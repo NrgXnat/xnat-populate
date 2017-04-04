@@ -1,6 +1,7 @@
 package org.nrg.populate.xnat_collections
 
 import org.nrg.populate.util.Globals
+import org.nrg.xnat.pojo.User
 
 import static groovyx.net.http.ContentType.JSON
 import static groovyx.net.http.Method.GET
@@ -16,14 +17,7 @@ class Users {
         } as List
     }
 
-    static boolean exists(String user) {
-        users.contains(user)
+    static User constructDefault(String username) {
+        new User(username).password(username).firstName('Sample').lastName('User').email('xnatselenium@gmail.com').verified(true).enabled(true)
     }
-
-    static void addUserToGroup(String user, String group) {
-        Globals.xnatClient.request(PUT) {
-            uri.path = "/xapi/users/${user}/groups/${group}"
-        }
-    }
-
 }

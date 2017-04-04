@@ -47,8 +47,8 @@ class SiteConfiguration {
     }
 
     @JsonProperty('anon')
-    void setAnonymization(Map<String, String> anonMap) {
-        this.anonymization = new Anonymization(anonMap)
+    void setAnonymization(Anonymization anonymization) {
+        this.anonymization = anonymization
     }
 
     Map<String, String> getSiteConfig() {
@@ -108,7 +108,7 @@ class SiteConfiguration {
 
     private void postPipelines() {
         pipelines.each { pipeline ->
-            Pipelines.addToSite(pipeline)
+            pipeline.addToSite()
         }
     }
 

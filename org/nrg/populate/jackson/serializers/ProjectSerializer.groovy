@@ -5,8 +5,8 @@ import com.fasterxml.jackson.databind.SerializerProvider
 import org.nrg.populate.enums.ExecutionMode
 import org.nrg.populate.util.Globals
 import org.nrg.populate.xnat_collections.Investigators
-import org.nrg.populate.xnat_objects.Investigator
-import org.nrg.populate.xnat_objects.Project
+import org.nrg.xnat.pojo.Investigator
+import org.nrg.xnat.pojo.Project
 
 class ProjectSerializer extends CustomSerializer<Project> {
 
@@ -52,8 +52,8 @@ class ProjectSerializer extends CustomSerializer<Project> {
 
         // fields exactly the same as in YAML versus PUT to XNAT
         writeStringFieldIfNonnull(gen, 'description', value.description)
-        writeStringFieldIfNonnull(gen, 'keywords', value.keywords)
-        writeStringFieldIfNonnull(gen, 'accessibility', value.accessibility.name)
+        writeListAsSpacedString(gen, 'keywords', value.keywords)
+        writeStringFieldIfNonnull(gen, 'accessibility', value.accessibility.toString())
 
         gen.writeEndObject()
     }

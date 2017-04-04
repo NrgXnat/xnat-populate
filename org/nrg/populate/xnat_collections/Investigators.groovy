@@ -3,7 +3,8 @@ package org.nrg.populate.xnat_collections
 import groovyx.net.http.Method
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.SerializationUtils
-import org.nrg.populate.xnat_objects.Investigator
+import org.nrg.populate.xnat_objects.extensions.InvestigatorExtension
+import org.nrg.xnat.pojo.Investigator
 
 class Investigators {
 
@@ -14,7 +15,7 @@ class Investigators {
     }
 
     static String getId(String firstName, String lastName) {
-        getByName(firstName, lastName).id
+        (getByName(firstName, lastName).extension as InvestigatorExtension).id
     }
 
     static String getId(Investigator investigator) {

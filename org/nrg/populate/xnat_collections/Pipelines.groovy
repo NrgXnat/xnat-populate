@@ -22,27 +22,4 @@ class Pipelines {
         pipelines.containsKey(pipeline)
     }
 
-    static void addToSite(Pipeline pipeline) {
-        setup(pipeline, "Successfully added pipeline ${pipeline.name} to the site.", "Failed to add pipeline ${pipeline.name} to the site")
-    }
-
-    static void addToProject(Pipeline pipeline) {
-        setup(pipeline, "Successfully added pipeline ${pipeline.name} to project.", "Failed to add pipeline ${pipeline.name} to project")
-    }
-
-    private static void setup(Pipeline pipeline, String successMessage, String failureMessage) {
-        Globals.xnatClient.request(POST) {
-            uri.path = '/app/action/ManagePipeline'
-            send(URLENC, pipeline.properties)
-
-            response.success = { resp, reader ->
-                assert resp.statusLine.getStatusCode() == 200
-                println successMessage
-            }
-
-            response.failure = { resp, reader ->
-                println "${failureMessage} due to ${resp.statusLine}."
-            }
-        }
-    }
 }

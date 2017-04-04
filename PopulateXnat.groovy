@@ -1,5 +1,5 @@
 #!/usr/bin/env groovy
-import org.apache.commons.lang.StringUtils
+import org.apache.commons.lang3.StringUtils
 import org.nrg.populate.DataManager
 import org.nrg.populate.Exporter
 import org.nrg.populate.XnatDriver
@@ -7,7 +7,11 @@ import org.nrg.populate.util.Globals
 import org.nrg.populate.util.YamlUtils
 import org.nrg.populate.xnat_objects.SiteConfiguration
 
+@GrabResolver(name='NRG Release Repo', root='https://nrgxnat.jfrog.io/nrgxnat/libs-release')
+@GrabResolver(name='NRG Snapshot Repo', root='https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot')
 @Grapes([
+        @Grab(group='org.nrg', module='xnat-pojos', version='1.0-SNAPSHOT'),
+        @Grab(group='org.apache.commons', module='commons-lang3', version='3.5'),
         @Grab(group='org.codehaus.groovy.modules.http-builder', module='http-builder', version='0.7.1'),
         @Grab(group='org.apache.httpcomponents', module='httpclient', version='4.2.5'),
         @Grab(group='org.apache.httpcomponents', module='httpmime', version='4.2.5'),
@@ -72,5 +76,3 @@ if (exportMode) {
     if (clear) xnat.fresh()
     xnat.postData()
 }
-
-System.exit(0)

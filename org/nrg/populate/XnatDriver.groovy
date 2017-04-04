@@ -4,8 +4,12 @@ import groovyx.net.http.HTTPBuilder
 import org.nrg.populate.util.Globals
 import org.nrg.populate.xnat_collections.Investigators
 import org.nrg.populate.xnat_collections.Users
-import org.nrg.populate.xnat_objects.Investigator
-import org.nrg.populate.xnat_objects.Project
+import org.nrg.populate.xnat_objects.extensions.InvestigatorExtension
+import org.nrg.populate.xnat_objects.extensions.ProjectExtension
+import org.nrg.populate.xnat_objects.extensions.SubjectExtension
+import org.nrg.populate.xnat_objects.extensions.experiments.ExperimentExtension
+import org.nrg.xnat.pojo.Investigator
+import org.nrg.xnat.pojo.Project
 
 import static groovyx.net.http.ContentType.*
 import static groovyx.net.http.Method.*
@@ -79,19 +83,19 @@ class XnatDriver {
         createInvestigators()
 
         projects.each { project ->
-            project.createProject()
+            (project.extension as ProjectExtension).createProject()
         }
 
         projects.each { project ->
             project.subjects.each { subject ->
-                subject.createSubject()
+                (subject.extension as SubjectExtension).createSubject()
             }
         }
 
         projects.each { project ->
             project.subjects.each { subject ->
                 subject.experiments.each { experiment ->
-                    experiment.create()
+                    (experiment.extension as ExperimentExtension).create()
                 }
             }
         }
@@ -104,15 +108,15 @@ class XnatDriver {
             final Set<String> allRequiredUsers = []
 
             projects.each { project ->
-                (project.owners + project.members + project.collaborators).each { user ->
+                (project.owners.username + project.members.username + project.collaborators.username).each { user ->
                     allRequiredUsers << user
                 }
             }
 
-            final Set<String> usersToCreate = allRequiredUsers - xnatUsers.toSet()
+            final Set<String> usersToCreate = allRequiredUsers - xnatUsers
 
             //noinspection GroovyAssignabilityCheck
-            allRequiredUsers.intersect(xnatUsers.toSet()).each { user ->
+            allRequiredUsers.intersect(xnatUsers).each { user ->
                 println "XNAT user '${user}' already exists..."
             }
 
@@ -121,7 +125,7 @@ class XnatDriver {
                 restClient.request(POST) {
                     uri.path = '/xapi/users'
                     requestContentType = JSON
-                    body = ['email': 'xnatselenium@gmail.com', 'username': user, 'password': user, 'enabled': 'true', 'verified': 'true', 'firstName': 'Sample', 'lastName': 'User']
+                    body = Users.constructDefault(user)
 
                     response.success = {
                         println "Successfully created XNAT user '${user}'."
@@ -139,14 +143,14 @@ class XnatDriver {
         projects.each { project ->
             final Set<Investigator> projectInvestigators = project.investigators
             final Investigator projectPI = project.pi
-            if (projectPI != null) projectInvestigators.add(projectPI)
+            if (projectPI != null) projectInvestigators << projectPI
 
             requiredInvestigators.addAll(projectInvestigators)
         }
 
         final Set<Investigator> investigatorsToCreate = requiredInvestigators - currentInvestigators
         investigatorsToCreate.each { investigator ->
-            investigator.create()
+            (investigator.extension as InvestigatorExtension).create()
         }
         Investigators.fullListInvestigators = Investigators.queryAllFromXnat()
     }

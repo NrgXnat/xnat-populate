@@ -2,7 +2,7 @@ package org.nrg.populate.jackson.serializers
 
 import com.fasterxml.jackson.core.JsonGenerator
 import com.fasterxml.jackson.databind.SerializerProvider
-import org.nrg.populate.xnat_objects.experiments.ImagingSession
+import org.nrg.xnat.pojo.experiments.ImagingSession
 
 class SessionSerializer extends CustomSerializer<ImagingSession> {
 

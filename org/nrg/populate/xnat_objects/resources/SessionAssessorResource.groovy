@@ -1,9 +1,0 @@
-package org.nrg.populate.xnat_objects.resources
-
-class SessionAssessorResource extends Resource {
-
-    String resourceUrl() {
-        "/data/projects/${project}/subjects/${subject}/experiments/${experiment}/assessors/${assessor}"
-    }
-
-}

@@ -2,10 +2,10 @@ package org.nrg.populate.util
 
 import org.nrg.populate.jackson.object_mapping.YamlObjectMapper
 import org.nrg.populate.xnat_objects.Pipeline
-import org.nrg.populate.xnat_objects.Project
+import org.nrg.xnat.pojo.Project
 
 class YamlUtils {
-    private static final List<Project> projectList = new ArrayList<>()
+    private static final List<Project> projectList = []
     private static final YamlObjectMapper yamlObjectMapper = new YamlObjectMapper()
 
     static List<Project> deserializeProjects(List<String> projects) {
@@ -13,7 +13,7 @@ class YamlUtils {
         projects.each { project ->
             final String yamlPath = PathUtils.findYaml(project)
             if (yamlPath != null) {
-                projectList << deserializeYaml(yamlPath, Project.class)
+                projectList << deserializeYaml(yamlPath, Project)
                 println "Parsed YAML for project ${project}."
             }
         }
@@ -22,7 +22,7 @@ class YamlUtils {
     }
 
     static Pipeline deserializePipeline(String pipeline) {
-        new Pipeline(pipeline, deserializeYaml("pipelines/${pipeline}.yaml", Map.class))
+        new Pipeline(pipeline, deserializeYaml("pipelines/${pipeline}.yaml", Map))
     }
 
     static List<Project> getProjects() {
@@ -35,10 +35,6 @@ class YamlUtils {
 
     static <X> X deserializeString(String yaml, Class<X> deserializedObjectClass) {
         yamlObjectMapper.readValue(yaml, deserializedObjectClass)
-    }
-
-    static <X> List<X> deserializeResources(Map<String, Map> resourceMap, Class<X> resourceClass) {
-        SerializationUtils.deserializeMapList(resourceMap, 'folder', resourceClass)
     }
 
     static void writeToFile(File file, Object object) {
