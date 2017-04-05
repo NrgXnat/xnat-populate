@@ -5,6 +5,7 @@ import org.nrg.populate.xnat_collections.Pipelines
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.SerializationUtils
 import org.nrg.populate.util.YamlUtils
+import org.nrg.xnat.pojo.DataType
 
 import static groovyx.net.http.ContentType.*
 import static groovyx.net.http.Method.*
@@ -107,6 +108,7 @@ class SiteConfiguration {
     }
 
     private void postPipelines() {
+        readPipelines()
         pipelines.each { pipeline ->
             pipeline.addToSite()
         }

@@ -11,6 +11,7 @@ import org.nrg.populate.xnat_objects.extensions.ProjectExtension
 import org.nrg.populate.xnat_objects.extensions.ResourceExtension
 import org.nrg.populate.xnat_objects.extensions.ShareExtension
 import org.nrg.populate.xnat_objects.extensions.SubjectExtension
+import org.nrg.xnat.pojo.DataType
 import org.nrg.xnat.pojo.Project
 import org.nrg.xnat.pojo.Subject
 import org.nrg.xnat.pojo.experiments.ImagingSession
@@ -196,7 +197,7 @@ class ImagingSessionExtension extends SubjectAssessorExtension<ImagingSession> {
         }
 
         session.setScans(complexScanObjects)
-        session.setXsiType(sessionMap['xsiType'] as String)
+        session.setDataType(new DataType().xsiType(sessionMap['xsiType'] as String))
 
         session
     }

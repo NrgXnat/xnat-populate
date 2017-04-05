@@ -8,6 +8,6 @@ class EmptySessionSerializer extends SessionSerializer {
     @Override
     protected void injectAdditionalFields(JsonGenerator gen, ImagingSession session) {
         gen.writeStringField('src', 'empty')
-        gen.writeStringField('xsiType', session.xsiType)
+        gen.writeStringField('xsiType', session.dataType.xsiType)
     }
 }
