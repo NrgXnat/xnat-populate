@@ -1,7 +1,7 @@
 package org.nrg.populate.jackson.deserializers
 
 import com.fasterxml.jackson.databind.module.SimpleModule
-import org.nrg.populate.xnat_objects.Anonymization
+import org.nrg.xnat.pojo.AnonScript
 import org.nrg.xnat.pojo.Investigator
 import org.nrg.xnat.pojo.Project
 import org.nrg.xnat.pojo.Subject
@@ -20,7 +20,7 @@ class XnatDeserializationModule {
     static SimpleModule build() {
         final SimpleModule module = new SimpleModule("XNAT_Deserializers")
 
-        module.addDeserializer(Anonymization, new AnonymizationDeserializer())
+        module.addDeserializer(AnonScript, new AnonScriptDeserializer())
         module.addDeserializer(Investigator, new InvestigatorDeserializer())
 
         module.addDeserializer(Project, new ProjectDeserializer())

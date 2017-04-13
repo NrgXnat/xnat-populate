@@ -1,53 +1,34 @@
-package org.nrg.populate.xnat_objects
+package org.nrg.populate.xnat_objects.extensions
 
 import groovyx.net.http.ContentType
 import groovyx.net.http.HTTPBuilder
 import groovyx.net.http.Method
 import org.nrg.populate.util.Globals
+import org.nrg.xnat.pojo.AnonScript
+import org.nrg.xnat.pojo.extensions.AnonScriptExtension
 
-class Anonymization {
+class ScriptExtension extends AnonScriptExtension {
 
-    private ScriptLocation location
-    private String data
+    ScriptExtension(AnonScript script, String location, String locationData) {
+        super(script, location, locationData)
+    }
 
-    private enum ScriptLocation {
-        FILE ('file'),
-        URL  ('url')
+    @Override
+    String readScriptFromFile() {
+        script.contents = new File(locationData).text
+        return script.contents
+    }
 
-        private final String location
-
-        ScriptLocation(String location) {
-            this.location = location
-        }
-
-        static ScriptLocation get(String location) {
-            for (ScriptLocation possibleLocation : values()) {
-                if (possibleLocation.location == location) {
-                    return possibleLocation
-                }
+    @Override
+    String readScriptFromURL() {
+        new HTTPBuilder(locationData).request(Method.GET) { req ->
+            uri = locationData
+            response.success = { resp, reader ->
+                assert resp.statusLine.statusCode == 200
+                println "Anon script found at URL: ${locationData}"
+                script.contents = reader.text as String
+                return script.contents
             }
-            return null
-        }
-    }
-
-    Anonymization(String location, String data) {
-        this.location = ScriptLocation.get(location)
-        this.data = data
-    }
-
-    private String readScript() {
-        switch (location) {
-            case ScriptLocation.FILE:
-                return new File(data).text
-            case ScriptLocation.URL:
-                new HTTPBuilder(data).request(Method.GET) { req ->
-                    uri = data
-                    response.success = { resp, reader ->
-                        assert resp.statusLine.statusCode == 200
-                        println "Anon script found at URL: ${data}"
-                        return reader.text
-                    }
-                }
         }
     }
 
@@ -62,7 +43,7 @@ class Anonymization {
     private void upload(String url) {
         Globals.xnatClient.request(Method.PUT, ContentType.TEXT) {
             uri.path = url
-            body = readScript()
+            body = script.getContents()
 
             response.success = { resp ->
                 assert resp.statusLine.statusCode == 200
@@ -89,4 +70,5 @@ class Anonymization {
             }
         }
     }
+
 }

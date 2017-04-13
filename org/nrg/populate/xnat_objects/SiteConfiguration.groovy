@@ -5,6 +5,8 @@ import org.nrg.populate.xnat_collections.Pipelines
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.SerializationUtils
 import org.nrg.populate.util.YamlUtils
+import org.nrg.populate.xnat_objects.extensions.ScriptExtension
+import org.nrg.xnat.pojo.AnonScript
 import org.nrg.xnat.pojo.DataType
 
 import static groovyx.net.http.ContentType.*
@@ -14,7 +16,7 @@ class SiteConfiguration {
 
     private Map<String, Map<String, String>> pipelineMaps
     private List<Pipeline> pipelines = []
-    private Anonymization anonymization
+    private AnonScript anonScript
     private Map<String, String> siteConfig = [:]
     private List<DataType> dataTypes = []
 
@@ -43,13 +45,13 @@ class SiteConfiguration {
         }
     }
 
-    Anonymization getAnonymization() {
-        return anonymization
+    AnonScript getAnonScript() {
+        return anonScript
     }
 
     @JsonProperty('anon')
-    void setAnonymization(Anonymization anonymization) {
-        this.anonymization = anonymization
+    void setAnonScript(AnonScript anonScript) {
+        this.anonScript = anonScript
     }
 
     Map<String, String> getSiteConfig() {
@@ -102,8 +104,8 @@ class SiteConfiguration {
     }
 
     private void postAnon() {
-        if (anonymization != null) {
-            anonymization.uploadToSite()
+        if (anonScript != null) {
+            (anonScript.extension as ScriptExtension).uploadToSite()
         }
     }
 

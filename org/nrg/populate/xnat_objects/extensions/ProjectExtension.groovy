@@ -4,10 +4,9 @@ import org.nrg.populate.util.Globals
 import org.nrg.populate.util.SerializationUtils
 import org.nrg.populate.util.YamlUtils
 import org.nrg.populate.xnat_collections.Pipelines
-import org.nrg.populate.xnat_collections.Users
-import org.nrg.populate.xnat_objects.Anonymization
 import org.nrg.populate.xnat_objects.Pipeline
 import org.nrg.xnat.Extension
+import org.nrg.xnat.pojo.AnonScript
 import org.nrg.xnat.pojo.Investigator
 import org.nrg.xnat.pojo.Project
 import org.nrg.xnat.pojo.Subject
@@ -24,7 +23,7 @@ class ProjectExtension implements Extension<Project> {
     Project project
     String src
     String dataPath
-    Anonymization anonymization
+    AnonScript anonScript
     // TODO: secondarySubjects
 
     private Map<String, Map<String, String>> pipelineMaps = [:]
@@ -120,8 +119,8 @@ class ProjectExtension implements Extension<Project> {
     }
 
     private void setupAnon() {
-        if (anonymization != null) {
-            anonymization.uploadToProject(project.id)
+        if (anonScript != null) {
+            (anonScript.extension as ScriptExtension).uploadToProject(project.id)
         }
     }
 
@@ -147,7 +146,7 @@ class ProjectExtension implements Extension<Project> {
         extension.extractUsers()
         extension.extractResources()
         extension.extractSubjects()
-        // TODO: anonymization?
+        // TODO: anonScript?
         project
     }
 
