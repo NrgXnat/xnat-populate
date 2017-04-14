@@ -50,6 +50,16 @@ abstract class CustomDeserializer<T> extends StdDeserializer<T> {
         }
     }
 
+    protected void setSimpleStringList(JsonNode parentNode, String field, Closure method) {
+        if (fieldNonnull(parentNode, field)) {
+            method(
+                    parentNode.get(field).collect { textNode ->
+                        textNode.asText()
+                    }
+            )
+        }
+    }
+
     protected void setMapList(JsonNode parentNode, String field, ObjectCodec codec, Class objectClass, String injectKeyAs, Closure setListMethod) {
         if (fieldNonnull(parentNode, field)) {
             setListMethod(parentNode.get(field).fields().collect { entry ->

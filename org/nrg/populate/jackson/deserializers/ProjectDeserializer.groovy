@@ -56,6 +56,7 @@ class ProjectDeserializer extends CustomDeserializer<Project> {
         setObject(node, 'anon', p.codec, AnonScript, extension.&setAnonScript)
         setStringIfNonnull(node, 'src', extension.&setSrc)
         if (fieldNonnull(node, 'pipelines')) extension.setPipelineMaps((p.codec as ObjectMapper).readValue(node.get('pipelines').toString(), NESTED_STRING_MAP) as Map<String, Map<String, String>>)
+        setSimpleStringList(node, 'pluginDependencies', extension.&setPluginDependencies)
 
         project
     }

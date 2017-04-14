@@ -12,8 +12,4 @@ class Globals {
     public static ExecutionMode mode = ExecutionMode.CREATE
     public static final AntBuilder antBuilder = new AntBuilder()
 
-    static Project projectLookup(String projectId) {
-        projects.find { it.id == projectId }
-    }
-
 }

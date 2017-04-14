@@ -28,6 +28,7 @@ class ProjectExtension implements Extension<Project> {
 
     private Map<String, Map<String, String>> pipelineMaps = [:]
     private final List<Pipeline> pipelines = []
+    private final List<String> pluginDependencies = []
 
     ProjectExtension(Project project) {
         setProject(project)
@@ -48,6 +49,14 @@ class ProjectExtension implements Extension<Project> {
 
     void setPipelines(List<Pipeline> pipelines) {
         ListUtils.copyInto(pipelines, this.pipelines)
+    }
+
+    List<String> getPluginDependencies() {
+        return pluginDependencies
+    }
+
+    void setPluginDependencies(List<String> pluginDependencies) {
+        ListUtils.copyInto(pluginDependencies, this.pluginDependencies)
     }
 
     void readPipelines() {

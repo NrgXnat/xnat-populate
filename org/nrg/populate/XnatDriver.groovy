@@ -62,10 +62,30 @@ class XnatDriver {
         }
     }
 
+    void checkPlugins() {
+        if (projects.any { !(it.extension as ProjectExtension).pluginDependencies.isEmpty()} ) {
+            final Set<String> installedPlugins = restClient.request(GET, JSON) {
+                uri.path = '/xapi/plugins'
+            }.keySet()
+
+            projects.findAll { !(it.extension as ProjectExtension).pluginDependencies.isEmpty() }.each { project ->
+                final Set<String> projectRequirements = (project.extension as ProjectExtension).pluginDependencies.toSet()
+                if (installedPlugins.containsAll(projectRequirements)) {
+                    println "XNAT plugin requirements for project ${project} are all satisfied..."
+                } else {
+                    println "XNAT plugin requirements are not satisfied for project ${project}. Missing plugins: ${projectRequirements - installedPlugins}."
+                    throw new RuntimeException()
+                }
+            }
+        } else {
+            println 'None of the XNAT projects selected require XNAT plugins. Skipping plugin checks...'
+        }
+    }
+
     void fresh() {
-        println "Deleting existing projects..."
+        println 'Deleting existing projects...'
         def request = restClient.request(GET, JSON) { req ->
-            uri.path = "/data/projects"
+            uri.path = '/data/projects'
         }
         for (String id in request.ResultSet.Result.ID) {
             if (projects.any {it.id == id}) {
