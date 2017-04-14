@@ -5,9 +5,9 @@ import com.fasterxml.jackson.core.JsonProcessingException
 import com.fasterxml.jackson.databind.DeserializationContext
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
-import org.nrg.populate.xnat_objects.Anonymization
 import org.nrg.populate.xnat_objects.extensions.ProjectExtension
 import org.nrg.populate.xnat_objects.extensions.UserExtension
+import org.nrg.xnat.pojo.AnonScript
 import org.nrg.xnat.pojo.Investigator
 import org.nrg.xnat.pojo.Project
 import org.nrg.xnat.pojo.Subject
@@ -53,7 +53,7 @@ class ProjectDeserializer extends CustomDeserializer<Project> {
         setResources(node, p.codec, ProjectResource, project.&setProjectResources)
         setMapList(node, 'subjects', p.codec, Subject, 'label', project.&setSubjects)
 
-        setObject(node, 'anon', p.codec, Anonymization, extension.&setAnonymization)
+        setObject(node, 'anon', p.codec, AnonScript, extension.&setAnonScript)
         setStringIfNonnull(node, 'src', extension.&setSrc)
         if (fieldNonnull(node, 'pipelines')) extension.setPipelineMaps((p.codec as ObjectMapper).readValue(node.get('pipelines').toString(), NESTED_STRING_MAP) as Map<String, Map<String, String>>)
 
