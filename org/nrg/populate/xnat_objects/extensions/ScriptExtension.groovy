@@ -33,11 +33,11 @@ class ScriptExtension extends AnonScriptExtension {
     }
 
     void uploadToSite() {
-        upload('/xapi/anonymize/site')
+        upload('xapi/anonymize/site')
     }
 
     void uploadToProject(String project) {
-        upload("/xapi/anonymize/projects/${project}")
+        upload("xapi/anonymize/projects/${project}")
     }
 
     private void upload(String url) {

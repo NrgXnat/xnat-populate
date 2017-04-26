@@ -98,7 +98,7 @@ class SubjectExtension implements Extension<Subject> {
         extractResourcesFor(nonimagingSessionObjects)
 
         nonimagingSessionObjects.each { assessor ->
-            XMLUtils.extractExperimentXmlFromXnat("/data/projects/${subject.project}/subjects/${subject}/experiments/${assessor}", PathUtils.exportDir(subject.project.id).resolve("${assessor}.xml").toFile())
+            XMLUtils.extractExperimentXmlFromXnat("data/projects/${subject.project}/subjects/${subject}/experiments/${assessor}", PathUtils.exportDir(subject.project.id).resolve("${assessor}.xml").toFile())
         }
 
         imagingSessions.each { sessionMap ->

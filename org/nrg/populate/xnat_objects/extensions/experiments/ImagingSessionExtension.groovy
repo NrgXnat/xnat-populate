@@ -210,7 +210,7 @@ class ImagingSessionExtension extends SubjectAssessorExtension<ImagingSession> {
 
         assessorMaps.each { assessor ->
             final String assessorLabel = assessor['label']
-            XMLUtils.extractExperimentXmlFromXnat("/data/projects/${experiment.primaryProject}/subjects/${experiment.subject}/experiments/${experiment}/assessors/${assessorLabel}", PathUtils.exportDir(experiment.primaryProject.id).resolve("${assessorLabel}.xml").toFile())
+            XMLUtils.extractExperimentXmlFromXnat("data/projects/${experiment.primaryProject}/subjects/${experiment.subject}/experiments/${experiment}/assessors/${assessorLabel}", PathUtils.exportDir(experiment.primaryProject.id).resolve("${assessorLabel}.xml").toFile())
 
             final SessionAssessor sessionAssessor = new SessionAssessor().label(assessorLabel) as SessionAssessor
             final SessionAssessorExtension extension = new SessionAssessorExtension(sessionAssessor)

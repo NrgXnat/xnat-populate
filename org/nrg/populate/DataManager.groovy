@@ -54,8 +54,6 @@ class DataManager {
                 default:
                     break
             }
-
-            (project.extension as ProjectExtension).setAdditionalValues()
         }
 
         if (requiredData.size() > 0) {
@@ -85,6 +83,10 @@ class DataManager {
                 Globals.antBuilder.unzip(src: (project.extension as ProjectExtension).getDataPath(), dest: "data")
                 (project.extension as ProjectExtension).setDataPath(PathUtils.defaultPathForData(project.getId()))
             }
+        }
+
+        projectList.each { project ->
+            (project.extension as ProjectExtension).setAdditionalValues()
         }
     }
 }
