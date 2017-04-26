@@ -21,7 +21,7 @@ class InvestigatorExtension implements Extension<Investigator> {
     void create() {
         println "Creating XNAT project investigator '${investigator.firstname} ${investigator.lastname}'..."
         Globals.xnatClient.request(POST, JSON) { req ->
-            uri.path = '/xapi/investigators'
+            uri.path = 'xapi/investigators'
             body = SerializationUtils.serializeToMap(investigator)
         }
     }

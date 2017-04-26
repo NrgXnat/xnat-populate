@@ -92,7 +92,7 @@ class ProjectExtension implements Extension<Project> {
 
     private void sendBasicProject() {
         Globals.xnatClient.request(PUT) {
-            uri.path = "/data/projects/${project}"
+            uri.path = "data/projects/${project}"
             uri.query = SerializationUtils.serializeToMap(project)
 
             response.success = { resp, reader ->
@@ -161,7 +161,7 @@ class ProjectExtension implements Extension<Project> {
 
     private static Project extractProjectFields(String projectId) {
         final Map projectResponse = Globals.xnatClient.request(GET) {
-            uri.path = "/data/projects/${projectId}"
+            uri.path = "data/projects/${projectId}"
             uri.query = ['format' : 'json']
         } as Map
         final Project project = SerializationUtils.deserializeObject(projectResponse.items.data_fields.get(0), Project, false)
@@ -187,7 +187,7 @@ class ProjectExtension implements Extension<Project> {
 
     private void extractAccessibility() {
         Globals.xnatClient.request(GET) {
-            uri.path = "/data/projects/${project}/accessibility"
+            uri.path = "data/projects/${project}/accessibility"
 
             response.success = { resp, reader ->
                 project.setAccessibility((reader as InputStreamReader).getText())
@@ -201,7 +201,7 @@ class ProjectExtension implements Extension<Project> {
 
     private void extractUsers() {
         Map userList = Globals.xnatClient.request(GET) {
-            uri.path = "/data/projects/${project}/users"
+            uri.path = "data/projects/${project}/users"
             uri.query = ['format' : 'json']
         } as Map
 
@@ -234,7 +234,7 @@ class ProjectExtension implements Extension<Project> {
 
     private void extractSubjects() {
         List subjectList = Globals.xnatClient.request(GET) {
-            uri.path = "/data/projects/${project}/subjects"
+            uri.path = "data/projects/${project}/subjects"
             uri.query = ['format' : 'json', 'columns' : 'label,project,gender,handedness,education,race,ethnicity,group,yob,dob,age,height,weight']
         }.ResultSet.Result
 

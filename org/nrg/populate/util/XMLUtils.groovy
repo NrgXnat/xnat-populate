@@ -1,11 +1,13 @@
 package org.nrg.populate.util
 
+import org.apache.commons.lang3.StringUtils
+
 import static groovyx.net.http.Method.GET
 
 class XMLUtils {
 
     static String readXML(String filePath) {
-        new File(filePath).text.replace('$url', Globals.siteUrl)
+        new File(filePath).text.replace('$url', StringUtils.stripEnd(Globals.siteUrl, '/'))
     }
 
     static void extractExperimentXmlFromXnat(String restPath, File destinationFile) {
@@ -19,7 +21,7 @@ class XMLUtils {
             }
         }
 
-        xml = xml.replace(Globals.siteUrl, '$url')
+        xml = xml.replace(StringUtils.stripEnd(Globals.siteUrl, '/'), '$url')
         xml = xml.replaceAll(' ID=\".+?\"', '') // get rid of assessor's accession number
         xml = xml.replaceAll('<xnat:subject_ID>.+?</xnat:subject_ID>\\s?<', '<') // drop subject's accession number
         xml = xml.replaceAll('<xnat:imageSession_ID>.+?</xnat:imageSession_ID>\\s?<', '<') // drop session's accession number

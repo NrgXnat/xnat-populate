@@ -88,7 +88,7 @@ class SiteConfiguration {
     private void postConfig() {
         if (!siteConfig.isEmpty()) {
             Globals.xnatClient.request(POST, JSON) {
-                uri.path = '/xapi/siteConfig'
+                uri.path = 'xapi/siteConfig'
                 body = siteConfig
 
                 response.success = {
@@ -124,7 +124,7 @@ class SiteConfiguration {
                 final String dataTypeYaml = genericDataType.replace('$xsiType', dataType.xsiType).replace('$code', dataType.code).replace('$singularName', dataType.singularName).replace('$pluralName', dataType.pluralName)
 
                 Globals.xnatClient.request(POST) {
-                    uri.path = '/app/action/ElementSecurityWizard'
+                    uri.path = 'app/action/ElementSecurityWizard'
                     send(URLENC, YamlUtils.deserializeString(dataTypeYaml, Map.class))
 
                     response.success = { resp, reader ->

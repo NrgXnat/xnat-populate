@@ -24,7 +24,7 @@ class Investigators {
 
     static List<Investigator> queryAllFromXnat() {
         Globals.xnatClient.request(Method.GET) {
-            uri.path = "/xapi/investigators"
+            uri.path = "xapi/investigators"
 
             response.success = { resp, reader ->
                 return SerializationUtils.deserializeList(reader as List, Investigator.class, false)

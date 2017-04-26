@@ -28,14 +28,14 @@ abstract class SubjectAssessorExtension<T extends SubjectAssessor> extends Exper
 
     String getID() {
         Globals.xnatClient.request(GET) {
-            uri.path = "/data/projects/${experiment.primaryProject}/experiments"
+            uri.path = "data/projects/${experiment.primaryProject}/experiments"
             uri.query = ['columns': 'ID,label', 'format': 'json']
         }.ResultSet.Result.find{ it.label == experiment.label }.ID
     }
 
     static boolean assessorHasResources(String project, String subject, String assessor) {
         Globals.xnatClient.request(GET) {
-            uri.path = "/data/projects/${project}/subjects/${subject}/experiments/${assessor}"
+            uri.path = "data/projects/${project}/subjects/${subject}/experiments/${assessor}"
             uri.query = ['format' : 'json']
         }.items.children.any { it.field == 'resources/resource' }
     }

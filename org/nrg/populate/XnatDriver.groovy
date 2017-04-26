@@ -28,7 +28,7 @@ class XnatDriver {
 
     void initialize() {
         restClient.request(GET) {
-            uri.path = '/xapi/siteConfig/initialized'
+            uri.path = 'xapi/siteConfig/initialized'
 
             response.success = { resp, reader ->
                 if (resp.statusLine.statusCode == 200 && reader) {
@@ -47,7 +47,7 @@ class XnatDriver {
 
     void postInit() {
         restClient.request(POST, JSON) {
-            uri.path = '/xapi/siteConfig'
+            uri.path = 'xapi/siteConfig'
             body = ['initialized': true, 'siteUrl': restClient.getUri().toString()]
 
             response.success = { resp ->
@@ -65,7 +65,7 @@ class XnatDriver {
     void checkPlugins() {
         if (projects.any { !(it.extension as ProjectExtension).pluginDependencies.isEmpty()} ) {
             final Set<String> installedPlugins = restClient.request(GET, JSON) {
-                uri.path = '/xapi/plugins'
+                uri.path = 'xapi/plugins'
             }.keySet()
 
             projects.findAll { !(it.extension as ProjectExtension).pluginDependencies.isEmpty() }.each { project ->
@@ -85,13 +85,13 @@ class XnatDriver {
     void fresh() {
         println 'Deleting existing projects...'
         def request = restClient.request(GET, JSON) { req ->
-            uri.path = '/data/projects'
+            uri.path = 'data/projects'
         }
         for (String id in request.ResultSet.Result.ID) {
             if (projects.any {it.id == id}) {
                 println "Deleting project: ${id}..."
                 restClient.request(DELETE) { req ->
-                    uri.path = "/data/projects/${id}"
+                    uri.path = "data/projects/${id}"
                     uri.query = ['removeFiles': 'true']
                 }
             }
@@ -143,7 +143,7 @@ class XnatDriver {
             usersToCreate.each { user ->
                 println "Creating XNAT user ${user}..."
                 restClient.request(POST) {
-                    uri.path = '/xapi/users'
+                    uri.path = 'xapi/users'
                     requestContentType = JSON
                     body = Users.constructDefault(user)
 

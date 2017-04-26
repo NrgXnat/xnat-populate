@@ -63,7 +63,7 @@ class ImagingSessionExtension extends SubjectAssessorExtension<ImagingSession> {
         final String sessionPath = (src == null) ? "${(experiment.primaryProject.extension as ProjectExtension).dataPath}/${experiment}.zip" : src
         Globals.xnatClient.request(Method.POST) {
             final File zip = new File(sessionPath)
-            uri.path = '/data/services/import'
+            uri.path = 'data/services/import'
             uri.query = ['dest': '/archive', 'PROJECT_ID': experiment.primaryProject.id, 'inbody': true]
             send("application/zip", zip)
 
@@ -95,7 +95,7 @@ class ImagingSessionExtension extends SubjectAssessorExtension<ImagingSession> {
             pipelineParams.putAll(params)
 
             Globals.xnatClient.request(Method.POST) {
-                uri.path = "/data/projects/${experiment.primaryProject}/pipelines/${pipeline}/experiments/${experiment}"
+                uri.path = "data/projects/${experiment.primaryProject}/pipelines/${pipeline}/experiments/${experiment}"
                 uri.query = pipelineParams
 
                 response.success = {
@@ -131,7 +131,7 @@ class ImagingSessionExtension extends SubjectAssessorExtension<ImagingSession> {
         final String sessionLabel = sessionMap.label
 
         final List<String> scanIds = Globals.xnatClient.request(GET) {
-            uri.path = "/data/projects/${project}/subjects/${subject}/experiments/${sessionLabel}/scans"
+            uri.path = "data/projects/${project}/subjects/${subject}/experiments/${sessionLabel}/scans"
             uri.query = ['format' : 'json']
         }.ResultSet.Result.collect { it.ID }
 
@@ -139,7 +139,7 @@ class ImagingSessionExtension extends SubjectAssessorExtension<ImagingSession> {
 
         final List<Map> scanResponses = scanIds.collect { scan ->
             final Map scanMap = Globals.xnatClient.request(GET) {
-                uri.path = "/data/projects/${project}/subjects/${subject}/experiments/${sessionLabel}/scans/${scan}"
+                uri.path = "data/projects/${project}/subjects/${subject}/experiments/${sessionLabel}/scans/${scan}"
                 uri.query = ['format' : 'json']
             }.items.get(0) as Map
             scanMap
@@ -204,7 +204,7 @@ class ImagingSessionExtension extends SubjectAssessorExtension<ImagingSession> {
 
     void extractAssessors() {
         List assessorMaps = Globals.xnatClient.request(GET) {
-            uri.path = "/data/projects/${experiment.primaryProject}/subjects/${experiment.subject}/experiments/${experiment}/assessors"
+            uri.path = "data/projects/${experiment.primaryProject}/subjects/${experiment.subject}/experiments/${experiment}/assessors"
             uri.query = ['format' : 'json']
         }.ResultSet.Result
 
@@ -221,7 +221,7 @@ class ImagingSessionExtension extends SubjectAssessorExtension<ImagingSession> {
 
     static boolean hasSessionAssessors(String project, String subject, String session) {
         List assessorMaps = Globals.xnatClient.request(GET) {
-            uri.path = "/data/projects/${project}/subjects/${subject}/experiments/${session}/assessors"
+            uri.path = "data/projects/${project}/subjects/${subject}/experiments/${session}/assessors"
             uri.query = ['format' : 'json']
         }.ResultSet.Result
         !assessorMaps.isEmpty()

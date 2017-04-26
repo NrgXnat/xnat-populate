@@ -47,7 +47,7 @@ class SubjectExtension implements Extension<Subject> {
 
     void createBasicSubject() {
         Globals.xnatClient.request(PUT) {
-            uri.path = "/data/projects/${subject.project}/subjects/${subject}"
+            uri.path = "data/projects/${subject.project}/subjects/${subject}"
             uri.query = SerializationUtils.serializeToMap(subject)
 
             response.success = {
@@ -74,14 +74,14 @@ class SubjectExtension implements Extension<Subject> {
 
     String getID() {
         Globals.xnatClient.request(GET) {
-            uri.path = "/data/projects/${subject.project}/subjects"
+            uri.path = "data/projects/${subject.project}/subjects"
             uri.query = ['columns': 'ID,label', 'format': 'json']
         }.ResultSet.Result.find{ it.label == subject.label }.ID
     }
 
     void extractExperiments() {
         final List experimentResponse = Globals.xnatClient.request(GET) {
-            uri.path = "/data/projects/${subject.project}/subjects/${subject}/experiments"
+            uri.path = "data/projects/${subject.project}/subjects/${subject}/experiments"
             uri.query = ['format' : 'json']
         }.ResultSet.Result
 

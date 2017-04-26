@@ -13,7 +13,7 @@ class EmptySessionExtension extends ImagingSessionExtension {
     @Override
     protected void uploadSession() {
         Globals.xnatClient.request(Method.PUT) {
-            uri.path = "/data/projects/${experiment.subject.project}/subjects/${experiment.subject}/experiments/${experiment}"
+            uri.path = "data/projects/${experiment.subject.project}/subjects/${experiment.subject}/experiments/${experiment}"
             uri.query = ['xsiType' : experiment.dataType.xsiType]
 
             response.success = {

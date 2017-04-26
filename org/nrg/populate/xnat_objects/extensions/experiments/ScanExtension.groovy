@@ -36,7 +36,7 @@ class ScanExtension implements Extension<Scan> {
 
     private void upload() {
         Globals.xnatClient.request(Method.PUT) {
-            uri.path = "/data/projects/${scan.session.primaryProject}/subjects/${scan.session.subject}/experiments/${scan.session}/scans/${scan.id}"
+            uri.path = "data/projects/${scan.session.primaryProject}/subjects/${scan.session.subject}/experiments/${scan.session}/scans/${scan.id}"
             uri.query = SerializationUtils.serializeToMap(scan)
 
             response.success = {

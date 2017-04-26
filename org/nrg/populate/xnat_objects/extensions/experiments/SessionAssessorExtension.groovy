@@ -28,7 +28,7 @@ class SessionAssessorExtension extends ExperimentExtension<SessionAssessor> {
         final String xml = XMLUtils.readXML("${(experiment.primaryProject.extension as ProjectExtension).dataPath}/${experiment}.xml")
 
         Globals.xnatClient.request(PUT) {
-            uri.path = "/data/projects/${experiment.primaryProject}/subjects/${experiment.subject}/experiments/${experiment.parentSession}/assessors/${experiment}"
+            uri.path = "data/projects/${experiment.primaryProject}/subjects/${experiment.subject}/experiments/${experiment.parentSession}/assessors/${experiment}"
             send(XML, xml)
 
             response.success = {

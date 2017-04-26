@@ -53,7 +53,7 @@ class Pipeline {
 
     private void setup(String successMessage, String failureMessage) {
         Globals.xnatClient.request(POST) {
-            uri.path = '/app/action/ManagePipeline'
+            uri.path = 'app/action/ManagePipeline'
             send(URLENC, properties)
 
             response.success = { resp, reader ->

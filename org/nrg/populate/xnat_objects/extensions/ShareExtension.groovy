@@ -18,7 +18,7 @@ class ShareExtension implements Extension<Share> {
 
     void shareSubject(Subject subject) {
         Globals.xnatClient.request(Method.PUT) {
-            uri.path = "/data/projects/${subject.project}/subjects/${subject}/projects/${share.destinationProject}"
+            uri.path = "data/projects/${subject.project}/subjects/${subject}/projects/${share.destinationProject}"
             uri.query = ['event_reason': 'shared', 'label': share.destinationLabel]
 
             response.success = {
@@ -29,7 +29,7 @@ class ShareExtension implements Extension<Share> {
 
     void shareSession(ImagingSession session) {
         Globals.xnatClient.request(Method.PUT) {
-            uri.path = "/data/projects/${session.primaryProject}/subjects/${session.subject}/experiments/${session}/projects/${share.destinationProject}"
+            uri.path = "data/projects/${session.primaryProject}/subjects/${session.subject}/experiments/${session}/projects/${share.destinationProject}"
             uri.query = ['event_reason': 'sharing', 'label': share.destinationLabel]
 
             response.success = { resp, reader ->

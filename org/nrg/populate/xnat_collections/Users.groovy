@@ -13,7 +13,7 @@ class Users {
 
     static List<String> queryFromXnat() {
         Globals.xnatClient.request(GET, JSON) {
-            uri.path = "/xapi/users"
+            uri.path = "xapi/users"
         } as List
     }
 

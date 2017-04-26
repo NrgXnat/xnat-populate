@@ -22,7 +22,7 @@ class UserExtension implements Extension<User> {
 
     void addToGroup(String group) {
         Globals.xnatClient.request(PUT) {
-            uri.path = "/xapi/users/${user.username}/groups/${group}"
+            uri.path = "xapi/users/${user.username}/groups/${group}"
         }
     }
 
