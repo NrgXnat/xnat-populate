@@ -1,0 +1,24 @@
+# XNAT Populate Cheat Sheet
+
+If you are new to XNAT Populate, or want more detailed descriptions, you should read the [Cheat Sheet](xnat_populate_cheat_sheet.md). If you're an XNAT developer looking to see at a glance if a particular configuration is available, see the table below:
+
+| Looking for...                       | Find it in...                                                                     |
+|--------------------------------------|-----------------------------------------------------------------------------------|
+| Non-imaging subject assessors          | Behavior_DB                                                                       |
+| Project-level anonymization            | BJC_Pat (has anonymization), BJC_Pat_Res (identical data without anonymization)   |
+| Sharing (umbrella project structure)   | UXE, UXE_London, UXE_NYC, UXE_Seoul                                               |
+| Session assessors                      | QC Review (contains Manual QCs), Rad_Review (contains Rad Reads; plugin required) |
+| Data from variety of scanners          | ALI_US_X8W, IHE_MESA_test                                                         |
+| Subject & custom scan resources        | ResourceDemo                                                                      |
+| Pipeline runs (DicomToNifti)           | Nifti_Proc (requires dcm2nii executable on XNAT's executable PATH)                |
+| CR modality DICOM                      | chestQ3, IHE_MESA_test                                                            |
+| CT modality DICOM                      | chestQ3, IHE_MESA_test, PETCT_x9, SEG_DEMO                                        |
+| DX modality DICOM                      | chestQ3                                                                           |
+| MG modality DICOM                      | Mammo_MEG                                                                         |
+| NM modality DICOM                      | Card_001                                                                          |
+| OP,OPT modality DICOM                  | SPEC_OP_OPT                                                                       |
+| PET,PT modality DICOM                  | IHE_MESA_test, PETCT_x9, SEG_DEMO                                                 |
+| RTIMAGE,RTPLAN,RTSTRUCT modality DICOM | Text_Detect                                                                       |
+| SEG modality DICOM                     | BMN_Pilot, SEG_DEMO                                                               |
+| US modality DICOM                      | ALI_US_X8W, IHE_MESA_test                                                         |
+| XA modality DICOM                      | Angio_XA                                                                          |

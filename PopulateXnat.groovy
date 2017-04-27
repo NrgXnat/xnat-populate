@@ -34,16 +34,17 @@ cli = new CliBuilder(
 
 cli.with {
     h( longOpt: 'help', 'Usage Information', required: false)
-    u( longOpt: 'user', 'Username', args: 1, required: true)
-    p( longOpt: 'pass', 'Password', args: 1, required: true)
+    u( longOpt: 'user', 'Username for admin account', args: 1, required: true)
+    p( longOpt: 'pass', 'Password for the user', args: 1, required: true)
     s( longOpt: 'url', 'XNAT URL', args: 1, required: true)
-    d( longOpt: 'data', 'List of data', args: 1, required: true)
+    d( longOpt: 'data', 'Text file containing list of projects to be uploaded (separated by newlines). allData.txt can be used to send all sample data.', args: 1, required: true)
     c( longOpt: 'clean', 'Delete projects matching data on start (DANGEROUS)', required: false)
     r( longOpt: 'refresh-data', 'Delete contents of ./data to grab all new data and metadata YAML', required: false)
-    y( longOpt: 'refresh-yaml', 'Delete all YAML files in ./data and download new ones.', required: false)
+    y( longOpt: 'refresh-yaml', 'Delete all YAML files cached in ./data and use versions from sample_projects (if available)', required: false)
     g( longOpt: 'config', 'YAML file to specify site config properties', args: 1, required: false)
     k( longOpt: 'insecure', 'Ignore SSL errors for dev/test environments.', required: false)
     e( longOpt: 'export-mode', 'Specify to export projects in data list FROM XNAT instead of adding them TO XNAT.', required: false)
+    w( longOpt: 'delay', 'Optional delay (in milliseconds) to wait between session imports', args: 1, required: false)
     su(longOpt: 'secure-users', 'Only add existing users to projects (new users will not be created)', required: false)
 }
 def params = cli.parse(args)
@@ -60,6 +61,7 @@ final boolean insecureSSL = params.k as boolean
 final boolean secureUsers = params.su as boolean
 final boolean exportMode = params.e as boolean
 Globals.siteUrl = url
+Globals.delay = (params.w) ? params.w as int : 0
 
 if (exportMode) {
     new Exporter(user, pass, url, insecureSSL, data).export()

@@ -11,5 +11,13 @@ class Globals {
     public static List<Project> projects
     public static ExecutionMode mode = ExecutionMode.CREATE
     public static final AntBuilder antBuilder = new AntBuilder()
+    public static int delay
+
+    static void sleep() {
+        if (delay > 0) {
+            sleep(delay)
+            println "${delay} millisecond delay..."
+        }
+    }
 
 }

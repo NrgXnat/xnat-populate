@@ -111,7 +111,7 @@ class ImagingSessionExtension extends SubjectAssessorExtension<ImagingSession> {
 
     protected void createAssessors() {
         session.assessors.each { assessor ->
-            (assessor.extension as SessionAssessorExtension).create()
+            (assessor.extension as SessionAssessorExtension).doCreate()
         }
     }
 

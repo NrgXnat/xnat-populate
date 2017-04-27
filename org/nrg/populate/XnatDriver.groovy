@@ -115,7 +115,7 @@ class XnatDriver {
         projects.each { project ->
             project.subjects.each { subject ->
                 subject.experiments.each { experiment ->
-                    (experiment.extension as ExperimentExtension).create()
+                    (experiment.extension as ExperimentExtension).doCreate()
                 }
             }
         }
