@@ -29,6 +29,7 @@ class ProjectDeserializer extends CustomDeserializer<Project> {
         setStringIfNonnull(node, 'name', project.&setTitle)
         setStringIfNonnull(node, 'description', project.&setDescription)
         setSpacedStringAsList(node, 'keywords', project.&setKeywords)
+        setSimpleStringList(node, 'aliases', project.&setAliases)
         setStringIfNonnull(node, 'accessibility', project.&setAccessibility)
 
         setObject(node, 'pi', p.codec, Investigator, project.&setPi)

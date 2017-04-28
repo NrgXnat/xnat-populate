@@ -169,10 +169,10 @@ class ImagingSessionExtension extends SubjectAssessorExtension<ImagingSession> {
                 if (ScanExtension.scanHasResource(scan, resource)) {
                     final Resource dataResource = new ScanResource()
                     final ResourceExtension resourceExtension = new ResourceExtension(dataResource)
-                    dataResource.project(project).subject(subject).subjectAssessor(session).scan(new Scan().id(scan.ID as String)).folder(resource)
+                    dataResource.project(project).subject(subject).subjectAssessor(session).scan(new Scan().id(scan.data_fields.ID as String)).folder(resource)
 
                     final Path zippedResource = (resourceExtension as ResourceExtension).downloadResource()
-                    final Path destination = sessionFolder.resolve("${scan.ID}_${resource}")
+                    final Path destination = sessionFolder.resolve("${scan.data_fields.ID}_${resource}")
                     Files.createDirectory(destination)
                     Globals.antBuilder.unzip(src: zippedResource.toFile(), dest: destination.toFile())
                     Files.delete(zippedResource)

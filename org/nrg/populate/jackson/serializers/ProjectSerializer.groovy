@@ -30,11 +30,18 @@ class ProjectSerializer extends CustomSerializer<Project> {
                         gen.writeStringField("xnat:projectData/investigators/investigator[${i + 1}]/xnat_investigatordata_id", Investigators.getId(investigator))
                     }
                 }
+
+                if (!value.aliases.isEmpty()) {
+                    value.aliases.eachWithIndex{ String alias, int i ->
+                        gen.writeStringField("xnat:projectData/aliases/alias[${i}]/alias", alias)
+                    }
+                }
                 break
             case ExecutionMode.EXPORT:
                 writeStringFieldIfNonnull(gen, 'id', value.id)
                 writeStringFieldIfNonnull(gen, 'title', value.title)
                 writeStringFieldIfNonnull(gen, 'runningTitle', value.runningTitle)
+                writeListFieldIfNonempty(gen, 'aliases', value.aliases)
                 writeObjectListIfNonempty(gen, 'subjects', value.subjects)
                 if ((value.owners + value.members + value.collaborators).size() > 0) {
                     gen.writeObjectFieldStart('users')

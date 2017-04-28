@@ -164,14 +164,24 @@ class ProjectExtension implements Extension<Project> {
             uri.path = "data/projects/${projectId}"
             uri.query = ['format' : 'json']
         } as Map
+        final List<Map> projectChildren = projectResponse.items.children.get(0)
+
         final Project project = SerializationUtils.deserializeObject(projectResponse.items.data_fields.get(0), Project, false)
-        (project.extension as ProjectExtension).extractInvestigators(projectResponse)
+        (project.extension as ProjectExtension).extractAliases(projectChildren)
+        (project.extension as ProjectExtension).extractInvestigators(projectChildren)
         project.id(projectId)
     }
 
-    void extractInvestigators(Map projectResponse) {
-        final List<Map> children = projectResponse.items.children.get(0)
+    void extractAliases(List<Map> children) {
+        Map aliasResp = children.find { it['field'] == 'aliases/alias' }
+        if (aliasResp != null) {
+            project.setAliases(aliasResp.items.collect { aliasEntry ->
+                aliasEntry.data_fields.alias
+            })
+        }
+    }
 
+    void extractInvestigators(List<Map> children) {
         Map investigatorResp = children.find { it['field'] == 'investigators/investigator' }
         if (investigatorResp != null) {
             investigatorResp.items.each { investigator ->
