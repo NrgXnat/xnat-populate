@@ -120,7 +120,7 @@ class ImagingSessionExtension extends SubjectAssessorExtension<ImagingSession> {
     }
 
     static ImagingSession parseSession(Project project, Subject subject, Map sessionMap) {
-        // method identifies session type. does not handles resources
+        // method identifies session type.
         // logic:
         //   * no simple scans -> empty session,
         //   * all scans are 'simple' (can be uploaded all in 1 zip through session importer) and no session resources, and no session assessors -> simple session,
@@ -210,12 +210,7 @@ class ImagingSessionExtension extends SubjectAssessorExtension<ImagingSession> {
 
         assessorMaps.each { assessor ->
             final String assessorLabel = assessor['label']
-            XMLUtils.extractExperimentXmlFromXnat("data/projects/${experiment.primaryProject}/subjects/${experiment.subject}/experiments/${experiment}/assessors/${assessorLabel}", PathUtils.exportDir(experiment.primaryProject.id).resolve("${assessorLabel}.xml").toFile())
-
-            final SessionAssessor sessionAssessor = new SessionAssessor().label(assessorLabel) as SessionAssessor
-            final SessionAssessorExtension extension = new SessionAssessorExtension(sessionAssessor)
-
-            session.assessors << sessionAssessor
+            session.assessors << SessionAssessorExtension.extractSessionAssessor(experiment.primaryProject, experiment.subject, experiment as ImagingSession, assessorLabel)
         }
     }
 

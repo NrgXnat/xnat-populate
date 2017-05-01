@@ -32,6 +32,10 @@ abstract class CustomSerializer<T> extends StdSerializer<T> {
         if (StringUtils.isNotEmpty(value)) generator.writeStringField(field, value)
     }
 
+    protected writeEnumToString = { JsonGenerator generator, String field, Object value ->
+        if (value != null) generator.writeStringField(field, value.toString())
+    }
+
     protected writeIntFieldIfNonzero = { JsonGenerator generator, String field, int value ->
         if (value != 0) generator.writeNumberField(field, value)
     }

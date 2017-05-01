@@ -59,6 +59,10 @@ class ProjectExtension implements Extension<Project> {
         ListUtils.copyInto(pluginDependencies, this.pluginDependencies)
     }
 
+    boolean hasPluginDependencies() {
+        !pluginDependencies.isEmpty()
+    }
+
     void readPipelines() {
         pipelineMaps.each { key, value ->
             final Pipeline pipeline = (Pipelines.has(key)) ? Pipelines.getPipeline(key) : YamlUtils.deserializePipeline(key)

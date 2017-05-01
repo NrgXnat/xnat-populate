@@ -29,3 +29,5 @@ users :
 resources :
     about :
         files : ["../../xnat_populate_cheat_sheet.md"]
+pluginDependencies :
+- radreadPlugin

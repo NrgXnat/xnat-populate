@@ -31,10 +31,10 @@ class SubjectSerializer extends CustomSerializer<Subject> {
     }
 
     private void writeStandardValues(JsonGenerator gen, Subject subject) {
-        writeStringFieldIfNonempty(gen, 'gender', subject.gender.toString())
+        writeEnumToString(gen, 'gender', subject.gender)
         writeIntFieldIfNonzero(gen, 'yob', subject.yob)
         writeIntFieldIfNonzero(gen, 'age', subject.age)
-        writeStringFieldIfNonempty(gen, 'handedness', subject.handedness.toString())
+        writeEnumToString(gen, 'handedness', subject.handedness)
         writeIntFieldIfNonzero(gen, 'education', subject.education)
         writeStringFieldIfNonempty(gen, 'race', subject.race)
         writeStringFieldIfNonempty(gen, 'ethnicity', subject.ethnicity)

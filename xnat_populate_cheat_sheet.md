@@ -20,6 +20,8 @@ __chestQ3__: Contains chest imaging data with CT, CR, and DX modalities. Reason 
 
 __Fruit_Struct__: Contains imaging data of fruits and vegetables in an MRI scanner. Reason for inclusion: the data is really cool.
 
+__FS_Prot_IRBM1__: Contains FreeSurfer session assessors under MR Sessions. Requires NRG FreeSurfer Common Plugin. Reason for inclusion: Session assessor with files, FreeSurfer, data types from plugin
+
 __Hosp_PACS__: Contains ultrasound imaging data that was simulated patient data. Reason for inclusion: clinical data.
 
 __IHE_MESA_test__: Contains variety of IHE MESA Software test data. Reason for inclusion: modality diversity (US, CT, PT, CR), scanner diversity: Philips, Fuji, Siemens.

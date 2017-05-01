@@ -4,6 +4,8 @@ import groovyx.net.http.HTTPBuilder
 import org.nrg.populate.util.Globals
 import org.nrg.populate.xnat_collections.Investigators
 import org.nrg.populate.xnat_collections.Users
+import org.nrg.populate.xnat_objects.PluginRegistry
+import org.nrg.populate.xnat_objects.XnatPlugin
 import org.nrg.populate.xnat_objects.extensions.InvestigatorExtension
 import org.nrg.populate.xnat_objects.extensions.ProjectExtension
 import org.nrg.populate.xnat_objects.extensions.SubjectExtension
@@ -63,17 +65,31 @@ class XnatDriver {
     }
 
     void checkPlugins() {
-        if (projects.any { !(it.extension as ProjectExtension).pluginDependencies.isEmpty()} ) {
+        if (projects.any { (it.extension as ProjectExtension).hasPluginDependencies() } ) {
             final Set<String> installedPlugins = restClient.request(GET, JSON) {
                 uri.path = 'xapi/plugins'
             }.keySet()
 
-            projects.findAll { !(it.extension as ProjectExtension).pluginDependencies.isEmpty() }.each { project ->
+            projects.findAll { (it.extension as ProjectExtension).hasPluginDependencies() }.each { project ->
                 final Set<String> projectRequirements = (project.extension as ProjectExtension).pluginDependencies.toSet()
                 if (installedPlugins.containsAll(projectRequirements)) {
                     println "XNAT plugin requirements for project ${project} are all satisfied..."
                 } else {
-                    println "XNAT plugin requirements are not satisfied for project ${project}. Missing plugins: ${projectRequirements - installedPlugins}."
+                    final Set<String> missingPlugins = projectRequirements - installedPlugins
+                    println "XNAT plugin requirements are not satisfied for project ${project}. Missing plugins: ${missingPlugins}."
+                    missingPlugins.each { plugin ->
+                        final XnatPlugin xnatPlugin = PluginRegistry.lookupPlugin(plugin)
+                        if (xnatPlugin == null) {
+                            println "Unfortunately, I'm not familiar with the ${plugin} plugin, so I can't tell you where you can find it."
+                        } else {
+                            if (xnatPlugin.mavenArtifactId != null && xnatPlugin.mavenGroupId) {
+                                println "You may be able to find the ${plugin} plugin on the XNAT maven server (${PluginRegistry.XNAT_MAVEN_SERVER}) under the group ${xnatPlugin.mavenGroupId} and artifact ID ${xnatPlugin.mavenArtifactId}."
+                            }
+                            if (xnatPlugin.sourceUrl != null) {
+                                println "You may be able to find the source for the plugin at: ${xnatPlugin.sourceUrl}."
+                            }
+                        }
+                    }
                     throw new RuntimeException()
                 }
             }

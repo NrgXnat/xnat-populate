@@ -2,7 +2,9 @@ package org.nrg.populate.jackson.serializers
 
 import com.fasterxml.jackson.core.JsonGenerator
 import com.fasterxml.jackson.databind.SerializerProvider
+import org.nrg.populate.xnat_objects.experiments.SimpleSessionAssessor
 import org.nrg.xnat.pojo.experiments.ImagingSession
+import org.nrg.xnat.pojo.experiments.SessionAssessor
 
 class SessionSerializer extends CustomSerializer<ImagingSession> {
 
@@ -17,8 +19,18 @@ class SessionSerializer extends CustomSerializer<ImagingSession> {
     }
 
     private writeAssessors(JsonGenerator gen, ImagingSession session) {
-        final List<String> labels = session.assessors.collect { it.label }
-        writeListFieldIfNonempty(gen, 'assessors', labels)
+        final List<String> simpleLabels = []
+        final List<SessionAssessor> complexAssessors = []
+
+        session.assessors.each { assessor ->
+            if (assessor instanceof SimpleSessionAssessor) {
+                simpleLabels << assessor.label
+            } else {
+                complexAssessors << assessor
+            }
+        }
+        writeListFieldIfNonempty(gen, 'assessors', simpleLabels)
+        writeObjectListIfNonempty(gen, 'complexAssessors', complexAssessors)
     }
 
     protected void injectAdditionalFields(JsonGenerator gen, ImagingSession session) {}

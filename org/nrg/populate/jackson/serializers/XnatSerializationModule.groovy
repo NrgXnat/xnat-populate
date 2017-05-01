@@ -8,6 +8,7 @@ import org.nrg.xnat.pojo.Subject
 import org.nrg.xnat.pojo.User
 import org.nrg.xnat.pojo.experiments.ImagingSession
 import org.nrg.xnat.pojo.experiments.Scan
+import org.nrg.xnat.pojo.experiments.SessionAssessor
 import org.nrg.xnat.pojo.resources.Resource
 import org.nrg.xnat.pojo.resources.ResourceFile
 
@@ -21,6 +22,7 @@ class XnatSerializationModule {
         module.addSerializer(ImagingSession, new SessionSerializer())
         module.addSerializer(EmptySession, new EmptySessionSerializer())
         module.addSerializer(Scan, new ScanSerializer())
+        module.addSerializer(SessionAssessor, new SessionAssessorSerializer())
 
         module.addSerializer(Resource, new ResourceSerializer())
         module.addSerializer(ResourceFile, new ResourceFileSerializer())

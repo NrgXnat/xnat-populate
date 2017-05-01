@@ -1,0 +1,42 @@
+id: FS_Prot_IRBM1
+title: 'FreeSurfer Processing Archive (IRB #M1)'
+runningTitle: FreeSurfer Proc Archive
+aliases:
+- M1
+- FreeSurfer
+- '#M1'
+subjects:
+  W32:
+    complexSessions:
+      W32:
+        complexAssessors:
+          CNDA_E207401_freesurfer_20170428053407:
+            resources:
+              SNAPSHOTS:
+                complexFiles:
+                  otherfiles.zip:
+                    unzip: true
+                subFolder: resource_uJLFoQs2ql
+              LOG:
+                files:
+                - W32.log
+                - W32.err
+                - W32_Freesurfer_5.3.xml
+                subFolder: resource_bBnOFzSUtM
+              DATA:
+                complexFiles:
+                  otherfiles.zip:
+                    unzip: true
+                subFolder: resource_fi9Drn4VTI
+users:
+  owners:
+  - owner
+  members:
+  - member
+  collaborators:
+  - collaborator
+description: 'FreeSurfer Processing Archive, approved by IRB on 1997-12-30 (IRB protocol #M1)'
+keywords: FS FreeSurfer M1
+accessibility: private
+pluginDependencies:
+- nrg_plugin_freesurfercommon

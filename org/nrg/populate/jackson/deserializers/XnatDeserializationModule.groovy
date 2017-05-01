@@ -8,6 +8,7 @@ import org.nrg.xnat.pojo.Subject
 import org.nrg.xnat.pojo.experiments.ImagingSession
 import org.nrg.xnat.pojo.experiments.NonimagingAssessor
 import org.nrg.xnat.pojo.experiments.Scan
+import org.nrg.xnat.pojo.experiments.SessionAssessor
 import org.nrg.xnat.pojo.resources.ProjectResource
 import org.nrg.xnat.pojo.resources.ResourceFile
 import org.nrg.xnat.pojo.resources.ScanResource
@@ -28,6 +29,7 @@ class XnatDeserializationModule {
         module.addDeserializer(ImagingSession, new ImagingSessionDeserializer())
         module.addDeserializer(NonimagingAssessor, new NonimagingAssessorDeserializer())
         module.addDeserializer(Scan, new ScanDeserializer())
+        module.addDeserializer(SessionAssessor, new SessionAssessorDeserializer())
 
         module.addDeserializer(ProjectResource, new ResourceDeserializer(ProjectResource))
         module.addDeserializer(SubjectResource, new ResourceDeserializer(SubjectResource))
