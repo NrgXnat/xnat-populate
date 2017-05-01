@@ -86,7 +86,7 @@ class XnatDriver {
                                 println "You may be able to find the ${plugin} plugin on the XNAT maven server (${PluginRegistry.XNAT_MAVEN_SERVER}) under the group ${xnatPlugin.mavenGroupId} and artifact ID ${xnatPlugin.mavenArtifactId}."
                             }
                             if (xnatPlugin.sourceUrl != null) {
-                                println "You may be able to find the source for the plugin at: ${xnatPlugin.sourceUrl}."
+                                println "You may be able to find the source for the ${plugin} plugin at: ${xnatPlugin.sourceUrl}."
                             }
                         }
                     }
