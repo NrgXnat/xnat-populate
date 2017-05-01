@@ -10,7 +10,7 @@ subjects:
     complexSessions:
       W32:
         complexAssessors:
-          CNDA_E207401_freesurfer_20170428053407:
+          W32_FS:
             resources:
               SNAPSHOTS:
                 complexFiles:
