@@ -19,7 +19,7 @@ class DataManager {
         final File projectListFile = new File(projectList)
         if (projectListFile.exists()) {
             println "Data file found: ${projectListFile}..."
-            projects = projectList.readLines()
+            projects = projectListFile.readLines()
             projects.remove(null)
             projects.remove('')
             projects.remove(' ')
