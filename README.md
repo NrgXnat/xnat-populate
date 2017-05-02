@@ -17,7 +17,7 @@ The script has both optional parameters, and required parameters:
      Required:
        -u,--user <arg>      Username for admin account
        -p,--pass <arg>      Password for admin account
-       -d,--data <arg>      Text file containing list of projects to be uploaded (separated by newlines). allData.txt can be used to send all sample data.
+       -d,--data <arg>      Text file containing list of projects to be uploaded (separated by newlines). allData.txt can be used to send all sample data. Alternatively, you can specify a single project name instead of a text file to upload just that project.
        -s,--url <arg>       XNAT URL
      Optional:
        -c,--clean           Delete projects matching data on start (DANGEROUS)

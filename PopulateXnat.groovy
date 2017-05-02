@@ -67,7 +67,7 @@ if (exportMode) {
     new Exporter(user, pass, url, insecureSSL, data).export()
 } else {
     final SiteConfiguration siteConfiguration = (config) ? YamlUtils.deserializeYaml(config, SiteConfiguration.class) : null
-    final DataManager dataManager = new DataManager(refreshData, refreshYaml, new File(data))
+    final DataManager dataManager = new DataManager(refreshData, refreshYaml, data)
     dataManager.clean()
     dataManager.downloadData()
 

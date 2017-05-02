@@ -13,13 +13,20 @@ class DataManager {
     private final boolean refreshYaml
     private final List<String> projects
 
-    DataManager(boolean refreshData, boolean refreshYaml, File projectList) {
+    DataManager(boolean refreshData, boolean refreshYaml, String projectList) {
         this.refreshData = refreshData
         this.refreshYaml = refreshYaml
-        projects = projectList.readLines()
-        projects.remove(null)
-        projects.remove('')
-        projects.remove(' ')
+        final File projectListFile = new File(projectList)
+        if (projectListFile.exists()) {
+            println "Data file found: ${projectListFile}..."
+            projects = projectList.readLines()
+            projects.remove(null)
+            projects.remove('')
+            projects.remove(' ')
+        } else {
+            println "Data file not found. Interpretting data input as uploading single project: ${projectList}..."
+            projects = [projectList]
+        }
     }
 
     void clean() {

@@ -21,10 +21,17 @@ class Exporter {
         Globals.mode = ExecutionMode.EXPORT
         restClient = RestManager.buildClient(username, password, url, insecure)
         Globals.xnatClient = restClient
-        projectList = new File(projectListFile).readLines()
-        projectList.remove(null)
-        projectList.remove('')
-        projectList.remove(' ')
+        final File projectFile = new File(projectListFile)
+        if (projectFile.exists()) {
+            println "Data file found: ${projectListFile}..."
+            projectList = projectFile.readLines()
+            projectList.remove(null)
+            projectList.remove('')
+            projectList.remove(' ')
+        } else {
+            println "Data file not found. Interpretting data input as exporting single project: ${projectListFile}..."
+            projectList = [projectListFile]
+        }
     }
 
     void export() {
