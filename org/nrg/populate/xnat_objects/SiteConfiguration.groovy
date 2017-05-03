@@ -1,6 +1,7 @@
 package org.nrg.populate.xnat_objects
 
 import com.fasterxml.jackson.annotation.JsonProperty
+import org.nrg.populate.util.XMLUtils
 import org.nrg.populate.xnat_collections.Pipelines
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.SerializationUtils
@@ -19,6 +20,7 @@ class SiteConfiguration {
     private AnonScript anonScript
     private Map<String, String> siteConfig = [:]
     private List<DataType> dataTypes = []
+    private List<String> searches = []
 
     List<Pipeline> getPipelines() {
         return pipelines
@@ -78,11 +80,20 @@ class SiteConfiguration {
         dataTypes.addAll(SerializationUtils.deserializeMapList(types as Map, 'code', DataType.class))
     }
 
+    List<String> getSearches() {
+        return searches
+    }
+
+    void setSearches(List<String> searches) {
+        this.searches = searches
+    }
+
     void post() {
         postConfig()
         postAnon()
         postPipelines()
         postDataTypes()
+        postSearches()
     }
 
     private void postConfig() {
@@ -129,6 +140,24 @@ class SiteConfiguration {
 
                     response.success = { resp, reader ->
                         println "Successfully set up data type: ${dataType.xsiType}..."
+                    }
+                }
+            }
+        }
+    }
+
+    private void postSearches() {
+        if (!searches.isEmpty()) {
+            searches.each { search ->
+                final String searchXML = XMLUtils.readXML("stored_searches/${search}.xml")
+
+                Globals.xnatClient.request(PUT) {
+                    uri.path = "data/search/saved/${search}"
+
+                    send(XML, searchXML)
+
+                    response.success = { resp, reader ->
+                        println "Successfully added stored search: ${search}..."
                     }
                 }
             }

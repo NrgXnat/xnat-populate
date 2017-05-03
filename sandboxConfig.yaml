@@ -32,3 +32,4 @@ dataTypes :
         singularName : 'OT Session'
         code : 'OT'
         xsiType : 'xnat:otherDicomSessionData'
+searches : [collegeSubjects, PETsBefore2010, unknownDateMRs]
