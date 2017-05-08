@@ -163,4 +163,7 @@ pi:
 description: "This project studies adults who have particularly high risk of Alzheimer's Disease by investigating levels of white matter in certain key areas of the brain. Approved by IRB on 2016-08-24 (IRB protocol ID: #P00008)."
 keywords: "White Matter Hyperintensities Segmentation WMH Alzheimer's P00008"
 accessibility: private
+resources :
+  about :
+    files : ["../../xnat_populate_cheat_sheet.md"]
 pluginDependencies: [nrg_plugin_wmh]
