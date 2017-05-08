@@ -5,7 +5,8 @@ class PluginRegistry {
     static final String XNAT_MAVEN_SERVER = 'https://nrgxnat.jfrog.io/nrgxnat'
     static final List<XnatPlugin> KNOWN_PLUGINS = [
             new XnatPlugin('nrg_plugin_freesurfercommon', 'org.nrg.xnat.plugin', 'freesurfer-common', 'https://bitbucket.org/nrg_customizations/nrg_plugin_freesurfercommon'),
-            new XnatPlugin('radreadPlugin'              , 'org.nrg.xnat.plugin', 'rad-read'         , 'https://bitbucket.org/nrg_customizations/nrg_plugin_radread')
+            new XnatPlugin('radreadPlugin'              , 'org.nrg.xnat.plugin', 'rad-read'         , 'https://bitbucket.org/nrg_customizations/nrg_plugin_radread'),
+            new XnatPlugin('nrg_plugin_wmh'             , 'org.nrg.xnat.plugin', 'wmh'              , 'https://bitbucket.org/nrg_customizations/nrg_plugin_wmh')
     ]
 
     static XnatPlugin lookupPlugin(String id) {

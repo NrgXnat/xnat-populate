@@ -4,7 +4,6 @@ import groovyx.net.http.Method
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.PathUtils
 import org.nrg.populate.util.SerializationUtils
-import org.nrg.populate.util.XMLUtils
 import org.nrg.populate.xnat_objects.experiments.EmptySession
 import org.nrg.populate.xnat_objects.experiments.SimpleSession
 import org.nrg.populate.xnat_objects.extensions.ProjectExtension
@@ -16,7 +15,6 @@ import org.nrg.xnat.pojo.Project
 import org.nrg.xnat.pojo.Subject
 import org.nrg.xnat.pojo.experiments.ImagingSession
 import org.nrg.xnat.pojo.experiments.Scan
-import org.nrg.xnat.pojo.experiments.SessionAssessor
 import org.nrg.xnat.pojo.resources.Resource
 import org.nrg.xnat.pojo.resources.ScanResource
 
@@ -75,6 +73,7 @@ class ImagingSessionExtension extends SubjectAssessorExtension<ImagingSession> {
                 println "Failed to create session '${experiment}' due to ${resp.statusLine}."
             }
         }
+        waitForAutoRun()
     }
 
     protected void addScans() {
@@ -112,6 +111,20 @@ class ImagingSessionExtension extends SubjectAssessorExtension<ImagingSession> {
     protected void createAssessors() {
         session.assessors.each { assessor ->
             (assessor.extension as SessionAssessorExtension).doCreate()
+        }
+    }
+
+    private void waitForAutoRun() {
+        if (session.resources.size() + session.scans.size() > 0) {
+            final String sessionID = getID()
+
+            for (int i = 0; i < 10; i++) {
+                sleep(3000)
+                if (Globals.xnatClient.request(GET) {
+                    uri.path = 'data/services/workflows/AutoRun'
+                    uri.query = ['experiment' : sessionID, 'format' : 'json']
+                }.items.get(0).data_fields.status == 'Complete') break
+            }
         }
     }
 

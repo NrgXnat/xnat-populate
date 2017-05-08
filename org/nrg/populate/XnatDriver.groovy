@@ -99,16 +99,22 @@ class XnatDriver {
     }
 
     void fresh() {
-        println 'Deleting existing projects...'
-        def request = restClient.request(GET, JSON) { req ->
+        println 'Deleting existing project data...'
+        def existingProjects = restClient.request(GET, JSON) {
             uri.path = 'data/projects'
         }
-        for (String id in request.ResultSet.Result.ID) {
+        for (String id in existingProjects.ResultSet.Result.ID) {
             if (projects.any {it.id == id}) {
-                println "Deleting project: ${id}..."
-                restClient.request(DELETE) { req ->
-                    uri.path = "data/projects/${id}"
-                    uri.query = ['removeFiles': 'true']
+                println "Deleting data for project: ${id}..."
+                restClient.request(GET) {
+                    uri.path = "data/projects/${id}/subjects"
+                    uri.query = ['format' : 'json']
+                }.ResultSet.Result.each { subjectMap ->
+                    println "Deleting subject: ${subjectMap.label}..."
+                    restClient.request(DELETE) {
+                        uri.path = "data/projects/${subjectMap.project}/subjects/${subjectMap.ID}"
+                        uri.query = ['removeFiles': 'true']
+                    }
                 }
             }
         }

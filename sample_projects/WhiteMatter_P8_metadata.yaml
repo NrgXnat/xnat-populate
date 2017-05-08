@@ -1,0 +1,166 @@
+id: WhiteMatter_P8
+title: "White Matter Hyperintensities Segmentation Study among Adults at risk of Alzheimer's Disease (IRB #P00008)"
+runningTitle: WhiteMatter_P8
+aliases:
+- P00008
+- '#P00008'
+subjects:
+  WMH_0001:
+    gender : female
+    yob : 1970
+    complexSessions:
+      WMH_0001_MR:
+        scans:
+          WMH:
+            type: 'WMH Synthetic'
+            xsiType : xnat:mrScanData
+            resources:
+              measurements:
+                files:
+                  - fslstats_b_000_measures.txt
+                subFolder: resource_h2jUpYnfrU
+              SNAPSHOTS:
+                complexFiles:
+                  WMH_0001_MR_summary.png:
+                    content: ORIGINAL
+                  WMH_0001_MR_summary_thumbnail.png:
+                    content: THUMBNAIL
+        complexAssessors:
+          WMH_0001_MR_wmh_20170504044920:
+            resources:
+              LOG:
+                files:
+                - WMH_0001_MR.err
+                - WMH_0001_MR.log
+                - WMH_0001_MR_White Matter Hyperintensities Segmentation.xml
+                subFolder: resource_aBgLj3SUHe
+              DATA:
+                files:
+                - WMH_0001_MR_snapshot.png
+                - rmWMH_0001_MR_16.nii.gz
+                - b_000_lesion_lbm3_030_rmWMH_0001_MR_16.nii.gz
+                - fslstats_b_000_measures.txt
+                subFolder: resource_h2jUpYnfrU
+  WMH_0002:
+    gender : male
+    yob : 1965
+    complexSessions:
+      WMH_0002_MR:
+        scans:
+          WMH:
+            type: 'WMH Synthetic'
+            xsiType : xnat:mrScanData
+            resources:
+              measurements:
+                files:
+                  - fslstats_b_000_measures.txt
+                subFolder: resource_c2rZrGdvr5
+              SNAPSHOTS:
+                complexFiles:
+                  WMH_0002_MR_summary.png:
+                    content: ORIGINAL
+                  WMH_0002_MR_summary_thumbnail.png:
+                    content: THUMBNAIL
+        complexAssessors:
+          WMH_0002_MR_wmh_20170504044936:
+            resources:
+              LOG:
+                files:
+                - WMH_0002_MR.err
+                - WMH_0002_MR_White Matter Hyperintensities Segmentation.xml
+                - WMH_0002_MR.log
+                subFolder: resource_WlGgqOczCQ
+              DATA:
+                files:
+                - WMH_0002_MR_snapshot.png
+                - rmWMH_0002_MR_14.nii.gz
+                - fslstats_b_000_measures.txt
+                - b_000_lesion_lbm3_030_rmWMH_0002_MR_14.nii.gz
+                subFolder: resource_c2rZrGdvr5  
+  WMH_0003:
+    gender : female
+    yob : 1987
+    complexSessions:
+      WMH_0003_MR:
+        scans:
+          WMH:
+            type: 'WMH Synthetic'
+            xsiType : xnat:mrScanData
+            resources:
+              measurements:
+                files:
+                  - fslstats_b_000_measures.txt
+                subFolder: resource_9FnfAKwRJ8
+              SNAPSHOTS:
+                complexFiles:
+                  WMH_0003_MR_summary.png:
+                    content: ORIGINAL
+                  WMH_0003_MR_summary_thumbnail.png:
+                    content: THUMBNAIL
+        complexAssessors:
+          WMH_0003_MR_wmh_20170504044957:
+            resources:
+              LOG:
+                files:
+                - WMH_0003_MR.err
+                - WMH_0003_MR_White Matter Hyperintensities Segmentation.xml
+                - WMH_0003_MR.log
+                subFolder: resource_JovVxi0IIg
+              DATA:
+                files:
+                - WMH_0003_MR_snapshot.png
+                - rmWMH_0003_MR_14.nii.gz
+                - b_000_lesion_lbm3_030_rmWMH_0003_MR_14.nii.gz
+                - fslstats_b_000_measures.txt
+                subFolder: resource_9FnfAKwRJ8
+  WMH_0004:
+    gender : female
+    yob : 1990
+    complexSessions:
+      WMH_0004_MR:
+        scans:
+          WMH:
+            type: 'WMH Synthetic'
+            xsiType : xnat:mrScanData
+            resources:
+              measurements:
+                files:
+                  - fslstats_b_000_measures.txt
+                subFolder: resource_lURdHDrKEK
+              SNAPSHOTS:
+                complexFiles:
+                  WMH_0004_MR_summary.png:
+                    content: ORIGINAL
+                  WMH_0004_MR_summary_thumbnail.png:
+                    content: THUMBNAIL
+        complexAssessors:
+          WMH_0004_MR_wmh_20170504044905:
+            resources:
+              LOG:
+                files:
+                - WMH_0004_MR.err
+                - WMH_0004_MR.log
+                - WMH_0004_MR_White Matter Hyperintensities Segmentation.xml
+                subFolder: resource_LuDUFyggow
+              DATA:
+                files:
+                - rmWMH_0004_MR_14.nii.gz
+                - fslstats_b_000_measures.txt
+                - b_000_lesion_lbm3_030_rmWMH_0004_MR_14.nii.gz
+                - WMH_0004_MR_snapshot.png
+                subFolder: resource_lURdHDrKEK     
+users:
+  owners:
+  - owner
+  members:
+  - member
+  collaborators:
+  - collaborator
+pi:
+  title: Dr.
+  firstname: John
+  lastname: Flavin
+description: "This project studies adults who have particularly high risk of Alzheimer's Disease by investigating levels of white matter in certain key areas of the brain. Approved by IRB on 2016-08-24 (IRB protocol ID: #P00008)."
+keywords: "White Matter Hyperintensities Segmentation WMH Alzheimer's P00008"
+accessibility: private
+pluginDependencies: [nrg_plugin_wmh]

@@ -25,6 +25,7 @@ class XMLUtils {
         xml = xml.replaceAll(' ID=\".+?\"', '') // get rid of assessor's accession number
         xml = xml.replaceAll('<xnat:subject_ID>.+?</xnat:subject_ID>\\s?<', '<') // drop subject's accession number
         xml = xml.replaceAll('<xnat:imageSession_ID>.+?</xnat:imageSession_ID>\\s?<', '<') // drop session's accession number
+        xml = xml.replaceAll('<xnat:out>[\\s\\S]+?</xnat:out>\\s?<', '<') // drop file refs
         xml = xml.replaceAll('<!--[\\s\\S]+?-->', '') // remove comments
         xml = xml.replaceAll('\n+', '\n')
         destinationFile << xml

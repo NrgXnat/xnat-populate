@@ -20,7 +20,7 @@ __chestQ3__: Contains chest imaging data with CT, CR, and DX modalities. Reason 
 
 __Fruit_Struct__: Contains imaging data of fruits and vegetables in an MRI scanner. Reason for inclusion: the data is really cool.
 
-__FS_Prot_IRBM1__: Contains FreeSurfer session assessors under MR Sessions. Requires NRG FreeSurfer Common Plugin. Reason for inclusion: Session assessor with files, FreeSurfer, data types from plugin
+__FS_Prot_IRBM1__: Contains FreeSurfer session assessors under MR Sessions. Requires NRG FreeSurfer Common Plugin. Reason for inclusion: session assessors with files, FreeSurfer, data types from plugin.
 
 __Hosp_PACS__: Contains ultrasound imaging data that was simulated patient data. Reason for inclusion: clinical data.
 
@@ -55,5 +55,7 @@ __SPEC_OP_OPT__: Contains Spectralis test data. Reason for inclusion: modality d
 __Text_Detect__: Contains RSNA2000 dataset to provide a demo sample for the text detection pipeline. Reason for inclusion: text detection pipeline, modality diversity (RTIMAGE, RTSTRUCT, RTPLAN scans in OT Session).
 
 __UXE/UXE_London/UXE_NYC/UXE_Seoul__: This is a simulated umbrella project. UXE is the main project (umbrella project), and the data is uploaded into the other projects (the sites) with some labels. The data (subjects, sessions) is then shared into the main project and reassigned labels matching the sites. Reason for inclusion: sharing, umbrella project.
+
+__WhiteMatter_P8__: Contains MR sessions with WhiteMatterHyperintensitiesSegmentation (WMH) assessors. Requires XNAT WMH plugin. Reason for inclusion: session assessors with files, WMH, data types from plugin, synthetic scans. 
 
 An up-to-date copy of this file can always be found [here](https://bitbucket.org/xnatdev/xnat_populate/src/master/xnat_populate_cheat_sheet.md?fileviewer=file-view-default).
