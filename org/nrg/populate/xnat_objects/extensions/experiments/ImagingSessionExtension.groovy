@@ -115,7 +115,7 @@ class ImagingSessionExtension extends SubjectAssessorExtension<ImagingSession> {
     }
 
     private void waitForAutoRun() {
-        if (session.resources.size() + session.scans.size() > 0) {
+        if (session.resources.size() + session.scans.size() + session.assessors.size() > 0) {
             final String sessionID = getID()
 
             for (int i = 0; i < 10; i++) {
