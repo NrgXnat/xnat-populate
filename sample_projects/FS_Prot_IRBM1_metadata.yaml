@@ -28,6 +28,72 @@ subjects:
                   otherfiles.zip:
                     unzip: true
                 subFolder: resource_fi9Drn4VTI
+  C01448:
+    complexSessions:
+      C01448_MR:
+        complexAssessors:
+          C01448_MR_FS:
+            resources:
+              SNAPSHOTS:
+                complexFiles:
+                  otherfiles.zip:
+                    unzip: true
+                subFolder: resource_wadQUlHOyZ
+              LOG:
+                files:
+                - C01448_MR.log
+                - C01448_MR.err
+                - C01448_MR_Freesurfer_5.3.xml
+                subFolder: resource_B1lMws3Oh4
+              DATA:
+                complexFiles:
+                  otherfiles.zip:
+                    unzip: true
+                subFolder: resource_DJDavGVCBD
+  C01456:
+    complexSessions:
+      C01456_MR:
+        complexAssessors:
+          C01456_MR_FS:
+            resources:
+              SNAPSHOTS:
+                complexFiles:
+                  otherfiles.zip:
+                    unzip: true
+                subFolder: resource_MxnvePGSOA
+              LOG:
+                files:
+                - C01456_MR_Freesurfer_5.3.xml
+                - C01456_MR.err
+                - C01456_MR.log
+                subFolder: resource_QJYop4WwtD
+              DATA:
+                complexFiles:
+                  otherfiles.zip:
+                    unzip: true
+                subFolder: resource_vqL8rFWAR3
+  C01459:
+    complexSessions:
+      C01459_MR:
+        complexAssessors:
+          C01459_MR_FS:
+            resources:
+              SNAPSHOTS:
+                complexFiles:
+                  otherfiles.zip:
+                    unzip: true
+                subFolder: resource_farayiCbsl
+              LOG:
+                files:
+                - C01459_MR.err
+                - C01459_MR_Freesurfer_5.3.xml
+                - C01459_MR.log
+                subFolder: resource_CxmvTIEc7R
+              DATA:
+                complexFiles:
+                  otherfiles.zip:
+                    unzip: true
+                subFolder: resource_bpgAnzYiu3
 users:
   owners:
   - owner
