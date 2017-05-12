@@ -1,0 +1,24 @@
+id : SPP_NS
+runningTitle : SPP Narcolepsy Screening
+title : SPP Narcolepsy Screening
+keywords : subject pool share sharing
+description : Project for special narcolepsy screenings performed at SPP facility.
+secondarySubjects :
+    SPP_0x5533ff :
+        sessions : [SPP_0x5533ff_MRI, SPP_0x5533ff_CT]
+    SPP_0xff2fb3 :
+        sessions : [SPP_0xff2fb3_MRI, SPP_0xff2fb3_CT]
+    SPP_0x0d9bc8 :
+        sessions : [SPP_0x0d9bc8_MRI, SPP_0x0d9bc8_CT]
+    SPP_0x220790 :
+        sessions : [SPP_0x220790_MRI, SPP_0x220790_CT]
+users :
+    owners : [owner, sppNsOwner, sppAll]
+    members : [member, sppNsMember]
+    collaborators : [collaborator, sppNsCollaborator]
+pi :
+    firstname : Wawrzyniec
+    lastname : Mazur
+resources :
+    about :
+        files : ["../../xnat_populate_cheat_sheet.md"]

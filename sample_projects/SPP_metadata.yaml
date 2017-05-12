@@ -1,0 +1,88 @@
+id : SPP
+runningTitle : SPP Subject Pool
+title : SPP Subject Pool Project
+keywords : subject pool share sharing
+description : This collection gathers all of the subjects (patients) involved in clinical trials and screening studies at the SPP facility. All data is collected in indivudal projects specific to each study after the appropriate subjects have been shared into the project. 
+subjects :
+    SPP_0x5533ff :
+        yob : 1949
+        gender : female
+        src : Internet
+        handedness : right
+        weight : 130
+        height : 64
+        education : 12
+        group : TG1
+        race : Asian
+        ethnicity : Korean
+        share :
+            SPP_QXZ-91_T : SPP_0x5533ff
+            SPP_MTXV_T : SPP_0x5533ff
+            SPP_NS : SPP_0x5533ff
+    SPP_0xff2fb3 :
+        yob : 1993
+        gender : male
+        src : Internet
+        handedness : right
+        weight : 250
+        height : 72
+        education : 16
+        group : TG1
+        race : White
+        ethnicity : American
+        share :
+            SPP_QXZ-91_T : SPP_0xff2fb3
+            SPP_NS : SPP_0xff2fb3
+    SPP_0x960c08 :
+        yob : 1955
+        gender : male
+        src : Phone book ad
+        handedness : left
+        weight : 150
+        height : 67
+        education : 12
+        group : TG2
+        race : White
+        ethnicity : Swedish
+        share :
+            SPP_MTXV_T : SPP_0x960c08
+    SPP_0x0d9bc8 :
+        yob : 1991
+        gender : female
+        src : Phone book ad
+        handedness : right
+        weight : 111
+        height : 64
+        education : 12
+        group : TG2
+        race : Black
+        ethnicity : Ghanaian
+        share :
+            SPP_QXZ-91_T : SPP_0x0d9bc8
+            SPP_NS : SPP_0x0d9bc8
+    SPP_0x220790 :
+        yob : 1973
+        gender : male
+        src : Word of mouth
+        handedness : ambidextrous
+        weight : 150
+        height : 66
+        education : 12
+        group : TG1
+        race : White
+        ethnicity : British
+        share :
+            SPP_QXZ-91_T : SPP_0x220790
+            SPP_MTXV_T : SPP_0x220790
+            SPP_NS : SPP_0x220790
+users :
+    owners : [owner, sppOwner, sppAll]
+    members : [member, sppMember]
+    collaborators : [collaborator, sppCollaborator]
+pi :
+    firstname : Cathy
+    lastname : Einspanier
+resources :
+    about :
+        files : ["../../xnat_populate_cheat_sheet.md"]
+src : empty

@@ -1,4 +1,4 @@
-# XNAT Populate Cheat Sheet
+# XNAT Populate Quick Summary
 
 If you are new to XNAT Populate, or want more detailed descriptions, you should read the [Cheat Sheet](xnat_populate_cheat_sheet.md). If you're an XNAT developer looking to see at a glance if a particular configuration is available, see the table below:
 
@@ -7,6 +7,7 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 | Non-imaging subject assessors          | Behavior_DB                                                                       |
 | Project-level anonymization            | BJC_Pat (has anonymization), BJC_Pat_Res (identical data without anonymization)   |
 | Sharing (umbrella project structure)   | UXE, UXE_London, UXE_NYC, UXE_Seoul                                               |
+| Sharing (subject pool structure)       | SPP, SPP_MTXV_T, SPP_NS, SPP_QXZ-91_T                                             |
 | Session assessors                      | QC Review (contains Manual QCs), Rad_Review (contains Rad Reads; plugin required) |
 | Session assessors w/ data (FreeSurfer) | FS_Prot_IRBM1 (plugin required)                                                   |
 | Session assessors w/ data (WMH)        | WhiteMatter_P8 (plugin required)                                                  |

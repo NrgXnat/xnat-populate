@@ -141,6 +141,14 @@ class XnatDriver {
                 }
             }
         }
+
+        projects.each { project ->
+            project.secondarySubjects.each { subject ->
+                subject.experiments.each { experiment ->
+                    (experiment.extension as ExperimentExtension).doCreate()
+                }
+            }
+        }
     }
 
     void createUsers() {

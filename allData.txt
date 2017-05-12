@@ -19,6 +19,10 @@ ResourceDemo
 QC_Review
 SEG_DEMO
 SPEC_OP_OPT
+SPP
+SPP_MTXV_T
+SPP_NS
+SPP_QXZ-91_T
 Text_Detect
 UXE
 UXE_London

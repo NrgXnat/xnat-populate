@@ -1,7 +1,7 @@
 id : UXE_London
 runningTitle : UXE London Project
 title : UXE London Site Data Collection Project
-keywords : UXE site collection
+keywords : UXE site collection share sharing
 description : This collection contains data collected at the London site of the multisite UXE study. 
 subjects :
     Subj_004 :
@@ -45,9 +45,9 @@ subjects :
                 share :
                     UXE : UXE_London_004_MR
 users :
-    owners : [owner]
-    members : [member]
-    collaborators : [collaborator]
+    owners : [owner, uxeLondonOwner, uxeAll]
+    members : [member, uxeLondonMember]
+    collaborators : [collaborator, uxeLondonCollaborator]
 pi :
     title : Dr
     firstname : Atticus

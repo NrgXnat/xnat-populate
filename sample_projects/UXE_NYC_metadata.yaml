@@ -1,7 +1,7 @@
 id : UXE_NYC
 runningTitle : UXE New York Project
 title : UXE New York Site Data Collection Project
-keywords : UXE site collection
+keywords : UXE site collection share sharing
 description : This collection contains data collected at the New York site of the multisite UXE study. 
 subjects :
     Subj_007 :
@@ -45,9 +45,9 @@ subjects :
                 share :
                     UXE : UXE_NYC_004_MR
 users :
-    owners : [owner]
-    members : [member]
-    collaborators : [collaborator]
+    owners : [owner, uxeNycOwner, uxeAll]
+    members : [member, uxeNycMember]
+    collaborators : [collaborator, uxeNycCollaborator]
 pi :
     title : Mr
     firstname : Charlie

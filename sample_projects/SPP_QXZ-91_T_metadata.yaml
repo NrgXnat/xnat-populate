@@ -1,0 +1,25 @@
+id : SPP_QXZ-91_T
+runningTitle : SPP QXZ-91 Trial
+title : SPP QXZ-91 Clinical Trial
+keywords : clinical trial subject pool share sharing
+description : Phase III clinical trial for drug QXZ-91 performed at SPP facility.
+aliases : [QXZ-91, SPP_QXZ-91, QXZ-91_T]
+secondarySubjects :
+    SPP_0x5533ff :
+        sessions : [SPP_0x5533ff_PETCT, SPP_0x5533ff_CT]
+    SPP_0xff2fb3 :
+        sessions : [SPP_0xff2fb3_PETCT, SPP_0xff2fb3_CT]
+    SPP_0x0d9bc8 :
+        sessions : [SPP_0x0d9bc8_PETCT, SPP_0x0d9bc8_CT]
+    SPP_0x220790 :
+        sessions : [SPP_0x220790_PETCT, SPP_0x220790_CT]
+users :
+    owners : [owner, sppQxzOwner, sppAll]
+    members : [member, sppQxzMember]
+    collaborators : [collaborator, sppQxzCollaborator]
+pi :
+    firstname : Ryuji
+    lastname : Kawasaki
+resources :
+    about :
+        files : ["../../xnat_populate_cheat_sheet.md"]

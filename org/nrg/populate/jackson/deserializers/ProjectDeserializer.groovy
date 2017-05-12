@@ -53,6 +53,7 @@ class ProjectDeserializer extends CustomDeserializer<Project> {
 
         setResources(node, p.codec, ProjectResource, project.&setProjectResources)
         setMapList(node, 'subjects', p.codec, Subject, 'label', project.&setSubjects)
+        setMapList(node, 'secondarySubjects', p.codec, Subject, 'label', project.&setSecondarySubjects)
 
         setObject(node, 'anon', p.codec, AnonScript, extension.&setAnonScript)
         setStringIfNonnull(node, 'src', extension.&setSrc)

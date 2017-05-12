@@ -1,0 +1,23 @@
+id : SPP_MTXV_T
+runningTitle : SPP MTXV Trial
+title : SPP MTXV Clinical Trial
+keywords : clinical trial subject pool share sharing
+description : Phase II clinical trial for drug MTXV performed at SPP facility.
+aliases : [MTXV, SPP_MTXV, MTXV_T]
+secondarySubjects :
+    SPP_0x5533ff :
+        sessions : [SPP_0x5533ff_MR1, SPP_0x5533ff_MR2]
+    SPP_0x960c08 :
+        sessions : [SPP_0x960c08_MR1, SPP_0x960c08_MR2]
+    SPP_0x220790 :
+        sessions : [SPP_0x220790_MR1, SPP_0x220790_MR2]
+users :
+    owners : [owner, sppMtxvOwner, sppAll]
+    members : [member, sppMtxvMember]
+    collaborators : [collaborator, sppMtxvCollaborator]
+pi :
+    firstname : Jareczek
+    lastname : Kowalczyk
+resources :
+    about :
+        files : ["../../xnat_populate_cheat_sheet.md"]

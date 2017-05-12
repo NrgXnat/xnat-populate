@@ -1,7 +1,7 @@
 id : UXE_Seoul
 runningTitle : UXE Seoul Project
 title : UXE Seoul Site Data Collection Project
-keywords : UXE site collection
+keywords : UXE site collection share sharing
 description : This collection contains data collected at the Seoul, South Korea site of the multisite UXE study. 
 subjects :
     Subj_020 :
@@ -35,9 +35,9 @@ subjects :
                 share :
                     UXE : UXE_Seoul_003_MR
 users :
-    owners : [owner]
-    members : [member]
-    collaborators : [collaborator]
+    owners : [owner, uxeSeoulOwner, uxeAll]
+    members : [member, uxeSeoulMember]
+    collaborators : [collaborator, uxeSeoulCollaborator]
 pi :
     title : Mr
     firstname : Yo-hwan

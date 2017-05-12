@@ -84,6 +84,11 @@ class ProjectExtension implements Extension<Project> {
                 (subject.extension as SubjectExtension).setAdditionalValues(project)
             }
         }
+        if (project.secondarySubjects != null) {
+            project.secondarySubjects.each { subject ->
+                (subject.extension as SubjectExtension).setAdditionalValues(project)
+            }
+        }
     }
 
     void createProject() {

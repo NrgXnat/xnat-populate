@@ -1,12 +1,12 @@
 id : UXE
 runningTitle : UXE Umbrella Project
 title : UXE Umbrella Data Aggregation Project
-keywords : UXE umbrella aggregate
+keywords : UXE umbrella aggregate share sharing
 description : This collection contains data collected for the multisite UXE study. Subjects and experiments are shared into this central project from the various site projects. 
 users :
-    owners : [owner]
-    members : [member]
-    collaborators : [collaborator]
+    owners : [owner, uxeOwner, uxeAll]
+    members : [member, uxeMember]
+    collaborators : [collaborator, uxeCollaborator]
 pi :
     title : Dr
     firstname : Dan
