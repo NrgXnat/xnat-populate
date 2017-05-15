@@ -52,7 +52,7 @@ Reason for inclusion: modality diversity (SEG), SEG demo.
 
 __SPEC_OP_OPT__: Contains Spectralis test data. Reason for inclusion: modality diversity (OP, OPT).
 
-__SPP/SPP_MTXV_T/SPP_NS/SPP_QXZ-91_T__: This is a simulated subject pool sharing structure. SPP is the main subject pool, which contains no actual data. The relevant subjects are shared out into projects where the data is collected. Additional accounts are added, where some only have access to individual projects in the SPP span (for example, uxeSppMember has member access to the main pool SPP, and no access to the other projects) to demonstrate access controls. Reason for inclusion: sharing, subject pool.
+__SPP/SPP_MTXV_T/SPP_NS/SPP_QXZ-91_T__: This is a simulated subject pool sharing structure. SPP is the main subject pool, which contains no actual data. The relevant subjects are shared out into projects where the data is collected. Additional accounts are added, where some only have access to individual projects in the SPP span (for example, uxeSppMember has member access to the main pool SPP, and no access to the other projects) to demonstrate access controls. The data in SPP_NS is shared back into the main subject pool project, but this is not so for SPP_MTXV_T and SPP_QXZ-91_T data (to demonstrate this, but to show it's not required). Reason for inclusion: sharing, subject pool.
 
 __Text_Detect__: Contains RSNA2000 dataset to provide a demo sample for the text detection pipeline. Reason for inclusion: text detection pipeline, modality diversity (RTIMAGE, RTSTRUCT, RTPLAN scans in OT Session).
 
