@@ -5,13 +5,37 @@ keywords : subject pool share sharing
 description : Project for special narcolepsy screenings performed at SPP facility.
 secondarySubjects :
     SPP_0x5533ff :
-        sessions : [SPP_0x5533ff_MRI, SPP_0x5533ff_CT]
+        complexSessions :
+            SPP_0x5533ff_MRI :
+                share :
+                    SPP : SPP_0x5533ff_MRI
+            SPP_0x5533ff_CT :
+                share :
+                    SPP : SPP_0x5533ff_CT
     SPP_0xff2fb3 :
-        sessions : [SPP_0xff2fb3_MRI, SPP_0xff2fb3_CT]
+        complexSessions :
+            SPP_0xff2fb3_MRI :
+                share :
+                    SPP : SPP_0xff2fb3_MRI
+            SPP_0xff2fb3_CT :
+                share :
+                    SPP : SPP_0xff2fb3_CT
     SPP_0x0d9bc8 :
-        sessions : [SPP_0x0d9bc8_MRI, SPP_0x0d9bc8_CT]
+        complexSessions :
+            SPP_0x0d9bc8_MRI :
+                share :
+                    SPP : SPP_0x0d9bc8_MRI
+            SPP_0x0d9bc8_CT :
+                share :
+                    SPP : SPP_0x0d9bc8_CT
     SPP_0x220790 :
-        sessions : [SPP_0x220790_MRI, SPP_0x220790_CT]
+        complexSessions :
+            SPP_0x220790_MRI :
+                share :
+                    SPP : SPP_0x220790_MRI
+            SPP_0x220790_CT :
+                share :
+                    SPP : SPP_0x220790_CT
 users :
     owners : [owner, sppNsOwner, sppAll]
     members : [member, sppNsMember]
