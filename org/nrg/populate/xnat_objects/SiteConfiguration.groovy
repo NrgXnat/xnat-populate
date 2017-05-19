@@ -18,7 +18,7 @@ class SiteConfiguration {
     private Map<String, Map<String, String>> pipelineMaps
     private List<Pipeline> pipelines = []
     private AnonScript anonScript
-    private Map<String, String> siteConfig = [:]
+    private final Map<String, String> siteConfig = [:]
     private List<DataType> dataTypes = []
     private List<String> searches = []
 
@@ -88,7 +88,14 @@ class SiteConfiguration {
         this.searches = searches
     }
 
+    static void restoreCsrf() {
+        final SiteConfiguration restore = new SiteConfiguration()
+        restore.siteConfig.put(Globals.CSRF, Globals.csrfRestore)
+        restore.postConfig()
+    }
+
     void post() {
+        setCsrf()
         postConfig()
         postAnon()
         postPipelines()
@@ -96,20 +103,34 @@ class SiteConfiguration {
         postSearches()
     }
 
+    private void setCsrf() {
+        if (siteConfig.containsKey(Globals.CSRF)) {
+            Globals.csrfRestore = siteConfig.get(Globals.CSRF)
+        } else {
+            Globals.xnatClient.request(GET, JSON) {
+                uri.path = "xapi/siteConfig/${Globals.CSRF}"
+
+                response.success = { resp, reader ->
+                    Globals.csrfRestore = reader as String
+                }
+            }
+        }
+
+        siteConfig.put(Globals.CSRF, 'false')
+    }
+
     private void postConfig() {
-        if (!siteConfig.isEmpty()) {
-            Globals.xnatClient.request(POST, JSON) {
-                uri.path = 'xapi/siteConfig'
-                body = siteConfig
+        Globals.xnatClient.request(POST, JSON) {
+            uri.path = 'xapi/siteConfig'
+            body = siteConfig
 
-                response.success = {
-                    assert it.statusLine.statusCode == 200
-                    println "Properties were successfully posted to /xapi/siteConfig"
-                }
+            response.success = {
+                assert it.statusLine.statusCode == 200
+                println "Properties were successfully posted to /xapi/siteConfig"
+            }
 
-                response.failure = {
-                    println "Could not post properties to /xapi/siteConfig due to: ${it.statusLine}"
-                }
+            response.failure = {
+                println "Could not post properties to /xapi/siteConfig due to: ${it.statusLine}"
             }
         }
     }

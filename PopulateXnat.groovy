@@ -66,7 +66,7 @@ Globals.delay = (params.w) ? params.w as int : 0
 if (exportMode) {
     new Exporter(user, pass, url, insecureSSL, data).export()
 } else {
-    final SiteConfiguration siteConfiguration = (config) ? YamlUtils.deserializeYaml(config, SiteConfiguration.class) : null
+    final SiteConfiguration siteConfiguration = (config) ? YamlUtils.deserializeYaml(config, SiteConfiguration.class) : new SiteConfiguration()
     final DataManager dataManager = new DataManager(refreshData, refreshYaml, data)
     dataManager.clean()
     dataManager.downloadData()
@@ -74,8 +74,9 @@ if (exportMode) {
     XnatDriver xnat = new XnatDriver(user, pass, url, insecureSSL, secureUsers)
     xnat.initialize()
     xnat.checkPlugins()
-    if (siteConfiguration != null) siteConfiguration.post()
+    siteConfiguration.post()
 
     if (clear) xnat.fresh()
     xnat.postData()
+    SiteConfiguration.restoreCsrf()
 }

@@ -6,12 +6,14 @@ import org.nrg.xnat.pojo.Project
 
 class Globals {
 
+    public static final String CSRF = 'enableCsrfToken'
     public static String siteUrl
     public static HTTPBuilder xnatClient
     public static List<Project> projects
     public static ExecutionMode mode = ExecutionMode.CREATE
     public static final AntBuilder antBuilder = new AntBuilder()
     public static int delay
+    public static String csrfRestore
 
     static void sleep() {
         if (delay > 0) {

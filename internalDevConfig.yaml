@@ -1,7 +1,6 @@
 siteConfig :
     siteDescriptionText : "Internal dev server."
     siteDescriptionType : Text
-    enableCsrfToken : false
     enableSitewideAnonymizationScript : false
 pipelines :
     DicomToNifti :
