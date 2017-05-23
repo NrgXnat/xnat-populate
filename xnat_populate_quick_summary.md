@@ -8,7 +8,7 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 | Project-level anonymization            | BJC_Pat (has anonymization), BJC_Pat_Res (identical data without anonymization)   |
 | Sharing (umbrella project structure)   | UXE, UXE_London, UXE_NYC, UXE_Seoul                                               |
 | Sharing (subject pool structure)       | SPP, SPP_MTXV_T, SPP_NS, SPP_QXZ-91_T                                             |
-| Session assessors                      | QC Review (contains Manual QCs), Rad_Review (contains Rad Reads; plugin required) |
+| Session assessors                      | QC_Review (contains Manual QCs), Rad_Review (contains Rad Reads; plugin required) |
 | Session assessors w/ data (FreeSurfer) | FS_Prot_IRBM1 (plugin required)                                                   |
 | Session assessors w/ data (WMH)        | WhiteMatter_P8 (plugin required)                                                  |
 | Data from variety of scanners          | ALI_US_X8W, IHE_MESA_test                                                         |
