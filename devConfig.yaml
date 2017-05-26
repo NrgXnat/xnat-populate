@@ -5,4 +5,4 @@ siteConfig :
 pipelines :
     DicomToNifti :
         path : "/data/xnat/pipeline/catalog/mricron/DicomToNifti.xml"
-searches : [collegeSubjects, PETsBefore2010, unknownDateMRs]
+searches : [collegeSubjects, multipleMR, PETsBefore2010, unknownDateMRs]
