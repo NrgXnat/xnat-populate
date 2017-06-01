@@ -13,6 +13,7 @@ class RestManager {
         restClient.parser.'text/uri-list' = restClient.parser.'text/plain'
         restClient.parser.'text/xml' = restClient.parser.'text/plain'
         restClient.parser.'application/zip' = restClient.parser.'application/octet-stream'
+        restClient.setHeaders(['Authorization' : 'Basic ' + "${username}:${password}".bytes.encodeBase64().toString()]) // Hack for https://issues.xnat.org/browse/XNAT-4951
         restClient
     }
 
