@@ -21,8 +21,8 @@ class XnatDriver {
     private final List<Project> projects
     private final boolean skipUserCreation
 
-    XnatDriver(String username, String password, String url, boolean insecure, boolean skipUserCreation) {
-        restClient = RestManager.buildClient(username, password, url, insecure)
+    XnatDriver(String username, String password, String url, boolean insecure, boolean skipUserCreation, boolean preemptive) {
+        restClient = RestManager.buildClient(username, password, url, insecure, preemptive)
         Globals.xnatClient = restClient
         this.skipUserCreation = skipUserCreation
         projects = Globals.projects

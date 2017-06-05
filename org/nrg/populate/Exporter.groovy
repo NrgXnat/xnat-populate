@@ -17,9 +17,9 @@ class Exporter {
     private List<String> projectList
     private List<Project> projects = []
 
-    Exporter(String username, String password, String url, boolean insecure, String projectListFile) {
+    Exporter(String username, String password, String url, boolean insecure, String projectListFile, boolean preemptive) {
         Globals.mode = ExecutionMode.EXPORT
-        restClient = RestManager.buildClient(username, password, url, insecure)
+        restClient = RestManager.buildClient(username, password, url, insecure, preemptive)
         Globals.xnatClient = restClient
         final File projectFile = new File(projectListFile)
         if (projectFile.exists()) {

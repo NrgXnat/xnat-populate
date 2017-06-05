@@ -45,6 +45,7 @@ cli.with {
     k( longOpt: 'insecure', 'Ignore SSL errors for dev/test environments.', required: false)
     e( longOpt: 'export-mode', 'Specify to export projects in data list FROM XNAT instead of adding them TO XNAT.', required: false)
     w( longOpt: 'delay', 'Optional delay (in milliseconds) to wait between session imports', args: 1, required: false)
+    m( longOpt: 'preemptive', 'Add this flag to force XNAT Populate to use preemptive basic auth (only needed on XNAT version < 1.7.3 where guest user is allowed).', required: false)
     su(longOpt: 'secure-users', 'Only add existing users to projects (new users will not be created)', required: false)
 }
 def params = cli.parse(args)
@@ -60,18 +61,19 @@ final boolean clear = params.c as boolean
 final boolean insecureSSL = params.k as boolean
 final boolean secureUsers = params.su as boolean
 final boolean exportMode = params.e as boolean
+final boolean preemptive = params.m as boolean
 Globals.siteUrl = url
 Globals.delay = (params.w) ? params.w as int : 0
 
 if (exportMode) {
-    new Exporter(user, pass, url, insecureSSL, data).export()
+    new Exporter(user, pass, url, insecureSSL, data, preemptive).export()
 } else {
     final SiteConfiguration siteConfiguration = (config) ? YamlUtils.deserializeYaml(config, SiteConfiguration.class) : new SiteConfiguration()
     final DataManager dataManager = new DataManager(refreshData, refreshYaml, data)
     dataManager.clean()
     dataManager.downloadData()
 
-    XnatDriver xnat = new XnatDriver(user, pass, url, insecureSSL, secureUsers)
+    XnatDriver xnat = new XnatDriver(user, pass, url, insecureSSL, secureUsers, preemptive)
     xnat.initialize()
     xnat.checkPlugins()
     siteConfiguration.post()
