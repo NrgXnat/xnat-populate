@@ -17,21 +17,11 @@ class Exporter {
     private List<String> projectList
     private List<Project> projects = []
 
-    Exporter(String username, String password, String url, boolean insecure, String projectListFile, boolean preemptive) {
+    Exporter(String username, String password, String url, boolean insecure, List<String> projectList, boolean preemptive) {
         Globals.mode = ExecutionMode.EXPORT
         restClient = RestManager.buildClient(username, password, url, insecure, preemptive)
         Globals.xnatClient = restClient
-        final File projectFile = new File(projectListFile)
-        if (projectFile.exists()) {
-            println "Data file found: ${projectListFile}..."
-            projectList = projectFile.readLines()
-            projectList.remove(null)
-            projectList.remove('')
-            projectList.remove(' ')
-        } else {
-            println "Data file not found. Interpretting data input as exporting single project: ${projectListFile}..."
-            projectList = [projectListFile]
-        }
+        this.projectList = projectList
     }
 
     void export() {

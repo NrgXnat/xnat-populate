@@ -70,29 +70,36 @@ class XnatDriver {
                 uri.path = 'xapi/plugins'
             }.keySet()
 
+            final List<Project> unsupportedProjects = []
+            final Set<String> missing = []
+
             projects.findAll { (it.extension as ProjectExtension).hasPluginDependencies() }.each { project ->
                 final Set<String> projectRequirements = (project.extension as ProjectExtension).pluginDependencies.toSet()
                 if (installedPlugins.containsAll(projectRequirements)) {
                     println "XNAT plugin requirements for project ${project} are all satisfied..."
                 } else {
                     final Set<String> missingPlugins = projectRequirements - installedPlugins
-                    println "XNAT plugin requirements are not satisfied for project ${project}. Missing plugins: ${missingPlugins}."
-                    missingPlugins.each { plugin ->
-                        final XnatPlugin xnatPlugin = PluginRegistry.lookupPlugin(plugin)
-                        if (xnatPlugin == null) {
-                            println "Unfortunately, I'm not familiar with the ${plugin} plugin, so I can't tell you where you can find it."
-                        } else {
-                            if (xnatPlugin.mavenArtifactId != null && xnatPlugin.mavenGroupId) {
-                                println "You may be able to find the ${plugin} plugin on the XNAT maven server (${PluginRegistry.XNAT_MAVEN_SERVER}) under the group ${xnatPlugin.mavenGroupId} and artifact ID ${xnatPlugin.mavenArtifactId}."
-                            }
-                            if (xnatPlugin.sourceUrl != null) {
-                                println "You may be able to find the source for the ${plugin} plugin at: ${xnatPlugin.sourceUrl}."
-                            }
-                        }
-                    }
-                    throw new RuntimeException()
+                    println "XNAT plugin requirements are not satisfied for project ${project}. This project will NOT be uploaded. Missing plugins: ${missingPlugins}."
+                    missing.addAll(missingPlugins)
+                    unsupportedProjects << project
                 }
             }
+
+            missing.each { plugin ->
+                final XnatPlugin xnatPlugin = PluginRegistry.lookupPlugin(plugin)
+                if (xnatPlugin == null) {
+                    println "Unfortunately, I'm not familiar with the ${plugin} plugin, so I can't tell you where you can find it."
+                } else {
+                    if (xnatPlugin.mavenArtifactId != null && xnatPlugin.mavenGroupId) {
+                        println "You may be able to find the ${plugin} plugin on the XNAT maven server (${PluginRegistry.XNAT_MAVEN_SERVER}) under the group ${xnatPlugin.mavenGroupId} and artifact ID ${xnatPlugin.mavenArtifactId}."
+                    }
+                    if (xnatPlugin.sourceUrl != null) {
+                        println "You may be able to find the source for the ${plugin} plugin at: ${xnatPlugin.sourceUrl}."
+                    }
+                }
+            }
+
+            projects.removeAll(unsupportedProjects)
         } else {
             println 'None of the XNAT projects selected require XNAT plugins. Skipping plugin checks...'
         }

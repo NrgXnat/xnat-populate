@@ -37,7 +37,7 @@ cli.with {
     u( longOpt: 'user', 'Username for admin account', args: 1, required: true)
     p( longOpt: 'pass', 'Password for the user', args: 1, required: true)
     s( longOpt: 'url', 'XNAT URL', args: 1, required: true)
-    d( longOpt: 'data', 'Text file containing list of projects to be uploaded (separated by newlines). allData.txt can be used to send all sample data.', args: 1, required: true)
+    d( longOpt: 'data', 'Text file containing list of projects to be uploaded (separated by newlines). allData.txt can be used to send all sample data. Alternatively, specify project list here where project IDs are separated by commas.', args: 1, required: true)
     c( longOpt: 'clean', 'Delete projects matching data on start (DANGEROUS)', required: false)
     r( longOpt: 'refresh-data', 'Delete contents of ./data to grab all new data and metadata YAML', required: false)
     y( longOpt: 'refresh-yaml', 'Delete all YAML files cached in ./data and use versions from sample_projects (if available)', required: false)
@@ -45,11 +45,16 @@ cli.with {
     k( longOpt: 'insecure', 'Ignore SSL errors for dev/test environments.', required: false)
     e( longOpt: 'export-mode', 'Specify to export projects in data list FROM XNAT instead of adding them TO XNAT.', required: false)
     w( longOpt: 'delay', 'Optional delay (in milliseconds) to wait between session imports', args: 1, required: false)
-    m( longOpt: 'preemptive', 'Add this flag to force XNAT Populate to use preemptive basic auth (only needed on XNAT version < 1.7.3 where guest user is allowed).', required: false)
+    m( longOpt: 'preemptive', 'Add this flag to force XNAT Populate to use preemptive basic auth. Useful when XNAT is open (login not required).', required: false)
     su(longOpt: 'secure-users', 'Only add existing users to projects (new users will not be created)', required: false)
 }
+
+if ('-h' in args || '--help' in args) {
+    cli.usage()
+    return
+}
+
 def params = cli.parse(args)
-if (!params) return
 final String config = (params.config) ? params.config : null
 final boolean refreshData = params.r as boolean
 final boolean refreshYaml = params.y as boolean
@@ -65,11 +70,24 @@ final boolean preemptive = params.m as boolean
 Globals.siteUrl = url
 Globals.delay = (params.w) ? params.w as int : 0
 
+final List<String> projects = []
+final File projectListFile = new File(data)
+if (projectListFile.exists()) {
+    println "Data file found: ${projectListFile}..."
+    projects.addAll(projectListFile.readLines())
+    projects.remove(null)
+    projects.remove('')
+    projects.remove(' ')
+} else {
+    println "Data file not found. Interpretting data input as uploading comma-separated list of projects: ${data}..."
+    projects.addAll(data.split(","))
+}
+
 if (exportMode) {
-    new Exporter(user, pass, url, insecureSSL, data, preemptive).export()
+    new Exporter(user, pass, url, insecureSSL, projects, preemptive).export()
 } else {
     final SiteConfiguration siteConfiguration = (config) ? YamlUtils.deserializeYaml(config, SiteConfiguration.class) : new SiteConfiguration()
-    final DataManager dataManager = new DataManager(refreshData, refreshYaml, data)
+    final DataManager dataManager = new DataManager(refreshData, refreshYaml, projects)
     dataManager.clean()
     dataManager.downloadData()
 
