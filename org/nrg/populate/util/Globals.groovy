@@ -1,6 +1,7 @@
 package org.nrg.populate.util
 
 import groovyx.net.http.HTTPBuilder
+import groovyx.net.http.Method
 import org.nrg.populate.enums.ExecutionMode
 import org.nrg.xnat.pojo.Project
 
@@ -19,6 +20,16 @@ class Globals {
         if (delay > 0) {
             sleep(delay)
             println "${delay} millisecond delay..."
+        }
+    }
+
+    static void invalidateCachedSession() {
+        final String currentJsession = xnatClient.request(Method.GET) {
+            uri.path = 'data/JSESSION'
+        }.text
+
+        xnatClient.request(Method.DELETE) {
+            uri.path = "data/JSESSION/${currentJsession}"
         }
     }
 

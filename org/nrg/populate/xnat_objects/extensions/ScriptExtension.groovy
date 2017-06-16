@@ -37,6 +37,7 @@ class ScriptExtension extends AnonScriptExtension {
     }
 
     void uploadToProject(String project) {
+        Globals.invalidateCachedSession()
         upload("xapi/anonymize/projects/${project}")
     }
 
