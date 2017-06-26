@@ -1,4 +1,4 @@
-(0008,0050) ~ ".+" ? (0008,0050) := ""  // Accession Number
+(0008,0050) ~ ".+" : (0008,0050) := ""  // Accession Number
 (0008,1030) := project                  // Study Description
 -(0010,0030)                            // Patient's Birth Date
 -(0010,0032)                            // Patient's Birth Time
