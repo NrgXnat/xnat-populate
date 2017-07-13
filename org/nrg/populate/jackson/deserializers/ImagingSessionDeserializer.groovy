@@ -36,6 +36,8 @@ class ImagingSessionDeserializer extends ExperimentDeserializer<ImagingSession> 
 
         setMapList(node, 'complexAssessors', p.codec, SessionAssessor, 'label', session.&setAssessors)
 
+        setObject(node, 'pipelines', p.codec, Map, session.extension.&setPipelines)
+
         if (fieldNonnull(node, 'assessors')) {
             node.get('assessors').each { assessor ->
                 final SessionAssessor sessionAssessor = new SimpleSessionAssessor(assessor.asText())
