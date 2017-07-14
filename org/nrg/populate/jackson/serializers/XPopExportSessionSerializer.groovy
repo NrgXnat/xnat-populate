@@ -3,10 +3,12 @@ package org.nrg.populate.jackson.serializers
 import com.fasterxml.jackson.core.JsonGenerator
 import com.fasterxml.jackson.databind.SerializerProvider
 import org.nrg.populate.xnat_objects.experiments.SimpleSessionAssessor
+import org.nrg.xnat.jackson.serializers.CustomSerializer
 import org.nrg.xnat.pojo.experiments.ImagingSession
 import org.nrg.xnat.pojo.experiments.SessionAssessor
 
-class SessionSerializer extends CustomSerializer<ImagingSession> {
+@SuppressWarnings("GroovyAssignabilityCheck")
+class XPopExportSessionSerializer extends CustomSerializer<ImagingSession> {
 
     @Override
     void serialize(ImagingSession value, JsonGenerator gen, SerializerProvider provider) throws IOException {

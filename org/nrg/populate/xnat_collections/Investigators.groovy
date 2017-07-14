@@ -14,11 +14,11 @@ class Investigators {
         fullListInvestigators.find { it.firstname == firstName && it.lastname == lastName }
     }
 
-    static String getId(String firstName, String lastName) {
-        (getByName(firstName, lastName).extension as InvestigatorExtension).id
+    static int getId(String firstName, String lastName) {
+        getByName(firstName, lastName).xnatInvestigatordataId
     }
 
-    static String getId(Investigator investigator) {
+    static int getId(Investigator investigator) {
         getId(investigator.firstname, investigator.lastname)
     }
 
@@ -27,7 +27,7 @@ class Investigators {
             uri.path = "xapi/investigators"
 
             response.success = { resp, reader ->
-                return SerializationUtils.deserializeList(reader as List, Investigator.class, false)
+                return SerializationUtils.deserializeList(reader as List, Investigator.class, Globals.LOOSE_XNAT_REST_READER)
             }
         } as List<Investigator>
     }

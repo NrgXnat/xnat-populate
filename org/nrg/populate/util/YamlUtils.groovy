@@ -1,12 +1,10 @@
 package org.nrg.populate.util
 
-import org.nrg.populate.jackson.object_mapping.YamlObjectMapper
 import org.nrg.populate.xnat_objects.Pipeline
 import org.nrg.xnat.pojo.Project
 
 class YamlUtils {
     private static final List<Project> projectList = []
-    private static final YamlObjectMapper yamlObjectMapper = new YamlObjectMapper()
 
     static List<Project> deserializeProjects(List<String> projects) {
         projectList.clear()
@@ -30,15 +28,15 @@ class YamlUtils {
     }
 
     static <X> X deserializeYaml(String yamlPath, Class<X> deserializedObjectClass) {
-        yamlObjectMapper.readValue(new File(yamlPath), deserializedObjectClass)
+        Globals.XPOP_YAML_READER.readValue(new File(yamlPath), deserializedObjectClass)
     }
 
     static <X> X deserializeString(String yaml, Class<X> deserializedObjectClass) {
-        yamlObjectMapper.readValue(yaml, deserializedObjectClass)
+        Globals.XPOP_YAML_READER.readValue(yaml, deserializedObjectClass)
     }
 
     static void writeToFile(File file, Object object) {
-        yamlObjectMapper.writeValue(file, object)
+        Globals.XPOP_YAML_WRITER.writeValue(file, object)
     }
 
     static String formDataToYaml(String formData) {

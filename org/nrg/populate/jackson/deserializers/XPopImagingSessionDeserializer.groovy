@@ -1,8 +1,7 @@
 package org.nrg.populate.jackson.deserializers
 
-import com.fasterxml.jackson.core.JsonParser
 import com.fasterxml.jackson.core.JsonProcessingException
-import com.fasterxml.jackson.databind.DeserializationContext
+import com.fasterxml.jackson.core.ObjectCodec
 import com.fasterxml.jackson.databind.JsonNode
 import org.nrg.populate.xnat_objects.experiments.EmptySession
 import org.nrg.populate.xnat_objects.experiments.SimpleSessionAssessor
@@ -15,11 +14,10 @@ import org.nrg.xnat.pojo.experiments.Scan
 import org.nrg.xnat.pojo.experiments.SessionAssessor
 import org.nrg.xnat.pojo.resources.SubjectAssessorResource
 
-class ImagingSessionDeserializer extends ExperimentDeserializer<ImagingSession> {
+class XPopImagingSessionDeserializer extends XPopExperimentDeserializer<ImagingSession> {
 
     @Override
-    ImagingSession deserialize(JsonParser p, DeserializationContext ctxt) throws IOException, JsonProcessingException {
-        final JsonNode node = p.codec.readTree(p)
+    ImagingSession deserialize(ObjectCodec codec, JsonNode node) throws IOException, JsonProcessingException {
         final ImagingSession session
         final ImagingSessionExtension extension
 
@@ -31,12 +29,12 @@ class ImagingSessionDeserializer extends ExperimentDeserializer<ImagingSession> 
             extension = new ImagingSessionExtension(session)
         }
 
-        setCommonFields(node, session, p.codec, SubjectAssessorResource)
-        setMapList(node, 'scans', p.codec, Scan, 'id', session.&setScans)
+        setCommonFields(node, session, codec, SubjectAssessorResource)
+        setMapList(node, 'scans', codec, Scan, 'id', session.&setScans)
 
-        setMapList(node, 'complexAssessors', p.codec, SessionAssessor, 'label', session.&setAssessors)
+        setMapList(node, 'complexAssessors', codec, SessionAssessor, 'label', session.&setAssessors)
 
-        setObject(node, 'pipelines', p.codec, Map, session.extension.&setPipelines)
+        setObject(node, 'pipelines', codec, Map, (session.extension as ImagingSessionExtension).&setPipelines)
 
         if (fieldNonnull(node, 'assessors')) {
             node.get('assessors').each { assessor ->

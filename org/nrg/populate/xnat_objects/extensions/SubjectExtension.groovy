@@ -89,7 +89,7 @@ class SubjectExtension implements Extension<Subject> {
 
         (imagingSessions, nonimagingSessions) = experimentResponse.split { it.xsiType.matches('xnat:.+SessionData') }
 
-        final List<SubjectAssessor> nonimagingSessionObjects = SerializationUtils.deserializeList(nonimagingSessions, NonimagingAssessor, false)
+        final List<SubjectAssessor> nonimagingSessionObjects = SerializationUtils.deserializeList(nonimagingSessions, NonimagingAssessor, Globals.LOOSE_XNAT_REST_READER)
         final List<SubjectAssessor> imagingSessionObjects = []
 
         subject.experiments.addAll(nonimagingSessionObjects) // to populate via setAdditionalValues

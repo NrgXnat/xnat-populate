@@ -23,7 +23,6 @@
 'arc:project_descendant_pipeline.parameters.parameter[5].schemaLink' : ''
 'arc:project_descendant_pipeline.parameters.parameter[5].csvValues' : 'Y'
 'arc:project_descendant_pipeline.parameters.parameter[5].description' : 'Set this value to Y if .nii file should be created. Set it to N if .img/.hdr files should be created'
-'eventSubmit_doAddprojectpipeline' : 'Submit'
 'pipeline_path' : '/data/xnatdev/pipeline/catalog/mricron/DicomToNifti.xml'
 'dataType' : 'All Datatypes'
 'schemaType' : 'arc:project_descendant_pipeline'

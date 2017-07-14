@@ -1,10 +1,6 @@
 package org.nrg.populate.xnat_collections
 
-import org.nrg.populate.util.Globals
 import org.nrg.populate.xnat_objects.Pipeline
-
-import static groovyx.net.http.ContentType.URLENC
-import static groovyx.net.http.Method.POST
 
 class Pipelines {
 

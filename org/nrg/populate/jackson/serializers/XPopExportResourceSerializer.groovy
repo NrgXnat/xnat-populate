@@ -4,10 +4,12 @@ import com.fasterxml.jackson.core.JsonGenerator
 import com.fasterxml.jackson.databind.SerializerProvider
 import org.nrg.populate.xnat_objects.extensions.ResourceExtension
 import org.nrg.populate.xnat_objects.extensions.ResourceFileExtension
+import org.nrg.xnat.jackson.serializers.CustomSerializer
 import org.nrg.xnat.pojo.resources.Resource
 import org.nrg.xnat.pojo.resources.ResourceFile
 
-class ResourceSerializer extends CustomSerializer<Resource> {
+@SuppressWarnings("GroovyAssignabilityCheck")
+class XPopExportResourceSerializer extends CustomSerializer<Resource> {
 
     @Override
     void serialize(Resource value, JsonGenerator gen, SerializerProvider provider) throws IOException {

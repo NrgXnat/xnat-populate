@@ -8,11 +8,11 @@ import static groovyx.net.http.Method.POST
 class Pipeline {
 
     private String name
-    private Map<String, String> properties = new HashMap<>()
+    private Map<String, String> pipelineProperties = new HashMap<>()
 
-    Pipeline(String name, Map<String, String> properties) {
+    Pipeline(String name, Map<String, String> props) {
         this.name = name
-        if (properties != null) this.properties.putAll(properties)
+        if (props != null) this.pipelineProperties.putAll(props)
     }
 
     String getName() {
@@ -23,38 +23,34 @@ class Pipeline {
         this.name = name
     }
 
-    Map<String, String> getProperties() {
-        return properties
-    }
-
-    void setProperties(Map<String, String> properties) {
-        this.properties = properties
-    }
-
     void put(String property, String value) {
-        properties[property] = value
+        pipelineProperties[property] = value
     }
 
     void putAll(Map<String, String> additionalProperties) {
-        properties.putAll(additionalProperties)
+        pipelineProperties.putAll(additionalProperties)
     }
 
     Pipeline deepCopy() {
-        new Pipeline(name, properties)
+        new Pipeline(name, pipelineProperties)
     }
 
     void addToSite() {
+        pipelineProperties.put('eventSubmit_doAdd', 'Add')
         setup("Successfully added pipeline ${name} to the site.", "Failed to add pipeline ${name} to the site")
+        pipelineProperties.remove('eventSubmit_doAdd')
     }
 
     void addToProject() {
+        pipelineProperties.put('eventSubmit_doAddprojectpipeline', 'Submit')
         setup("Successfully added pipeline ${name} to project.", "Failed to add pipeline ${name} to project")
+        pipelineProperties.remove('eventSubmit_doAddprojectpipeline')
     }
 
     private void setup(String successMessage, String failureMessage) {
         Globals.xnatClient.request(POST) {
             uri.path = 'app/action/ManagePipeline'
-            send(URLENC, properties)
+            send(URLENC, pipelineProperties)
 
             response.success = { resp, reader ->
                 assert resp.statusLine.getStatusCode() == 200

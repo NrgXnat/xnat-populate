@@ -7,10 +7,8 @@ import com.fasterxml.jackson.databind.SerializationFeature
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
 import com.fasterxml.jackson.dataformat.yaml.YAMLGenerator
 import com.fasterxml.jackson.datatype.hibernate4.Hibernate4Module
-import org.nrg.populate.jackson.deserializers.XnatDeserializationModule
-import org.nrg.populate.jackson.serializers.XnatSerializationModule
 
-class YamlObjectMapper extends ObjectMapper {
+abstract class YamlObjectMapper extends ObjectMapper {
     YamlObjectMapper() {
         super(constructYamlFactory())
         enable(JsonParser.Feature.ALLOW_SINGLE_QUOTES)
@@ -20,8 +18,6 @@ class YamlObjectMapper extends ObjectMapper {
         enable(SerializationFeature.INDENT_OUTPUT)
         setSerializationInclusion(JsonInclude.Include.NON_NULL)
         registerModule(new Hibernate4Module())
-        registerModule(XnatDeserializationModule.build())
-        registerModule(XnatSerializationModule.build())
     }
 
     private static YAMLFactory constructYamlFactory() {

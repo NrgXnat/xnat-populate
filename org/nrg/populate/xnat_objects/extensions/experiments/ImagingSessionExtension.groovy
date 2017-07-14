@@ -194,7 +194,7 @@ class ImagingSessionExtension extends SubjectAssessorExtension<ImagingSession> {
         }
 
         final List<Scan> complexScanObjects = complexScans.collect { complexScan ->
-            final Scan scanObject = SerializationUtils.deserializeObject(complexScan.data_fields, Scan, false)
+            final Scan scanObject = SerializationUtils.deserializeObject(complexScan.data_fields, Scan, Globals.LOOSE_XNAT_REST_READER)
             scanObject.setXsiType(complexScan.meta.'xsi:type' as String)
             final Resource dummyResource = new ScanResource()
             final ResourceExtension resourceExtension = new ResourceExtension(dummyResource)

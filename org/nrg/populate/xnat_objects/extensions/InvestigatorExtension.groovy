@@ -10,7 +10,6 @@ import static groovyx.net.http.Method.POST
 
 class InvestigatorExtension implements Extension<Investigator> {
 
-    String id
     Investigator investigator
 
     InvestigatorExtension(Investigator investigator) {

@@ -79,7 +79,7 @@ class ResourceExtension implements Extension<Resource> {
             uri.query = ['format' : 'json']
         }.ResultSet.Result
 
-        final List<Resource> resources = SerializationUtils.deserializeList(resourceMaps, resourceClass, false)
+        final List<Resource> resources = SerializationUtils.deserializeList(resourceMaps, resourceClass, Globals.LOOSE_XNAT_REST_READER)
         resources.each { resource ->
             copyValuesTo(resource)
             (resource.extension as ResourceExtension).extractFileData()

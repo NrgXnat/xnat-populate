@@ -77,7 +77,7 @@ class SiteConfiguration {
             }
             types.remove('sessions')
         }
-        dataTypes.addAll(SerializationUtils.deserializeMapList(types as Map, 'code', DataType.class))
+        dataTypes.addAll(SerializationUtils.deserializeMapList(types as Map, 'code', DataType.class, Globals.XPOP_YAML_READER))
     }
 
     List<String> getSearches() {

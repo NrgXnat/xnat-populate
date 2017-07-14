@@ -1,23 +1,22 @@
 package org.nrg.populate.jackson.deserializers
 
-import com.fasterxml.jackson.core.JsonParser
 import com.fasterxml.jackson.core.JsonProcessingException
-import com.fasterxml.jackson.databind.DeserializationContext
+import com.fasterxml.jackson.core.ObjectCodec
 import com.fasterxml.jackson.databind.JsonNode
 import org.nrg.populate.xnat_objects.extensions.ResourceExtension
 import org.nrg.populate.xnat_objects.extensions.ResourceFileExtension
+import org.nrg.xnat.jackson.deserializers.CustomDeserializer
 import org.nrg.xnat.pojo.resources.Resource
 import org.nrg.xnat.pojo.resources.ResourceFile
 
-class ResourceDeserializer<T extends Resource> extends CustomDeserializer<Resource> {
+class XPopResourceDeserializer<T extends Resource> extends CustomDeserializer<Resource> {
 
-    ResourceDeserializer(Class<? extends Resource> resourceClass) {
+    XPopResourceDeserializer(Class<? extends Resource> resourceClass) {
         super(resourceClass)
     }
 
     @Override
-    Resource deserialize(JsonParser p, DeserializationContext ctxt) throws IOException, JsonProcessingException {
-        final JsonNode node = p.codec.readTree(p)
+    Resource deserialize(ObjectCodec codec, JsonNode node) throws IOException, JsonProcessingException {
         final Resource resource = handledType().newInstance() as Resource
         final ResourceExtension extension = new ResourceExtension(resource)
         final List<ResourceFile> files = []
@@ -33,7 +32,7 @@ class ResourceDeserializer<T extends Resource> extends CustomDeserializer<Resour
         setStringIfNonnull(node, 'label', resource.&setFolder)
 
         if (fieldNonnull(node, 'complexFiles')) {
-            files.addAll(readMapObjectList(node.get('complexFiles'), p.codec, ResourceFile, 'name'))
+            files.addAll(readMapObjectList(node.get('complexFiles'), codec, ResourceFile, 'name'))
         }
 
         resource.resourceFiles(files)

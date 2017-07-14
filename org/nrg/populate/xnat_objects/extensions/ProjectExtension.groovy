@@ -3,6 +3,7 @@ package org.nrg.populate.xnat_objects.extensions
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.SerializationUtils
 import org.nrg.populate.util.YamlUtils
+import org.nrg.populate.xnat_collections.Investigators
 import org.nrg.populate.xnat_collections.Pipelines
 import org.nrg.populate.xnat_objects.Pipeline
 import org.nrg.xnat.Extension
@@ -92,11 +93,21 @@ class ProjectExtension implements Extension<Project> {
     }
 
     void createProject() {
+        lookupInvestigators()
         sendBasicProject()
         addUsers()
         setupAnon()
         setupPipelines()
         uploadResources()
+    }
+
+    private void lookupInvestigators() {
+        final List<Investigator> investigators = project.investigators
+        if (project.pi != null) investigators << project.pi
+
+        investigators.each { investigator ->
+            investigator.xnatInvestigatordataId = Investigators.getId(investigator)
+        }
     }
 
     private void sendBasicProject() {
@@ -175,7 +186,7 @@ class ProjectExtension implements Extension<Project> {
         } as Map
         final List<Map> projectChildren = projectResponse.items.children.get(0)
 
-        final Project project = SerializationUtils.deserializeObject(projectResponse.items.data_fields.get(0), Project, false)
+        final Project project = SerializationUtils.deserializeObject(projectResponse.items.data_fields.get(0), Project, Globals.LOOSE_XNAT_REST_READER)
         (project.extension as ProjectExtension).extractAliases(projectChildren)
         (project.extension as ProjectExtension).extractInvestigators(projectChildren)
         project.id(projectId)
@@ -194,13 +205,13 @@ class ProjectExtension implements Extension<Project> {
         Map investigatorResp = children.find { it['field'] == 'investigators/investigator' }
         if (investigatorResp != null) {
             investigatorResp.items.each { investigator ->
-                project.investigators << SerializationUtils.deserializeObject(investigator.data_fields, Investigator, false)
+                project.investigators << SerializationUtils.deserializeObject(investigator.data_fields, Investigator, Globals.LOOSE_XNAT_REST_READER)
             }
         }
 
         Map piMap = children.find { it['field'] == 'PI' }
         if (piMap != null) {
-            project.pi = SerializationUtils.deserializeObject(piMap.items.get(0).data_fields, Investigator.class, false)
+            project.pi = SerializationUtils.deserializeObject(piMap.items.get(0).data_fields, Investigator.class, Globals.LOOSE_XNAT_REST_READER)
         }
     }
 
@@ -254,7 +265,7 @@ class ProjectExtension implements Extension<Project> {
     private void extractSubjects() {
         List subjectList = Globals.xnatClient.request(GET) {
             uri.path = "data/projects/${project}/subjects"
-            uri.query = ['format' : 'json', 'columns' : 'label,project,gender,handedness,education,race,ethnicity,group,yob,dob,age,height,weight']
+            uri.query = ['format' : 'json', 'columns' : 'label,project,gender,handedness,education,race,ethnicity,group,yob,dob,age,height,weight,src']
         }.ResultSet.Result
 
         subjectList = subjectList.findAll { it.project == project.id }
@@ -262,7 +273,7 @@ class ProjectExtension implements Extension<Project> {
             (subject as Map).remove('project')
         }
 
-        project.subjects(SerializationUtils.deserializeList(subjectList, Subject, false))
+        project.subjects(SerializationUtils.deserializeList(subjectList, Subject, Globals.LOOSE_XNAT_REST_READER))
         setAdditionalValues()
         project.subjects.each { subject ->
             final Resource dummyResource = new SubjectResource(project, subject, 'dummy')
