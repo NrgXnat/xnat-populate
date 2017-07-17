@@ -30,7 +30,7 @@ class XPopImagingSessionDeserializer extends XPopExperimentDeserializer<ImagingS
         }
 
         setCommonFields(node, session, codec, SubjectAssessorResource)
-        setMapList(node, 'scans', codec, Scan, 'id', session.&setScans)
+        setMapList(node, 'scans', codec, Scan, 'ID', session.&setScans)
 
         setMapList(node, 'complexAssessors', codec, SessionAssessor, 'label', session.&setAssessors)
 
