@@ -10,7 +10,7 @@ import org.nrg.populate.xnat_objects.SiteConfiguration
 @GrabResolver(name='NRG Release Repo', root='https://nrgxnat.jfrog.io/nrgxnat/libs-release')
 @GrabResolver(name='NRG Snapshot Repo', root='https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot')
 @Grapes([
-        @Grab(group='org.nrg', module='xnat-pojos', version='2.0-SNAPSHOT'),
+        @Grab(group='org.nrg', module='xnat-pojos', version='2.0'),
         @Grab(group='org.apache.commons', module='commons-lang3', version='3.5'),
         @Grab(group='org.codehaus.groovy.modules.http-builder', module='http-builder', version='0.7.1'),
         @Grab(group='org.apache.httpcomponents', module='httpclient', version='4.2.5'),
