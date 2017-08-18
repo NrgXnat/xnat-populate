@@ -4,22 +4,21 @@ import com.fasterxml.jackson.core.JsonProcessingException
 import com.fasterxml.jackson.core.ObjectCodec
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
-import org.nrg.populate.xnat_objects.extensions.ProjectExtension
-import org.nrg.populate.xnat_objects.extensions.UserExtension
+import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
 import org.nrg.xnat.jackson.deserializers.ProjectDeserializer
-import org.nrg.xnat.pojo.AnonScript
-import org.nrg.xnat.pojo.Investigator
-import org.nrg.xnat.pojo.Project
-import org.nrg.xnat.pojo.Subject
-import org.nrg.xnat.pojo.User
-import org.nrg.xnat.pojo.resources.ProjectResource
+import org.nrg.xnat.pogo.AnonScript
+import org.nrg.xnat.pogo.Investigator
+import org.nrg.xnat.pogo.Project
+import org.nrg.xnat.pogo.Subject
+import org.nrg.xnat.pogo.resources.ProjectResource
+import org.nrg.xnat.pogo.users.User
 
 class XPopProjectDeserializer extends ProjectDeserializer {
 
     @Override
     Project deserialize(ObjectCodec codec, JsonNode node) throws IOException, JsonProcessingException {
         final Project project = super.deserialize(codec, node)
-        final ProjectExtension extension = new ProjectExtension(project)
+        final XPopProjectSetupExtension extension = new XPopProjectSetupExtension(project)
 
         setStringIfNonnull(node, 'id', project.&setId)
         setStringIfNonnull(node, 'runningTitle', project.&setRunningTitle)
@@ -61,9 +60,7 @@ class XPopProjectDeserializer extends ProjectDeserializer {
 
     private wrapUsernames = { JsonNode userArrayNode ->
         userArrayNode.collect { user ->
-            final User userObj = new User(user.asText())
-            final UserExtension userExtension = new UserExtension(userObj)
-            userObj
+            new User(user.asText())
         }
     }
 }

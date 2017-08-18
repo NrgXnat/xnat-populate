@@ -2,10 +2,8 @@ package org.nrg.populate.jackson.serializers
 
 import com.fasterxml.jackson.core.JsonGenerator
 import com.fasterxml.jackson.databind.SerializerProvider
-import org.nrg.populate.enums.ExecutionMode
-import org.nrg.populate.util.Globals
 import org.nrg.xnat.jackson.serializers.CustomSerializer
-import org.nrg.xnat.pojo.resources.ResourceFile
+import org.nrg.xnat.pogo.resources.ResourceFile
 
 class XPopExportResourceFileSerializer extends CustomSerializer<ResourceFile> {
 

@@ -2,20 +2,16 @@ package org.nrg.populate.jackson.modules
 
 import com.fasterxml.jackson.databind.module.SimpleModule
 import org.nrg.populate.jackson.deserializers.*
-import org.nrg.xnat.pojo.AnonScript
-import org.nrg.xnat.pojo.Investigator
-import org.nrg.xnat.pojo.Project
-import org.nrg.xnat.pojo.Subject
-import org.nrg.xnat.pojo.experiments.ImagingSession
-import org.nrg.xnat.pojo.experiments.NonimagingAssessor
-import org.nrg.xnat.pojo.experiments.Scan
-import org.nrg.xnat.pojo.experiments.SessionAssessor
-import org.nrg.xnat.pojo.resources.ProjectResource
-import org.nrg.xnat.pojo.resources.ResourceFile
-import org.nrg.xnat.pojo.resources.ScanResource
-import org.nrg.xnat.pojo.resources.SessionAssessorResource
-import org.nrg.xnat.pojo.resources.SubjectAssessorResource
-import org.nrg.xnat.pojo.resources.SubjectResource
+import org.nrg.xnat.pogo.AnonScript
+import org.nrg.xnat.pogo.Project
+import org.nrg.xnat.pogo.Subject
+import org.nrg.xnat.pogo.experiments.ImagingSession
+import org.nrg.xnat.pogo.experiments.NonimagingAssessor
+import org.nrg.xnat.pogo.experiments.Scan
+import org.nrg.xnat.pogo.experiments.SessionAssessor
+import org.nrg.xnat.pogo.resources.Resource
+import org.nrg.xnat.pogo.resources.ResourceFile
+import org.reflections.Reflections
 
 class XPopYamlDeserializationModule {
 
@@ -23,7 +19,6 @@ class XPopYamlDeserializationModule {
         final SimpleModule module = new SimpleModule("XPop_Yaml_Deserializers")
 
         module.addDeserializer(AnonScript, new XPopAnonScriptDeserializer())
-        module.addDeserializer(Investigator, new XPopInvestigatorDeserializer())
 
         module.addDeserializer(Project, new XPopProjectDeserializer())
         module.addDeserializer(Subject, new XPopSubjectDeserializer())
@@ -32,11 +27,9 @@ class XPopYamlDeserializationModule {
         module.addDeserializer(Scan, new XPopScanDeserializer())
         module.addDeserializer(SessionAssessor, new XPopSessionAssessorDeserializer())
 
-        module.addDeserializer(ProjectResource, new XPopResourceDeserializer(ProjectResource))
-        module.addDeserializer(SubjectResource, new XPopResourceDeserializer(SubjectResource))
-        module.addDeserializer(SubjectAssessorResource, new XPopResourceDeserializer(SubjectAssessorResource))
-        module.addDeserializer(ScanResource, new XPopResourceDeserializer(ScanResource))
-        module.addDeserializer(SessionAssessorResource, new XPopResourceDeserializer(SessionAssessorResource))
+        new Reflections("org.nrg.xnat.pogo.resources").getSubTypesOf(Resource).each { resourceClass ->
+            module.addDeserializer(resourceClass, new XPopResourceDeserializer(resourceClass))
+        }
         module.addDeserializer(ResourceFile, new XPopResourceFileDeserializer())
 
         module

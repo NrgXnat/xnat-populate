@@ -1,80 +1,79 @@
 package org.nrg.populate
 
-import groovyx.net.http.HTTPBuilder
+import com.jayway.restassured.http.ContentType
+import com.jayway.restassured.path.json.JsonPath
+import com.jayway.restassured.response.Response
+import groovy.io.FileType
+import org.apache.commons.lang3.RandomStringUtils
+import org.apache.commons.lang3.StringUtils
 import org.nrg.populate.util.Globals
-import org.nrg.populate.xnat_collections.Investigators
+import org.nrg.populate.util.PathUtils
+import org.nrg.populate.util.XMLUtils
+import org.nrg.populate.util.YamlUtils
 import org.nrg.populate.xnat_collections.Users
 import org.nrg.populate.xnat_objects.PluginRegistry
 import org.nrg.populate.xnat_objects.XnatPlugin
-import org.nrg.populate.xnat_objects.extensions.InvestigatorExtension
-import org.nrg.populate.xnat_objects.extensions.ProjectExtension
-import org.nrg.populate.xnat_objects.extensions.SubjectExtension
-import org.nrg.populate.xnat_objects.extensions.experiments.ExperimentExtension
-import org.nrg.xnat.pojo.Investigator
-import org.nrg.xnat.pojo.Project
+import org.nrg.populate.xnat_objects.extensions.ResourcePathExtension
+import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
+import org.nrg.populate.xnat_objects.extensions.experiments.SecondarySubjectSessionExtension
+import org.nrg.populate.xnat_objects.extensions.experiments.export.DefaultSessionAssessorExportExtension
+import org.nrg.populate.xnat_objects.extensions.experiments.export.DefaultSessionExportExtension
+import org.nrg.populate.xnat_objects.extensions.experiments.export.NonImporterSessionExtension
+import org.nrg.populate.xnat_objects.extensions.experiments.export.SimpleSessionAssessorExportExtension
+import org.nrg.populate.xnat_objects.extensions.experiments.export.SimpleSessionExtension
+import org.nrg.xnat.interfaces.XnatInterface
+import org.nrg.xnat.pogo.Extension
+import org.nrg.xnat.pogo.Project
+import org.nrg.xnat.pogo.Subject
+import org.nrg.xnat.pogo.experiments.ImagingSession
+import org.nrg.xnat.pogo.experiments.NonimagingAssessor
+import org.nrg.xnat.pogo.experiments.Scan
+import org.nrg.xnat.pogo.extensions.project.ProjectQueryPutExtension
+import org.nrg.xnat.pogo.resources.ProjectResource
+import org.nrg.xnat.pogo.resources.Resource
+import org.nrg.xnat.pogo.resources.ResourceFile
 
-import static groovyx.net.http.ContentType.*
-import static groovyx.net.http.Method.*
+import java.nio.file.Files
+import java.nio.file.Path
+import java.nio.file.Paths
 
 class XnatDriver {
-    private final HTTPBuilder restClient
-    private final List<Project> projects
+    private final XnatInterface restClient
+    private List<Project> projects
     private final boolean skipUserCreation
 
     XnatDriver(String username, String password, String url, boolean insecure, boolean skipUserCreation, boolean preemptive) {
-        restClient = RestManager.buildClient(username, password, url, insecure, preemptive)
+        restClient = XnatInterface.authenticate(url, username, password, insecure)
         Globals.xnatClient = restClient
         this.skipUserCreation = skipUserCreation
-        projects = Globals.projects
     }
 
     void initialize() {
-        restClient.request(GET) {
-            uri.path = 'xapi/siteConfig/initialized'
-
-            response.success = { resp, reader ->
-                if (resp.statusLine.statusCode == 200 && reader) {
-                    println "XNAT instance has been initialized previously"
-                } else {
-                    postInit()
-                }
-            }
-
-            response.failure = { resp ->
-                println "Initialization check call failed due to ${resp.statusLine}. Site doesn't seem to be working..."
-                System.exit(1)
-            }
+        projects = Globals.projects
+        final Response response = restClient.queryBase().get(restClient.formatXapiUrl('/siteConfig/initialized'))
+        if (response.statusCode == 200 && response.asString() == 'true') {
+            println "XNAT instance has been initialized previously"
+        } else {
+            postInit()
         }
     }
 
     void postInit() {
-        restClient.request(POST, JSON) {
-            uri.path = 'xapi/siteConfig'
-            body = ['initialized': true, 'siteUrl': restClient.getUri().toString()]
+        restClient.queryBase().contentType(ContentType.JSON).body(['initialized': true, 'siteUrl': StringUtils.stripEnd(restClient.formatXnatUrl(), '/')]).post(restClient.formatXapiUrl('siteConfig')).
+            then().assertThat().statusCode(200)
 
-            response.success = { resp ->
-                assert resp.statusLine.statusCode == 200
-                println "XNAT site initialized..."
-            }
-
-            response.failure = { resp ->
-                println "Could not initialize XNAT server due to ${resp.statusLine}..."
-                System.exit(2)
-            }
-        }
+        println "XNAT site initialized..."
     }
 
     void checkPlugins() {
-        if (projects.any { (it.extension as ProjectExtension).hasPluginDependencies() } ) {
-            final Set<String> installedPlugins = restClient.request(GET, JSON) {
-                uri.path = 'xapi/plugins'
-            }.keySet()
+        if (projects.any { (it.extension as XPopProjectSetupExtension).hasPluginDependencies() } ) {
+            final Set<String> installedPlugins = restClient.queryBase().get(restClient.formatXapiUrl('plugins')).jsonPath().getList('collect { it.key }')
 
             final List<Project> unsupportedProjects = []
             final Set<String> missing = []
 
-            projects.findAll { (it.extension as ProjectExtension).hasPluginDependencies() }.each { project ->
-                final Set<String> projectRequirements = (project.extension as ProjectExtension).pluginDependencies.toSet()
+            projects.findAll { (it.extension as XPopProjectSetupExtension).hasPluginDependencies() }.each { project ->
+                final Set<String> projectRequirements = (project.extension as XPopProjectSetupExtension).pluginDependencies.toSet()
                 if (installedPlugins.containsAll(projectRequirements)) {
                     println "XNAT plugin requirements for project ${project} are all satisfied..."
                 } else {
@@ -107,52 +106,32 @@ class XnatDriver {
 
     void fresh() {
         println 'Deleting existing project data...'
-        def existingProjects = restClient.request(GET, JSON) {
-            uri.path = 'data/projects'
-        }
-        for (String id in existingProjects.ResultSet.Result.ID) {
-            if (projects.any {it.id == id}) {
-                println "Deleting data for project: ${id}..."
-                restClient.request(GET) {
-                    uri.path = "data/projects/${id}/subjects"
-                    uri.query = ['format' : 'json']
-                }.ResultSet.Result.each { subjectMap ->
-                    println "Deleting subject: ${subjectMap.label}..."
-                    restClient.request(DELETE) {
-                        uri.path = "data/projects/${subjectMap.project}/subjects/${subjectMap.ID}"
-                        uri.query = ['removeFiles': 'true']
-                    }
-                }
+        final List<String> existingProjects = restClient.queryBase().queryParam('format', 'json').get(restClient.formatRestUrl('projects')).jsonPath().getList('ResultSet.Result.ID')
+        projects.each { project ->
+            if (project.id in existingProjects) {
+                println "Deleting data for project: ${project.id}..."
+                restClient.deleteAllProjectData(project)
             }
         }
     }
 
     void postData() {
         createUsers()
-        createInvestigators()
 
-        projects.each { project ->
-            (project.extension as ProjectExtension).createProject()
+        projects.each { project -> // create each project first so sharing will go fine
+            new ProjectQueryPutExtension(Globals.xnatClient, new Project(project.id)).create()
+            println "Project '${project}' successfully created"
         }
 
         projects.each { project ->
-            project.subjects.each { subject ->
-                (subject.extension as SubjectExtension).createSubject()
-            }
-        }
-
-        projects.each { project ->
-            project.subjects.each { subject ->
-                subject.experiments.each { experiment ->
-                    (experiment.extension as ExperimentExtension).doCreate()
-                }
-            }
+            Globals.xnatClient.createProject(project)
         }
 
         projects.each { project ->
             project.secondarySubjects.each { subject ->
                 subject.experiments.each { experiment ->
-                    (experiment.extension as ExperimentExtension).doCreate()
+                    experiment.extension(new SecondarySubjectSessionExtension(experiment as ImagingSession))
+                    Globals.xnatClient.createSubjectAssessor(project, subject, experiment)
                 }
             }
         }
@@ -179,37 +158,177 @@ class XnatDriver {
 
             usersToCreate.each { user ->
                 println "Creating XNAT user ${user}..."
-                restClient.request(POST) {
-                    uri.path = 'xapi/users'
-                    requestContentType = JSON
-                    body = Users.constructDefault(user)
-
-                    response.success = {
-                        println "Successfully created XNAT user '${user}'."
-                    }
-                }
+                restClient.createUser(Users.constructDefault(user))
+                println "Successfully created XNAT user '${user}'."
             }
         }
         Users.users = Users.queryFromXnat()
     }
 
-    void createInvestigators() {
-        final Set<Investigator> currentInvestigators = Investigators.queryAllFromXnat().toSet()
-        final Set<Investigator> requiredInvestigators = []
-
-        projects.each { project ->
-            final Set<Investigator> projectInvestigators = project.investigators
-            final Investigator projectPI = project.pi
-            if (projectPI != null) projectInvestigators << projectPI
-
-            requiredInvestigators.addAll(projectInvestigators)
+    void export(List<String> projectList) {
+        Paths.get('export').deleteDir()
+        Files.createDirectory(Paths.get('export'))
+        projectList.each { id ->
+            Files.createDirectory(PathUtils.exportDir(id))
         }
 
-        final Set<Investigator> investigatorsToCreate = requiredInvestigators - currentInvestigators
-        investigatorsToCreate.each { investigator ->
-            (investigator.extension as InvestigatorExtension).create()
+        projectList.collect { id ->
+            final Project project = restClient.readProject(id)
+
+            project.projectResources.each { resource ->
+                parseAndDownloadResourceFiles(resource)
+            }
+
+            project.subjects.each { subject ->
+                subject.resources.each { resource ->
+                    parseAndDownloadResourceFiles(resource)
+                }
+                subject.experiments.findAll { experiment ->
+                    experiment instanceof ImagingSession
+                }.each { session ->
+                    parseAndDownloadSession(project, subject, session as ImagingSession)
+                }
+                subject.experiments.findAll { experiment ->
+                    experiment instanceof NonimagingAssessor
+                }.each { subjectAssessor ->
+                    XMLUtils.extractExperimentXmlFromXnat("data/projects/${project}/subjects/${subject}/experiments/${subjectAssessor}", PathUtils.exportDir(project.id).resolve("${subjectAssessor}.xml").toFile())
+                    subjectAssessor.extension(new SimpleSessionExtension())
+                }
+            }
+
+            println "Project ${id} processed from XNAT..."
+            project
+        }.each { project ->
+            YamlUtils.writeToFile(new File("export/${project.id}_metadata.yaml"), project)
         }
-        Investigators.fullListInvestigators = Investigators.queryAllFromXnat()
+    }
+
+    private Path downloadResource(Resource resource) {
+        final Path download = Files.createTempFile('XNAT_temp_file', '.zip')
+
+        restClient.saveBinaryResponseToFile(
+                restClient.queryBase().queryParam('format', 'zip').get(restClient.formatXnatUrl("${resource.resourceUrl()}/resources/${resource.folder}/files")).then().assertThat().statusCode(200).and().extract().response(),
+                download.toFile()
+        )
+
+        download
+    }
+
+    private void parseAndDownloadResourceFiles(Resource resource) {
+        final List<Map> filesResponse = restClient.jsonQuery().get(restClient.formatXnatUrl("${resource.resourceUrl()}/resources/${resource.folder}/files")).jsonPath().get('ResultSet.Result').collect { file ->
+            file['path'] = file.URI.drop(file.URI.indexOf('files/') + 6) // set path equal to what's after /files/ in the URI
+            file
+        }
+
+        final List<Map<String, String>> filesInSubdirs, filesNotInSubdirs
+        (filesInSubdirs, filesNotInSubdirs) = filesResponse.split { file ->
+            file.path.contains('/')
+        }
+
+        final Path tempDir = Files.createTempDirectory('XP')
+        final Path resourceZip = downloadResource(resource)
+        final String resourceDirName = "resource_${RandomStringUtils.randomAlphanumeric(10)}"
+        final Path resourceDir = PathUtils.exportDir(resource.project.id).resolve(resourceDirName)
+
+        final Extension<Resource> extension = new ResourcePathExtension(resource)
+        extension.setSubFolder(resourceDirName)
+
+        Files.createDirectory(resourceDir)
+        Globals.antBuilder.unzip(src: resourceZip.toFile(), dest: tempDir)
+        Files.delete(resourceZip)
+        final Path unzippedResources = findResourceContents(tempDir).toPath()
+
+        filesNotInSubdirs.each { fileRepresentation ->
+            final String name = fileRepresentation.path
+            final String content = fileRepresentation.file_content
+
+            Files.copy(unzippedResources.resolve(name), resourceDir.resolve(name))
+            Files.delete(unzippedResources.resolve(name))
+            final ResourceFile resourceFile = new ResourceFile(resource, name) // TODO: this should have a deserializer
+            if (StringUtils.isNotEmpty(content)) resourceFile.setContent(content)
+            resource.resourceFiles << resourceFile
+        }
+
+        if (!filesInSubdirs.isEmpty()) {
+            Globals.antBuilder.zip(basedir: unzippedResources, destfile: resourceDir.resolve('otherfiles.zip'))
+            final ResourceFile resourceFile = new ResourceFile(resource, 'otherfiles.zip')
+            resourceFile.setUnzip(true)
+            resource.resourceFiles << resourceFile
+        }
+
+        tempDir.deleteDir()
+    }
+
+    private findResourceContents = { Path unzippedResources ->
+        File current = unzippedResources.toFile()
+        File filesDir = null
+        while (true) {
+            boolean hasSubdir = false
+            current.eachFile(FileType.DIRECTORIES) { file ->
+                if (file.name == 'files') {
+                    filesDir = file
+                }
+                current = file
+                hasSubdir = true
+            }
+            if (filesDir != null) return filesDir
+            if (!hasSubdir) throw new RuntimeException('Could not find files subdirectory')
+        }
+    }
+
+    private void parseAndDownloadSession(Project project, Subject subject, ImagingSession session) {
+        final List<Scan> importerScans, customScans
+        (importerScans, customScans) = session.scans.split { scan ->
+            scan.scanResources.any { it.folder in ['DICOM', 'secondary'] } && !scan.scanResources.any { !(it.folder in ['DICOM', 'secondary', 'SNAPSHOTS']) } // importerScan must have DICOM or secondary resources, and can only have DICOM, secondary, or SNAPSHOTS resources
+        }
+
+        if (importerScans.isEmpty()) {
+            session.extension(new NonImporterSessionExtension())
+        } else if (session.resources.isEmpty() && customScans.isEmpty() && session.assessors.isEmpty()) {
+            session.extension(new SimpleSessionExtension())
+        } else {
+            session.extension(new DefaultSessionExportExtension())
+        }
+
+        if (!importerScans.isEmpty()) {
+            final Path sessionFolder = PathUtils.exportDir(project.id).resolve(session.label) // for simple scans
+            final Path sessionZip = PathUtils.exportDir(project.id).resolve("${session.label}.zip") // zipped simple scans
+            Files.createDirectory(sessionFolder)
+
+            importerScans.each { scan ->
+                scan.scanResources.findAll { it.folder in ['DICOM', 'secondary'] }.each { resource ->
+                    final Path zippedResource = downloadResource(resource)
+                    final Path destination = sessionFolder.resolve("${scan.id}_${resource.folder}")
+                    Files.createDirectory(destination)
+                    Globals.antBuilder.unzip(src: zippedResource.toFile(), dest: destination.toFile())
+                    Files.delete(zippedResource)
+                }
+                session.removeScan(scan) // don't want to serialize these
+            }
+
+            Globals.antBuilder.zip(basedir: sessionFolder, destfile: sessionZip)
+            sessionFolder.deleteDir()
+        }
+
+        customScans.each { scan ->
+            scan.scanResources.each { resource ->
+                parseAndDownloadResourceFiles(resource)
+            }
+        }
+
+        session.assessors.each { assessor ->
+            XMLUtils.extractExperimentXmlFromXnat("data/projects/${project}/subjects/${subject}/experiments/${session}/assessors/${assessor.label}",
+                    PathUtils.exportDir(project.id).resolve("${assessor}.xml").toFile())
+
+            if (assessor.resources.isEmpty()) {
+                assessor.extension(new SimpleSessionAssessorExportExtension())
+            } else {
+                assessor.extension(new DefaultSessionAssessorExportExtension())
+                assessor.resources.each { resource ->
+                    parseAndDownloadResourceFiles(resource)
+                }
+            }
+        }
     }
 
 }

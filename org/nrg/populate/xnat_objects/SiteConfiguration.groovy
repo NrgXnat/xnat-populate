@@ -1,17 +1,15 @@
 package org.nrg.populate.xnat_objects
 
 import com.fasterxml.jackson.annotation.JsonProperty
+import com.jayway.restassured.http.ContentType
 import org.nrg.populate.util.XMLUtils
 import org.nrg.populate.xnat_collections.Pipelines
 import org.nrg.populate.util.Globals
-import org.nrg.populate.util.SerializationUtils
 import org.nrg.populate.util.YamlUtils
-import org.nrg.populate.xnat_objects.extensions.ScriptExtension
-import org.nrg.xnat.pojo.AnonScript
-import org.nrg.xnat.pojo.DataType
+import org.nrg.xnat.pogo.AnonScript
+import org.nrg.xnat.pogo.DataType
 
-import static groovyx.net.http.ContentType.*
-import static groovyx.net.http.Method.*
+import static org.nrg.populate.util.Globals.xnatClient
 
 class SiteConfiguration {
 
@@ -73,11 +71,11 @@ class SiteConfiguration {
     void setDataTypes(Map<String, Object> types) {
         if (types.containsKey('sessions')) {
             types['sessions'].each { session ->
-                dataTypes << new DataType(session as String)
+                dataTypes << DataType.makeSessionDataType(session as String)
             }
             types.remove('sessions')
         }
-        dataTypes.addAll(SerializationUtils.deserializeMapList(types as Map, 'code', DataType.class, Globals.XPOP_YAML_READER))
+        dataTypes.addAll(YamlUtils.deserializeMapList(types as Map, 'code', DataType))
     }
 
     List<String> getSearches() {
@@ -107,37 +105,22 @@ class SiteConfiguration {
         if (siteConfig.containsKey(Globals.CSRF)) {
             Globals.csrfRestore = siteConfig.get(Globals.CSRF)
         } else {
-            Globals.xnatClient.request(GET, JSON) {
-                uri.path = "xapi/siteConfig/${Globals.CSRF}"
-
-                response.success = { resp, reader ->
-                    Globals.csrfRestore = reader as String
-                }
-            }
+            Globals.csrfRestore = xnatClient.queryBase().get(xnatClient.formatXapiUrl("siteConfig/${Globals.CSRF}")).
+                    then().assertThat().statusCode(200).and().extract().response().asString()
         }
 
         siteConfig.put(Globals.CSRF, 'false')
     }
 
     private void postConfig() {
-        Globals.xnatClient.request(POST, JSON) {
-            uri.path = 'xapi/siteConfig'
-            body = siteConfig
-
-            response.success = {
-                assert it.statusLine.statusCode == 200
-                println "Properties were successfully posted to /xapi/siteConfig"
-            }
-
-            response.failure = {
-                println "Could not post properties to /xapi/siteConfig due to: ${it.statusLine}"
-            }
-        }
+        xnatClient.queryBase().contentType(ContentType.JSON).body(siteConfig).post(xnatClient.formatXapiUrl('siteConfig')).then().assertThat().statusCode(200)
+        "Properties were successfully posted to /xapi/siteConfig"
     }
 
     private void postAnon() {
         if (anonScript != null) {
-            (anonScript.extension as ScriptExtension).uploadToSite()
+            xnatClient.enableSiteAnonScript()
+            xnatClient.siteSiteAnonScript(anonScript)
         }
     }
 
@@ -150,19 +133,14 @@ class SiteConfiguration {
 
     private void postDataTypes() {
         if (!dataTypes.isEmpty()) {
-            final String genericDataType = new File('data_types/generic_data_type.yaml').getText('UTF-8')
+            final String genericDataType = new File('data_types/generic_data_type.yaml').text
 
             dataTypes.each { dataType ->
                 final String dataTypeYaml = genericDataType.replace('$xsiType', dataType.xsiType).replace('$code', dataType.code).replace('$singularName', dataType.singularName).replace('$pluralName', dataType.pluralName)
 
-                Globals.xnatClient.request(POST) {
-                    uri.path = 'app/action/ElementSecurityWizard'
-                    send(URLENC, YamlUtils.deserializeString(dataTypeYaml, Map.class))
-
-                    response.success = { resp, reader ->
-                        println "Successfully set up data type: ${dataType.xsiType}..."
-                    }
-                }
+                xnatClient.queryBase().contentType(ContentType.URLENC).formParams(YamlUtils.deserializeString(dataTypeYaml, Map)).post(xnatClient.formatXnatUrl('app/action/ElementSecurityWizard')).
+                        then().assertThat().statusCode(200)
+                println "Successfully set up data type: ${dataType.xsiType}..."
             }
         }
     }
@@ -172,15 +150,9 @@ class SiteConfiguration {
             searches.each { search ->
                 final String searchXML = XMLUtils.readXML("stored_searches/${search}.xml")
 
-                Globals.xnatClient.request(PUT) {
-                    uri.path = "data/search/saved/${search}"
+                xnatClient.queryBase().contentType(ContentType.XML).body(searchXML).put(xnatClient.formatRestUrl("search/saved/${search}")).then().assertThat().statusCode(200)
 
-                    send(XML, searchXML)
-
-                    response.success = { resp, reader ->
-                        println "Successfully added stored search: ${search}..."
-                    }
-                }
+                println "Successfully added stored search: ${search}..."
             }
         }
     }

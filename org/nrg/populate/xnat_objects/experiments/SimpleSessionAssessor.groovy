@@ -1,6 +1,6 @@
 package org.nrg.populate.xnat_objects.experiments
 
-import org.nrg.xnat.pojo.experiments.SessionAssessor
+import org.nrg.xnat.pogo.experiments.SessionAssessor
 
 class SimpleSessionAssessor extends SessionAssessor {
 

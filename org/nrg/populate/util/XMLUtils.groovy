@@ -2,8 +2,6 @@ package org.nrg.populate.util
 
 import org.apache.commons.lang3.StringUtils
 
-import static groovyx.net.http.Method.GET
-
 class XMLUtils {
 
     static String readXML(String filePath) {
@@ -11,15 +9,8 @@ class XMLUtils {
     }
 
     static void extractExperimentXmlFromXnat(String restPath, File destinationFile) {
-        String xml = null
-        Globals.xnatClient.request(GET) {
-            uri.path = restPath
-            uri.query = ['format' : 'xml']
-
-            response.success = { resp, reader ->
-                xml = reader.text
-            }
-        }
+        String xml = Globals.xnatClient.queryBase().queryParam('format', 'xml').get(Globals.xnatClient.formatXnatUrl(restPath)).
+            then().assertThat().statusCode(200).and().extract().response().asString()
 
         xml = xml.replace(StringUtils.stripEnd(Globals.siteUrl, '/'), '$url')
         xml = xml.replaceAll(' ID=\".+?\"', '') // get rid of assessor's accession number

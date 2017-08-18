@@ -2,12 +2,8 @@ package org.nrg.populate.jackson.serializers
 
 import com.fasterxml.jackson.core.JsonGenerator
 import com.fasterxml.jackson.databind.SerializerProvider
-import org.nrg.populate.enums.ExecutionMode
-import org.nrg.populate.util.Globals
-import org.nrg.populate.xnat_collections.Investigators
 import org.nrg.xnat.jackson.serializers.ProjectSerializer
-import org.nrg.xnat.pojo.Investigator
-import org.nrg.xnat.pojo.Project
+import org.nrg.xnat.pogo.Project
 
 @SuppressWarnings("GroovyAssignabilityCheck")
 class XPopExportProjectSerializer extends ProjectSerializer {

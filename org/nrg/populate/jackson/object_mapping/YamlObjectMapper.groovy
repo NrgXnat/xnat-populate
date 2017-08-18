@@ -6,7 +6,6 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.SerializationFeature
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
 import com.fasterxml.jackson.dataformat.yaml.YAMLGenerator
-import com.fasterxml.jackson.datatype.hibernate4.Hibernate4Module
 
 abstract class YamlObjectMapper extends ObjectMapper {
     YamlObjectMapper() {
@@ -17,7 +16,7 @@ abstract class YamlObjectMapper extends ObjectMapper {
         enable(JsonParser.Feature.ALLOW_YAML_COMMENTS)
         enable(SerializationFeature.INDENT_OUTPUT)
         setSerializationInclusion(JsonInclude.Include.NON_NULL)
-        registerModule(new Hibernate4Module())
+        //registerModule(new Hibernate4Module())
     }
 
     private static YAMLFactory constructYamlFactory() {

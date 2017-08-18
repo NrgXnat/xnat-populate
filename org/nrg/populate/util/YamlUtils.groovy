@@ -1,7 +1,7 @@
 package org.nrg.populate.util
 
 import org.nrg.populate.xnat_objects.Pipeline
-import org.nrg.xnat.pojo.Project
+import org.nrg.xnat.pogo.Project
 
 class YamlUtils {
     private static final List<Project> projectList = []
@@ -17,6 +17,14 @@ class YamlUtils {
         }
         Globals.projects = projectList
         return projectList
+    }
+
+    static <X> List<X> deserializeMapList(Map<String, Map> map, String insertKeyAs, Class<X> deserializedObjectClass) {
+        if (map == null || map.isEmpty()) return []
+        map.collect { key, value ->
+            value.put(insertKeyAs, key)
+            Globals.XPOP_YAML_READER.convertValue(value, deserializedObjectClass)
+        }
     }
 
     static Pipeline deserializePipeline(String pipeline) {

@@ -3,7 +3,7 @@ package org.nrg.populate.jackson.serializers
 import com.fasterxml.jackson.core.JsonGenerator
 import com.fasterxml.jackson.databind.SerializerProvider
 import org.nrg.xnat.jackson.serializers.ScanSerializer
-import org.nrg.xnat.pojo.experiments.Scan
+import org.nrg.xnat.pogo.experiments.Scan
 
 class XPopExportScanSerializer extends ScanSerializer {
 

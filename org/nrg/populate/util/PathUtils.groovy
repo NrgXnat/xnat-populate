@@ -1,8 +1,8 @@
 package org.nrg.populate.util
 
 import org.nrg.populate.enums.ActionRequired
-import org.nrg.populate.xnat_objects.extensions.ProjectExtension
-import org.nrg.xnat.pojo.Project
+import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
+import org.nrg.xnat.pogo.Project
 
 import java.nio.file.Path
 import java.nio.file.Paths
@@ -47,7 +47,7 @@ class PathUtils {
     }
 
     static ActionRequired locateData(Project project) {
-        final ProjectExtension extension = project.extension as ProjectExtension
+        final XPopProjectSetupExtension extension = project.extension as XPopProjectSetupExtension
         final String src = extension.src
         final String projectId = project.id
         final File srcFile = (src != null) ? new File(src) : null

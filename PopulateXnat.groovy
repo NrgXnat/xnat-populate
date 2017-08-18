@@ -1,7 +1,6 @@
 #!/usr/bin/env groovy
 import org.apache.commons.lang3.StringUtils
 import org.nrg.populate.DataManager
-import org.nrg.populate.Exporter
 import org.nrg.populate.XnatDriver
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.YamlUtils
@@ -10,21 +9,12 @@ import org.nrg.populate.xnat_objects.SiteConfiguration
 @GrabResolver(name='NRG Release Repo', root='https://nrgxnat.jfrog.io/nrgxnat/libs-release')
 @GrabResolver(name='NRG Snapshot Repo', root='https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot')
 @Grapes([
-        @Grab(group='org.nrg', module='xnat-pojos', version='2.0'),
+        @Grab(group='org.nrg', module='grxnat', version='1.0-SNAPSHOT'),
+        @GrabExclude("org.codehaus.groovy:groovy-xml"),
+        @GrabExclude("org.codehaus.groovy:groovy-json"),
         @Grab(group='org.apache.commons', module='commons-lang3', version='3.5'),
-        @Grab(group='org.codehaus.groovy.modules.http-builder', module='http-builder', version='0.7.1'),
-        @Grab(group='org.apache.httpcomponents', module='httpclient', version='4.2.5'),
-        @Grab(group='org.apache.httpcomponents', module='httpmime', version='4.2.5'),
-        @Grab(group='com.fasterxml.jackson.core', module='jackson-annotations', version='2.8.2'),
-        @Grab(group='com.fasterxml.jackson.core', module='jackson-databind', version='2.8.2'),
-        @Grab(group='com.fasterxml.jackson.dataformat', module='jackson-dataformat-yaml', version='2.8.2'),
-        @Grab(group='com.fasterxml.jackson.datatype', module='jackson-datatype-hibernate4', version='2.8.2'),
         @Grab(group='commons-net', module='commons-net', version='3.5'),
-        @Grab(group='commons-beanutils', module='commons-beanutils', version='1.9.3'),
-        @Grab(group='commons-io', module='commons-io', version='2.5'),
-        @Grab(group='org.hibernate.javax.persistence', module='hibernate-jpa-2.1-api', version='1.0.0.Final'),
-        @Grab(group='org.hibernate', module='hibernate-core', version='4.3.11.Final'),
-        @GrabExclude('xml-apis:xml-apis')
+        @Grab(group='commons-beanutils', module='commons-beanutils', version='1.9.3')
 ])
 
 cli = new CliBuilder(
@@ -83,15 +73,16 @@ if (projectListFile.exists()) {
     projects.addAll(data.split(","))
 }
 
+final XnatDriver xnat = new XnatDriver(user, pass, url, insecureSSL, secureUsers, preemptive)
+
 if (exportMode) {
-    new Exporter(user, pass, url, insecureSSL, projects, preemptive).export()
+    xnat.export(projects)
 } else {
     final SiteConfiguration siteConfiguration = (config) ? YamlUtils.deserializeYaml(config, SiteConfiguration.class) : new SiteConfiguration()
     final DataManager dataManager = new DataManager(refreshData, refreshYaml, projects)
     dataManager.clean()
     dataManager.downloadData()
 
-    XnatDriver xnat = new XnatDriver(user, pass, url, insecureSSL, secureUsers, preemptive)
     xnat.initialize()
     xnat.checkPlugins()
     siteConfiguration.post()

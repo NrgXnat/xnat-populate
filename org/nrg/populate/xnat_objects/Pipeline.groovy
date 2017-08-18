@@ -1,9 +1,9 @@
 package org.nrg.populate.xnat_objects
 
+import com.jayway.restassured.http.ContentType
+import com.jayway.restassured.response.Response
 import org.nrg.populate.util.Globals
-
-import static groovyx.net.http.ContentType.URLENC
-import static groovyx.net.http.Method.POST
+import org.nrg.xnat.rest.SerializationUtils
 
 class Pipeline {
 
@@ -48,18 +48,11 @@ class Pipeline {
     }
 
     private void setup(String successMessage, String failureMessage) {
-        Globals.xnatClient.request(POST) {
-            uri.path = 'app/action/ManagePipeline'
-            send(URLENC, pipelineProperties)
-
-            response.success = { resp, reader ->
-                assert resp.statusLine.getStatusCode() == 200
-                println successMessage
-            }
-
-            response.failure = { resp, reader ->
-                println "${failureMessage} due to ${resp.statusLine}."
-            }
+        final Response response = Globals.xnatClient.queryBase().queryParams(SerializationUtils.serializeToMap(pipelineProperties)).contentType(ContentType.URLENC).post(Globals.xnatClient.formatXnatUrl('/app/action/ManagePipeline'))
+        if (response.statusCode == 200) {
+            println successMessage
+        } else {
+            println "${failureMessage}, status code ${response.statusCode}."
         }
     }
 }

@@ -5,8 +5,8 @@ import org.nrg.populate.enums.ActionRequired
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.PathUtils
 import org.nrg.populate.util.YamlUtils
-import org.nrg.populate.xnat_objects.extensions.ProjectExtension
-import org.nrg.xnat.pojo.Project
+import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
+import org.nrg.xnat.pogo.Project
 
 class DataManager {
     private final boolean refreshData
@@ -65,7 +65,7 @@ class DataManager {
             requiredData.each { project ->
                 final String projectId = project.getId()
                 final OutputStream output = new FileOutputStream(new File(PathUtils.defaultPathForZip(projectId)))
-                (project.extension as ProjectExtension).setDataPath(PathUtils.defaultPathForZip(projectId))
+                (project.extension as XPopProjectSetupExtension).setDataPath(PathUtils.defaultPathForZip(projectId))
                 println "Downloading data for ${projectId}..."
                 ftp.retrieveFile("/pub/data/xnat_populate/${projectId}.zip", output)
                 output.close()
@@ -77,13 +77,13 @@ class DataManager {
         }
         if (requireUnzip.size() + requiredData.size() > 0) {
             (requiredData + requireUnzip).each { project ->
-                Globals.antBuilder.unzip(src: (project.extension as ProjectExtension).getDataPath(), dest: "data")
-                (project.extension as ProjectExtension).setDataPath(PathUtils.defaultPathForData(project.getId()))
+                Globals.antBuilder.unzip(src: (project.extension as XPopProjectSetupExtension).getDataPath(), dest: "data")
+                (project.extension as XPopProjectSetupExtension).setDataPath(PathUtils.defaultPathForData(project.getId()))
             }
         }
 
-        projectList.each { project ->
-            (project.extension as ProjectExtension).setAdditionalValues()
-        }
+        //projectList.each { project ->
+        //    (project.extension as XPopProjectSetupExtension).setAdditionalValues()
+        //TODO:R}
     }
 }

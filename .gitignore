@@ -5,3 +5,4 @@
 /out
 projectList.txt
 /export
+*.DS_Store*
