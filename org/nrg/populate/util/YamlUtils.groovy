@@ -19,14 +19,6 @@ class YamlUtils {
         return projectList
     }
 
-    static <X> List<X> deserializeMapList(Map<String, Map> map, String insertKeyAs, Class<X> deserializedObjectClass) {
-        if (map == null || map.isEmpty()) return []
-        map.collect { key, value ->
-            value.put(insertKeyAs, key)
-            Globals.XPOP_YAML_READER.convertValue(value, deserializedObjectClass)
-        }
-    }
-
     static Pipeline deserializePipeline(String pipeline) {
         new Pipeline(pipeline, deserializeYaml("pipelines/${pipeline}.yaml", Map))
     }

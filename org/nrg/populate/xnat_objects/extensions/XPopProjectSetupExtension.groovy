@@ -1,11 +1,16 @@
 package org.nrg.populate.xnat_objects.extensions
 
+import org.joda.time.LocalDate
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.YamlUtils
 import org.nrg.populate.xnat_collections.Pipelines
+import org.nrg.populate.xnat_objects.ContainerRegistry
 import org.nrg.populate.xnat_objects.Pipeline
 import org.nrg.xnat.pogo.AnonScript
 import org.nrg.xnat.pogo.Project
+import org.nrg.xnat.pogo.containers.Command
+import org.nrg.xnat.pogo.containers.Wrapper
+import org.nrg.xnat.pogo.experiments.ImagingSession
 import org.nrg.xnat.pogo.extensions.project.ProjectQueryPutExtension
 import org.nrg.xnat.util.ListUtils
 
@@ -14,6 +19,8 @@ class XPopProjectSetupExtension extends ProjectQueryPutExtension {
     String src
     String dataPath
     AnonScript anonScript
+    List<String> requiredCommandWrappers = []
+    LocalDate lastUpdated
     // TODO: secondarySubjects
 
     private Map<String, Map<String, String>> pipelineMaps = [:]
@@ -25,7 +32,7 @@ class XPopProjectSetupExtension extends ProjectQueryPutExtension {
     }
 
     Map<String, Map<String, String>> getPipelineMaps() {
-        return pipelineMaps
+        pipelineMaps
     }
 
     void setPipelineMaps(Map<String, Map<String, String>> pipelineMaps) {
@@ -33,7 +40,7 @@ class XPopProjectSetupExtension extends ProjectQueryPutExtension {
     }
 
     List<Pipeline> getPipelines() {
-        return pipelines
+        pipelines
     }
 
     void setPipelines(List<Pipeline> pipelines) {
@@ -41,11 +48,21 @@ class XPopProjectSetupExtension extends ProjectQueryPutExtension {
     }
 
     List<String> getPluginDependencies() {
-        return pluginDependencies
+        pluginDependencies
     }
 
     void setPluginDependencies(List<String> pluginDependencies) {
         ListUtils.copyInto(pluginDependencies, this.pluginDependencies)
+    }
+
+    boolean requiresContainerService() {
+        requiredCommandWrappers.size() > 0 || parentObject.subjects.each { subject ->
+            subject.getExperiments().any { experiment ->
+                (experiment as ImagingSession).scans.any { scan ->
+                    (scan.extension as XPopScanSetupExtension).containers.size() > 0
+                }
+            }
+        }
     }
 
     boolean hasPluginDependencies() {
@@ -61,6 +78,21 @@ class XPopProjectSetupExtension extends ProjectQueryPutExtension {
         }
     }
 
+    void enableCommands() {
+        if (requiredCommandWrappers.size() > 0) {
+            requiredCommandWrappers.each { uniqueAlias ->
+                final Wrapper requiredWrapper = ContainerRegistry.KNOWN_WRAPPERS.get(uniqueAlias)
+                final Command command = ContainerRegistry.KNOWN_COMMANDS.find { possibleCommand ->
+                    possibleCommand.wrappers.any { wrapper ->
+                        wrapper.id == requiredWrapper.id
+                    }
+                }
+                Globals.xnatClient.queryBase().put(Globals.xnatClient.formatXapiUrl("/projects/${parentObject.id}/commands/${command.id}/wrappers/${requiredWrapper.name}/enabled")).then().assertThat().statusCode(200)
+                println "Enabled command wrapper ${requiredWrapper.name} (unique alias '${uniqueAlias}') on project ${parentObject}..."
+            }
+        }
+    }
+
     @Override
     void create() {
         super.create()
@@ -72,69 +104,7 @@ class XPopProjectSetupExtension extends ProjectQueryPutExtension {
         pipelines.each { pipeline ->
             pipeline.addToProject()
         }
+        enableCommands()
     }
-
-    // extraction (from XNAT) methods:
-
-    /*void setAdditionalValues() {
-        if (project.projectResources != null) {
-            project.projectResources.each { resource ->
-                resource.setProject(project)
-                (resource.extension as ResourceExtension).setAdditionalValues(dataPath)
-            }
-        }
-        if (project.subjects != null) {
-            project.subjects.each { subject ->
-                (subject.extension as SubjectExtension).setAdditionalValues(project)
-            }
-        }
-        if (project.secondarySubjects != null) {
-            project.secondarySubjects.each { subject ->
-                (subject.extension as SubjectExtension).setAdditionalValues(project)
-            }
-        }
-    }
-
-    static Project extractProject(String projectId) {
-        final Project project = extractProjectFields(projectId)
-        final XPopProjectSetupExtension extension = project.extension as XPopProjectSetupExtension
-        extension.extractAccessibility()
-        extension.extractUsers()
-        extension.extractResources()
-        extension.extractSubjects()
-        // TODO: anonScript?
-        project
-    }
-
-
-
-    private void extractResources() {
-        final Resource dummyResource = new ProjectResource()
-        final ResourceExtension dummyExtension = new ResourceExtension(dummyResource)
-        dummyResource.setProject(project)
-        project.projectResources.addAll((dummyResource.extension as ResourceExtension).extractResources())
-    }
-
-    private void extractSubjects() {
-        List subjectList = Globals.xnatClient.request(GET) {
-            uri.path = "data/projects/${project}/subjects"
-            uri.query = ['format' : 'json', 'columns' : 'label,project,gender,handedness,education,race,ethnicity,group,yob,dob,age,height,weight,src']
-        }.ResultSet.Result
-
-        subjectList = subjectList.findAll { it.project == project.id }
-        subjectList.each { subject ->
-            (subject as Map).remove('project')
-        }
-
-        project.subjects(SerializationUtils.deserializeList(subjectList, Subject, Globals.LOOSE_XNAT_REST_READER))
-        setAdditionalValues()
-        project.subjects.each { subject ->
-            final Resource dummyResource = new SubjectResource(project, subject, 'dummy')
-            final ResourceExtension dummyExtension = new ResourceExtension(dummyResource)
-            subject.setResources((dummyResource.extension as ResourceExtension).extractResources())
-            (subject.extension as SubjectExtension).extractExperiments()
-        }
-        // TODO: shares
-    }*/
 
 }

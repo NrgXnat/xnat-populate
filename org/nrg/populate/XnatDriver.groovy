@@ -1,7 +1,6 @@
 package org.nrg.populate
 
 import com.jayway.restassured.http.ContentType
-import com.jayway.restassured.path.json.JsonPath
 import com.jayway.restassured.response.Response
 import groovy.io.FileType
 import org.apache.commons.lang3.RandomStringUtils
@@ -15,6 +14,7 @@ import org.nrg.populate.xnat_objects.PluginRegistry
 import org.nrg.populate.xnat_objects.XnatPlugin
 import org.nrg.populate.xnat_objects.extensions.ResourcePathExtension
 import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
+import org.nrg.populate.xnat_objects.extensions.XPopScanSetupExtension
 import org.nrg.populate.xnat_objects.extensions.experiments.SecondarySubjectSessionExtension
 import org.nrg.populate.xnat_objects.extensions.experiments.export.DefaultSessionAssessorExportExtension
 import org.nrg.populate.xnat_objects.extensions.experiments.export.DefaultSessionExportExtension
@@ -29,7 +29,6 @@ import org.nrg.xnat.pogo.experiments.ImagingSession
 import org.nrg.xnat.pogo.experiments.NonimagingAssessor
 import org.nrg.xnat.pogo.experiments.Scan
 import org.nrg.xnat.pogo.extensions.project.ProjectQueryPutExtension
-import org.nrg.xnat.pogo.resources.ProjectResource
 import org.nrg.xnat.pogo.resources.Resource
 import org.nrg.xnat.pogo.resources.ResourceFile
 
@@ -66,6 +65,10 @@ class XnatDriver {
     }
 
     void checkPlugins() {
+        projects.each { project ->
+            if ((project.extension as XPopProjectSetupExtension).requiresContainerService()) (project.extension as XPopProjectSetupExtension).pluginDependencies << PluginRegistry.CONTAINER_SERVICE.id
+        }
+
         if (projects.any { (it.extension as XPopProjectSetupExtension).hasPluginDependencies() } ) {
             final Set<String> installedPlugins = restClient.queryBase().get(restClient.formatXapiUrl('plugins')).jsonPath().getList('collect { it.key }')
 
@@ -125,6 +128,20 @@ class XnatDriver {
 
         projects.each { project ->
             Globals.xnatClient.createProject(project)
+        }
+
+        projects.each { project ->
+            project.subjects.each { subject ->
+                subject.experiments.findAll { experiment ->
+                    experiment instanceof ImagingSession
+                }.each { session ->
+                    (session as ImagingSession).scans.each { scan ->
+                        if (scan.extension instanceof XPopScanSetupExtension) {
+                            (scan.extension as XPopScanSetupExtension).launchContainers(project, session as ImagingSession)
+                        }
+                    }
+                }
+            }
         }
 
         projects.each { project ->

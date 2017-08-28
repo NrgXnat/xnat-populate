@@ -1,5 +1,6 @@
 package org.nrg.populate.util
 
+import org.joda.time.LocalDate
 import org.nrg.populate.enums.ActionRequired
 import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
 import org.nrg.xnat.pogo.Project
@@ -51,6 +52,23 @@ class PathUtils {
         final String src = extension.src
         final String projectId = project.id
         final File srcFile = (src != null) ? new File(src) : null
+        final LocalDate lastUpdated = extension.lastUpdated
+
+        if (lastUpdated != null) {
+            final long lastUpdatedApproximation = lastUpdated.toDateTimeAtStartOfDay().getMillis()
+            final File dataFolder = new File(defaultPathForData(projectId))
+            final File dataZip = new File(defaultPathForZip(projectId))
+
+            if (dataFolder.exists() && dataFolder.isDirectory() && dataFolder.lastModified() < lastUpdatedApproximation) {
+                dataFolder.deleteDir()
+                println "Data folder is older than lastUpdated time specified for project ${projectId}. Folder will be deleted to force download of newest data."
+            }
+
+            if (dataZip.exists() && dataZip.isFile() && dataZip.lastModified() < lastUpdatedApproximation) {
+                dataZip.delete()
+                println "Data zip is older than lastUpdated time specified for project ${projectId}. Zip will be deleted to force download of newest data."
+            }
+        }
 
         if (src == 'empty') {
             extension.setDataPath(defaultPathForData(projectId))

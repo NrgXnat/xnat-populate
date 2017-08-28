@@ -1,0 +1,71 @@
+id : Nifti_Doc
+runningTitle : Dockerized Nifti Processing Project
+title : Dockerized Dicom to Nifti Conversion Project
+description : This project performs processing on DICOM sessions to generate Nifti files with the dcm2niix Docker image.
+keywords : Pipeline Processing DicomToNifti Nifti Docker Container
+users :
+    owners : [owner]
+    members : [member]
+    collaborators : [collaborator]
+pi :
+    title : Mr
+    firstname : Juan
+    lastname : DeBiedma
+subjects :
+    ZZ_RIDER_MR7_1 :
+        gender : Male
+        yob : 1990
+        handedness : Left
+        complexSessions :
+            ZZ083108A :
+                scans :
+                    2 :
+                        xsiType : "xnat:mrScanData"
+                        containers :
+                            dcm2niix :
+                                scan : "/archive/experiments/$sessionId/scans/$scanLabel"
+                    3 :
+                        xsiType : "xnat:mrScanData"
+                        containers :
+                            dcm2niix :
+                                scan : "/archive/experiments/$sessionId/scans/$scanLabel"
+    ZZ_F3_NCI_Wk0_Rpt2 :
+        gender : Male
+        yob : 1990
+        handedness : Right
+        complexSessions :
+            ZZ090708B :
+                scans :
+                    2 :
+                        xsiType : "xnat:mrScanData"
+                        containers :
+                            dcm2niix :
+                                scan : "/archive/experiments/$sessionId/scans/$scanLabel"
+                    3 :
+                        xsiType : "xnat:mrScanData"
+                        containers :
+                            dcm2niix :
+                                scan : "/archive/experiments/$sessionId/scans/$scanLabel"
+    ZZ_F3_NCI_Wk2 :
+        complexSessions :
+            ZZ092108A :
+                scans :
+                    3 :
+                        xsiType : "xnat:mrScanData"
+                        containers :
+                            dcm2niix :
+                                scan : "/archive/experiments/$sessionId/scans/$scanLabel"
+                    4 :
+                        xsiType : "xnat:mrScanData"
+                        containers :
+                            dcm2niix :
+                                scan : "/archive/experiments/$sessionId/scans/$scanLabel"
+                    5 :
+                        xsiType : "xnat:mrScanData"
+                        containers :
+                            dcm2niix :
+                                scan : "/archive/experiments/$sessionId/scans/$scanLabel"
+resources :
+    about :
+        files : ["../../xnat_populate_cheat_sheet.md"]
+enableWrappers : [dcm2niix]

@@ -1,6 +1,5 @@
 package org.nrg.populate.xnat_objects
 
-import com.fasterxml.jackson.annotation.JsonProperty
 import com.jayway.restassured.http.ContentType
 import org.nrg.populate.util.XMLUtils
 import org.nrg.populate.xnat_collections.Pipelines
@@ -8,25 +7,19 @@ import org.nrg.populate.util.Globals
 import org.nrg.populate.util.YamlUtils
 import org.nrg.xnat.pogo.AnonScript
 import org.nrg.xnat.pogo.DataType
+import org.nrg.xnat.pogo.containers.Image
 
 import static org.nrg.populate.util.Globals.xnatClient
 
 class SiteConfiguration {
 
-    private Map<String, Map<String, String>> pipelineMaps
+    Map<String, Map<String, String>> pipelineMaps = [:]
     private List<Pipeline> pipelines = []
-    private AnonScript anonScript
-    private final Map<String, String> siteConfig = [:]
-    private List<DataType> dataTypes = []
-    private List<String> searches = []
-
-    List<Pipeline> getPipelines() {
-        return pipelines
-    }
-
-    void setPipelines(Map<String, Map> maps) {
-        pipelineMaps = maps ?: [:]
-    }
+    AnonScript anonScript
+    Map<String, String> siteConfig = [:]
+    List<DataType> dataTypes = []
+    List<String> searches = []
+    List<Image> images = []
 
     void readPipelines() {
         pipelineMaps.each { pipelineName, otherData ->
@@ -45,47 +38,6 @@ class SiteConfiguration {
         }
     }
 
-    AnonScript getAnonScript() {
-        return anonScript
-    }
-
-    @JsonProperty('anon')
-    void setAnonScript(AnonScript anonScript) {
-        this.anonScript = anonScript
-    }
-
-    Map<String, String> getSiteConfig() {
-        return siteConfig
-    }
-
-    @JsonProperty('siteConfig')
-    void setSiteConfig(Map<String, String> config) {
-        siteConfig.putAll(config)
-    }
-
-    List<DataType> getDataTypes() {
-        return dataTypes
-    }
-
-    @JsonProperty('dataTypes')
-    void setDataTypes(Map<String, Object> types) {
-        if (types.containsKey('sessions')) {
-            types['sessions'].each { session ->
-                dataTypes << DataType.makeSessionDataType(session as String)
-            }
-            types.remove('sessions')
-        }
-        dataTypes.addAll(YamlUtils.deserializeMapList(types as Map, 'code', DataType))
-    }
-
-    List<String> getSearches() {
-        return searches
-    }
-
-    void setSearches(List<String> searches) {
-        this.searches = searches
-    }
-
     static void restoreCsrf() {
         final SiteConfiguration restore = new SiteConfiguration()
         restore.siteConfig.put(Globals.CSRF, Globals.csrfRestore)
@@ -99,6 +51,7 @@ class SiteConfiguration {
         postPipelines()
         postDataTypes()
         postSearches()
+        pullImages()
     }
 
     private void setCsrf() {
@@ -120,7 +73,7 @@ class SiteConfiguration {
     private void postAnon() {
         if (anonScript != null) {
             xnatClient.enableSiteAnonScript()
-            xnatClient.siteSiteAnonScript(anonScript)
+            xnatClient.setSiteAnonScript(anonScript)
         }
     }
 
@@ -153,6 +106,42 @@ class SiteConfiguration {
                 xnatClient.queryBase().contentType(ContentType.XML).body(searchXML).put(xnatClient.formatRestUrl("search/saved/${search}")).then().assertThat().statusCode(200)
 
                 println "Successfully added stored search: ${search}..."
+            }
+        }
+    }
+
+    private void pullImages() {
+        if (!images.isEmpty()) {
+            if (xnatClient.queryBase().get(xnatClient.formatXapiUrl('plugins')).jsonPath().getList('collect { it.key }').contains(PluginRegistry.CONTAINER_SERVICE.id)) {
+                final List<String> knownImages = xnatClient.queryBase().get(xnatClient.formatXapiUrl('docker/images')).then().assertThat().statusCode(200).and().extract().response().jsonPath().getList('collect { it.tags }.flatten()')
+
+                images.each { image ->
+                    final String imageTag = "${image.user}/${image.name}:${image.version}"
+                    if (imageTag in knownImages) {
+                        println "Required container image ${imageTag} is already installed..."
+                    } else {
+                        println "Installing required container image ${imageTag}..."
+                        xnatClient.queryBase().queryParam('save-commands', true).queryParam('image', imageTag).post(xnatClient.formatXapiUrl('/docker/pull')).then().assertThat().statusCode(200)
+                    }
+                }
+
+                final List<Map> knownCommands = xnatClient.queryBase().get(xnatClient.formatXapiUrl('commands')).then().assertThat().statusCode(200).and().extract().response().jsonPath().getList('')
+
+                images.each { image ->
+                    final String imageTag = "${image.user}/${image.name}:${image.version}"
+                    image.commands.each { command ->
+                        final Map commandMap = knownCommands.find { it.get('image') == imageTag }
+                        command.id(commandMap.get('id') as int)
+                        ContainerRegistry.KNOWN_COMMANDS << command
+                        command.wrappers.each { wrapper ->
+                            wrapper.id(commandMap.get('xnat').find { it.name == wrapper.name }.get('id') as int)
+                            ContainerRegistry.KNOWN_WRAPPERS.put(wrapper.uniqueAlias, wrapper)
+                            println "Found command wrapper ${wrapper.name} (unique alias '${wrapper.uniqueAlias}')."
+                        }
+                    }
+                }
+            } else {
+                println "The site configuration specifies container images to pull, but the Container Service plugin for XNAT doesn't seem to be installed. Container launches will not succeed correctly."
             }
         }
     }

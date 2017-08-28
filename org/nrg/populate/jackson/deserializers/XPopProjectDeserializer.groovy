@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException
 import com.fasterxml.jackson.core.ObjectCodec
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
+import org.joda.time.LocalDate
 import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
 import org.nrg.xnat.jackson.deserializers.ProjectDeserializer
 import org.nrg.xnat.pogo.AnonScript
@@ -54,6 +55,10 @@ class XPopProjectDeserializer extends ProjectDeserializer {
         setStringIfNonnull(node, 'src', extension.&setSrc)
         if (fieldNonnull(node, 'pipelines')) extension.setPipelineMaps((codec as ObjectMapper).readValue(node.get('pipelines').toString(), NESTED_STRING_MAP) as Map<String, Map<String, String>>)
         setSimpleStringList(node, 'pluginDependencies', extension.&setPluginDependencies)
+        setSimpleStringList(node, 'enableWrappers', extension.&setRequiredCommandWrappers)
+        if (fieldNonnull(node, 'lastUpdated')) {
+            extension.setLastUpdated(new LocalDate(node.get('lastUpdated').asText()))
+        }
 
         project
     }

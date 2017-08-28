@@ -2,6 +2,7 @@ package org.nrg.populate.jackson.modules
 
 import com.fasterxml.jackson.databind.module.SimpleModule
 import org.nrg.populate.jackson.deserializers.*
+import org.nrg.populate.xnat_objects.SiteConfiguration
 import org.nrg.xnat.pogo.AnonScript
 import org.nrg.xnat.pogo.Project
 import org.nrg.xnat.pogo.Subject
@@ -18,6 +19,7 @@ class XPopYamlDeserializationModule {
     static SimpleModule build() {
         final SimpleModule module = new SimpleModule("XPop_Yaml_Deserializers")
 
+        module.addDeserializer(SiteConfiguration, new XPopSiteConfigDeserializer())
         module.addDeserializer(AnonScript, new XPopAnonScriptDeserializer())
 
         module.addDeserializer(Project, new XPopProjectDeserializer())

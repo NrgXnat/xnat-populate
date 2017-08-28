@@ -1,4 +1,4 @@
-package org.nrg.populate.xnat_objects.extensions.experiments
+package org.nrg.populate.xnat_objects.extensions
 
 import org.nrg.populate.xnat_objects.extensions.ResourcePathExtension
 import org.nrg.xnat.pogo.extensions.ResourceFileExtension

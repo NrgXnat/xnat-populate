@@ -11,6 +11,7 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 | Session assessors                      | QC_Review (contains Manual QCs), Rad_Review (contains Rad Reads; plugin required) |
 | Session assessors w/ data (FreeSurfer) | FS_Prot_IRBM1 (plugin required)                                                   |
 | Session assessors w/ data (WMH)        | WhiteMatter_P8 (plugin required)                                                  |
+| Containers                             | Nifti_Doc (plugin required)                                                       |
 | Data from variety of scanners          | ALI_US_X8W, IHE_MESA_test                                                         |
 | Subject & custom scan resources        | ResourceDemo                                                                      |
 | Pipeline runs (DicomToNifti)           | Nifti_Proc (requires dcm2nii executable on XNAT's executable PATH)                |
