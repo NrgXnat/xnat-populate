@@ -58,7 +58,7 @@ class XPopProjectSetupExtension extends ProjectQueryPutExtension {
     boolean requiresContainerService() {
         requiredCommandWrappers.size() > 0 || parentObject.subjects.each { subject ->
             subject.getExperiments().any { experiment ->
-                (experiment as ImagingSession).scans.any { scan ->
+                (experiment instanceof ImagingSession) && (experiment as ImagingSession).scans.any { scan ->
                     (scan.extension as XPopScanSetupExtension).containers.size() > 0
                 }
             }

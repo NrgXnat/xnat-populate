@@ -35,7 +35,6 @@ cli.with {
     k( longOpt: 'insecure', 'Ignore SSL errors for dev/test environments.', required: false)
     e( longOpt: 'export-mode', 'Specify to export projects in data list FROM XNAT instead of adding them TO XNAT.', required: false)
     w( longOpt: 'delay', 'Optional delay (in milliseconds) to wait between session imports', args: 1, required: false)
-    m( longOpt: 'preemptive', 'Add this flag to force XNAT Populate to use preemptive basic auth. Useful when XNAT is open (login not required).', required: false)
     su(longOpt: 'secure-users', 'Only add existing users to projects (new users will not be created)', required: false)
 }
 
@@ -56,7 +55,6 @@ final boolean clear = params.c as boolean
 final boolean insecureSSL = params.k as boolean
 final boolean secureUsers = params.su as boolean
 final boolean exportMode = params.e as boolean
-final boolean preemptive = params.m as boolean
 Globals.siteUrl = url
 Globals.delay = (params.w) ? params.w as int : 0
 
@@ -73,7 +71,7 @@ if (projectListFile.exists()) {
     projects.addAll(data.split(","))
 }
 
-final XnatDriver xnat = new XnatDriver(user, pass, url, insecureSSL, secureUsers, preemptive)
+final XnatDriver xnat = new XnatDriver(user, pass, url, insecureSSL, secureUsers)
 
 if (exportMode) {
     xnat.export(projects)

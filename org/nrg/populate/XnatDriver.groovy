@@ -41,7 +41,7 @@ class XnatDriver {
     private List<Project> projects
     private final boolean skipUserCreation
 
-    XnatDriver(String username, String password, String url, boolean insecure, boolean skipUserCreation, boolean preemptive) {
+    XnatDriver(String username, String password, String url, boolean insecure, boolean skipUserCreation) {
         restClient = XnatInterface.authenticate(url, username, password, insecure)
         Globals.xnatClient = restClient
         this.skipUserCreation = skipUserCreation
