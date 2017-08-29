@@ -3,8 +3,22 @@ runningTitle : Cat Imaging Project
 title : Felis Catus Imaging Project
 keywords : Felis Catus Cat
 subjects :
-    Cats :
-        sessions : [CatScan_MR]
+    Charlie :
+        sessions : [Charlie_MR]
+    Cooper :
+        sessions : [Cooper_MR]
+    Hobo :
+        sessions : [Hobo_CT]
+    Louie :
+        sessions : [Louie_PT]
+    Macaroni :
+        sessions : [Macaroni_MR]
+    Molly :
+        sessions : [Molly_MR]
+    Moochi :
+        sessions : [Moochi_MR]
+    Rey :
+        sessions : [Rey_MR]
 users :
     owners : [owner]
     members : [member]
@@ -12,3 +26,4 @@ users :
 resources :
     about :
         files : ["../../xnat_populate_cheat_sheet.md"]
+lastUpdated : 2017-08-29
