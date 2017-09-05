@@ -17,6 +17,8 @@ subjects :
         sessions : [Molly_MR]
     Moochi :
         sessions : [Moochi_MR]
+    Nacho :
+        sessions : [Nacho_CT]
     Rey :
         sessions : [Rey_MR]
 users :
@@ -26,4 +28,4 @@ users :
 resources :
     about :
         files : ["../../xnat_populate_cheat_sheet.md"]
-lastUpdated : 2017-08-29
+lastUpdated : 2017-09-05
