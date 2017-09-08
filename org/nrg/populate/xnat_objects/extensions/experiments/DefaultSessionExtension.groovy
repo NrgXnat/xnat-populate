@@ -29,7 +29,7 @@ class DefaultSessionExtension extends SessionImportExtension {
         Globals.sleep()
 
         if (!pipelines.isEmpty()) {
-            xnatInterface.waitForAutoRun(parentObject.project(project) as ImagingSession)
+            xnatInterface.waitForAutoRun(parentObject.project(project) as ImagingSession, 600)
         }
 
         pipelines.each { pipeline, params ->
