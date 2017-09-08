@@ -73,7 +73,7 @@ if (projectListFile.exists()) {
     projects.addAll(data.split(","))
 }
 
-final XnatDriver xnat = new XnatDriver(user, pass, url, insecureSSL, secureUsers)
+final XnatDriver xnat = (!cacheMode) ? new XnatDriver(user, pass, url, insecureSSL, secureUsers) : null
 
 if (exportMode) {
     xnat.export(projects)
