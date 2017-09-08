@@ -12,7 +12,11 @@ import org.nrg.xnat.pogo.Investigator
 import org.nrg.xnat.pogo.Project
 import org.nrg.xnat.pogo.Subject
 import org.nrg.xnat.pogo.resources.ProjectResource
+import org.nrg.xnat.pogo.users.CustomUserGroup
+import org.nrg.xnat.pogo.users.OwnerGroup
 import org.nrg.xnat.pogo.users.User
+import org.nrg.xnat.pogo.users.UserGroup
+import org.nrg.xnat.pogo.users.UserGroups
 
 class XPopProjectDeserializer extends ProjectDeserializer {
 
@@ -31,19 +35,25 @@ class XPopProjectDeserializer extends ProjectDeserializer {
         setObject(node, 'pi', codec, Investigator, project.&setPi)
         setObjectList(node, 'investigators', codec, Investigator, project.&setInvestigators)
 
+        setMapList(node, 'customUserGroups', codec, CustomUserGroup, 'name', project.&setCustomUserGroups)
+
         if (fieldNonnull(node, 'users')) {
             final JsonNode users = node.get('users')
 
-            if (fieldNonnull(users, 'owners')) {
-                project.setOwners(wrapUsernames(users.get('owners')))
-            }
+            users.fields().each { entry ->
+                final String groupString = entry.key
+                UserGroup group
+                if (groupString == 'owners') {
+                    group = UserGroups.OWNER
+                } else if (groupString == 'members') {
+                    group = UserGroups.MEMBER
+                } else if (groupString == 'collaborators') {
+                    group = UserGroups.COLLABORATOR
+                } else {
+                    group = project.customUserGroups.find { it.name == groupString }
+                }
 
-            if (fieldNonnull(users, 'members')) {
-                project.setMembers(wrapUsernames(users.get('members')))
-            }
-
-            if (fieldNonnull(users, 'collaborators')) {
-                project.setCollaborators(wrapUsernames(users.get('collaborators')))
+                project.users.put(group, wrapUsernames(entry.value))
             }
         }
 

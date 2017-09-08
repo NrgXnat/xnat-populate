@@ -1,0 +1,202 @@
+id: MultiProcArc
+title: Multiple Processing Archive
+runningTitle: MultiProcArc
+subjects:
+  CLIJSTERS_KIM:
+    gender: female
+    complexSessions:
+      13495211554222:
+        complexAssessors:
+          CNDA_E223916_freesurfer_20170906041721:
+            resources:
+              SNAPSHOTS:
+                complexFiles:
+                  otherfiles.zip:
+                    unzip: true
+                subFolder: resource_3eUqr7tTsM
+              LOG:
+                files:
+                - 13495211554222_Freesurfer_5.3.xml
+                - 13495211554222.err
+                - 13495211554222.log
+                subFolder: resource_9pvvFwyCEc
+              DATA:
+                complexFiles:
+                  otherfiles.zip:
+                    unzip: true
+                subFolder: resource_NLo4lcAe6A
+          13495211554222_wmh_20170907041242:
+            resources:
+              LOG:
+                files:
+                - 13495211554222_White Matter Hyperintensities Segmentation.xml
+                - 13495211554222.err
+                - 13495211554222.log
+                subFolder: resource_PovdljcKAY
+              DATA:
+                files:
+                - rm13495211554222_14.nii.gz
+                - b_000_lesion_lbm3_030_rm13495211554222_14.nii.gz
+                - fslstats_b_000_measures.txt
+                - 13495211554222_snapshot.png
+                subFolder: resource_eKJMi0AM5s
+      R0182:
+        assessors:
+        - R0182_1504806936877
+  RAONIC_MILOS:
+    gender: male
+    complexSessions:
+      88017443928488:
+        complexAssessors:
+          CNDA_E223917_freesurfer_20170906041817:
+            resources:
+              SNAPSHOTS:
+                complexFiles:
+                  otherfiles.zip:
+                    unzip: true
+                subFolder: resource_p6NihbhOWv
+              LOG:
+                files:
+                - 88017443928488_Freesurfer_5.3.xml
+                - 88017443928488.log
+                - 88017443928488.err
+                subFolder: resource_MN50Kiaeo2
+              DATA:
+                complexFiles:
+                  otherfiles.zip:
+                    unzip: true
+                subFolder: resource_PWVfhsTyn7
+          88017443928488_wmh_20170907025515:
+            resources:
+              LOG:
+                files:
+                - 88017443928488_White Matter Hyperintensities Segmentation.xml
+                - 88017443928488.log
+                - 88017443928488.err
+                subFolder: resource_hYcyWL2YWH
+              DATA:
+                files:
+                - rm88017443928488_19.nii.gz
+                - fslstats_b_000_measures.txt
+                - b_000_lesion_lbm3_030_rm88017443928488_19.nii.gz
+                - 88017443928488_snapshot.png
+                subFolder: resource_SukZrUfmbx
+      R0259:
+        assessors:
+        - R0259_1504806935665
+  ZVEREV_SASCHA:
+    gender: male
+    complexSessions:
+      189272832:
+        complexAssessors:
+          CNDA_E223918_freesurfer_20170906041736:
+            resources:
+              SNAPSHOTS:
+                complexFiles:
+                  otherfiles.zip:
+                    unzip: true
+                subFolder: resource_bSDn3wZeWx
+              LOG:
+                files:
+                - 189272832.log
+                - 189272832_Freesurfer_5.3.xml
+                - 189272832.err
+                subFolder: resource_IOnBrWNNlB
+              DATA:
+                complexFiles:
+                  otherfiles.zip:
+                    unzip: true
+                subFolder: resource_3EfBAJpPPl
+          189272832_wmh_20170907041227:
+            resources:
+              LOG:
+                files:
+                - 189272832_White Matter Hyperintensities Segmentation.xml
+                - 189272832.log
+                - 189272832.err
+                subFolder: resource_fOsLvKhpR7
+              DATA:
+                files:
+                - rm189272832_14.nii.gz
+                - 189272832_snapshot.png
+                - b_000_lesion_lbm3_030_rm189272832_14.nii.gz
+                - fslstats_b_000_measures.txt
+                subFolder: resource_8qMD3roVOb
+      R0127:
+        assessors:
+        - R0127_1504806934850
+  FEDERER_ROGER:
+    gender: male
+    complexSessions:
+      750037211873:
+        complexAssessors:
+          CNDA_E223919_freesurfer_20170906041758:
+            resources:
+              SNAPSHOTS:
+                complexFiles:
+                  otherfiles.zip:
+                    unzip: true
+                subFolder: resource_btaGqIE7QU
+              LOG:
+                files:
+                - 750037211873.err
+                - 750037211873_Freesurfer_5.3.xml
+                - 750037211873.log
+                subFolder: resource_65Xc0y6Zzm
+              DATA:
+                complexFiles:
+                  otherfiles.zip:
+                    unzip: true
+                subFolder: resource_R8SR3r4Kve
+          750037211873_wmh_20170907025600:
+            resources:
+              LOG:
+                files:
+                - 750037211873.err
+                - 750037211873.log
+                - 750037211873_White Matter Hyperintensities Segmentation.xml
+                subFolder: resource_WvscrJlB4G
+              DATA:
+                files:
+                - b_000_lesion_lbm3_030_rm750037211873_14.nii.gz
+                - rm750037211873_14.nii.gz
+                - fslstats_b_000_measures.txt
+                - 750037211873_snapshot.png
+                subFolder: resource_1s1A5igLRL
+      R0056:
+        assessors:
+        - R0056_1504806940381
+customUserGroups:
+  MRTech:
+    'xnat:subjectData' : CREATE_AND_EDIT
+    'xnat:mrSessionData' : CREATE_AND_EDIT
+  CTTech:
+    'xnat:subjectData' : CREATE_AND_EDIT
+    'xnat:ctSessionData' : CREATE_AND_EDIT
+  FreeSurferTech:
+    'xnat:mrSessionData' : READ_ONLY
+    'fs:fsData' : CREATE_AND_EDIT
+  WMHTech:
+    'xnat:mrSessionData' : READ_ONLY
+    'wmh:wmhData' : CREATE_AND_EDIT
+users:
+  owners:
+  - owner
+  members:
+  - member
+  collaborators:
+  - collaborator
+  MRTech:
+  - mrtech
+  CTTech:
+  - cttech
+  FreeSurferTech:
+  - fstech
+  WMHTech:
+  - wmhtech
+description: Contains DICOM sessions with processing results. Custom user groups are used to maintain more granular access controls.
+accessibility: private
+resources :
+  about :
+    files : ["../../xnat_populate_cheat_sheet.md"]
+pluginDependencies: [nrg_plugin_wmh, nrg_plugin_freesurfercommon]

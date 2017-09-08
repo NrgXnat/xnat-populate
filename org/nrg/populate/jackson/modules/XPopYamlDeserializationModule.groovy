@@ -12,6 +12,7 @@ import org.nrg.xnat.pogo.experiments.Scan
 import org.nrg.xnat.pogo.experiments.SessionAssessor
 import org.nrg.xnat.pogo.resources.Resource
 import org.nrg.xnat.pogo.resources.ResourceFile
+import org.nrg.xnat.pogo.users.CustomUserGroup
 import org.reflections.Reflections
 
 class XPopYamlDeserializationModule {
@@ -21,6 +22,7 @@ class XPopYamlDeserializationModule {
 
         module.addDeserializer(SiteConfiguration, new XPopSiteConfigDeserializer())
         module.addDeserializer(AnonScript, new XPopAnonScriptDeserializer())
+        module.addDeserializer(CustomUserGroup, new XPopCustomUserGroupDeserializer())
 
         module.addDeserializer(Project, new XPopProjectDeserializer())
         module.addDeserializer(Subject, new XPopSubjectDeserializer())

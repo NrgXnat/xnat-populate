@@ -161,8 +161,10 @@ class XnatDriver {
             final Set<String> allRequiredUsers = []
 
             projects.each { project ->
-                (project.owners.username + project.members.username + project.collaborators.username).each { user ->
-                    allRequiredUsers << user
+                project.users.values().each { userList ->
+                    userList.each { user ->
+                        allRequiredUsers << user.username
+                    }
                 }
             }
 

@@ -36,6 +36,7 @@ cli.with {
     e( longOpt: 'export-mode', 'Specify to export projects in data list FROM XNAT instead of adding them TO XNAT.', required: false)
     w( longOpt: 'delay', 'Optional delay (in milliseconds) to wait between session imports', args: 1, required: false)
     su(longOpt: 'secure-users', 'Only add existing users to projects (new users will not be created)', required: false)
+    ch(longOpt: 'cache', 'Only downloads the required data instead of populating it', required: false)
 }
 
 if ('-h' in args || '--help' in args) {
@@ -55,6 +56,7 @@ final boolean clear = params.c as boolean
 final boolean insecureSSL = params.k as boolean
 final boolean secureUsers = params.su as boolean
 final boolean exportMode = params.e as boolean
+final boolean cacheMode = params.ch as boolean
 Globals.siteUrl = url
 Globals.delay = (params.w) ? params.w as int : 0
 
@@ -81,11 +83,13 @@ if (exportMode) {
     dataManager.clean()
     dataManager.downloadData()
 
-    xnat.initialize()
-    xnat.checkPlugins()
-    siteConfiguration.post()
+    if (!cacheMode) {
+        xnat.initialize()
+        xnat.checkPlugins()
+        siteConfiguration.post()
 
-    if (clear) xnat.fresh()
-    xnat.postData()
-    SiteConfiguration.restoreCsrf()
+        if (clear) xnat.fresh()
+        xnat.postData()
+        SiteConfiguration.restoreCsrf()
+    }
 }
