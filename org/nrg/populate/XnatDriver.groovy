@@ -43,6 +43,7 @@ class XnatDriver {
 
     XnatDriver(String username, String password, String url, boolean insecure, boolean skipUserCreation) {
         restClient = XnatInterface.authenticate(url, username, password, insecure)
+        restClient.disableAdminCheck()
         Globals.xnatClient = restClient
         this.skipUserCreation = skipUserCreation
     }
