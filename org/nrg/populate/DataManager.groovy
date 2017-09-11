@@ -81,9 +81,5 @@ class DataManager {
                 (project.extension as XPopProjectSetupExtension).setDataPath(PathUtils.defaultPathForData(project.getId()))
             }
         }
-
-        //projectList.each { project ->
-        //    (project.extension as XPopProjectSetupExtension).setAdditionalValues()
-        //TODO:R}
     }
 }
