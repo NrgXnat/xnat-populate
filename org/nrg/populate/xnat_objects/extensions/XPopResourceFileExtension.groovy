@@ -1,6 +1,5 @@
 package org.nrg.populate.xnat_objects.extensions
 
-import org.nrg.populate.util.Globals
 import org.nrg.testing.CommonUtils
 import org.nrg.xnat.pogo.extensions.ResourceFileExtension
 import org.nrg.xnat.pogo.resources.Resource
@@ -10,7 +9,7 @@ import org.nrg.xnat.rest.SerializationUtils
 class XPopResourceFileExtension extends ResourceFileExtension {
 
     XPopResourceFileExtension(ResourceFile resourceFile) {
-        super(Globals.xnatClient, resourceFile)
+        super(resourceFile)
     }
 
     @Override
