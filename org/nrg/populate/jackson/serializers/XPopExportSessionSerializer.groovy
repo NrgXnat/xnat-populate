@@ -2,7 +2,6 @@ package org.nrg.populate.jackson.serializers
 
 import com.fasterxml.jackson.core.JsonGenerator
 import com.fasterxml.jackson.databind.SerializerProvider
-import org.nrg.populate.xnat_objects.experiments.SimpleSessionAssessor
 import org.nrg.populate.xnat_objects.extensions.experiments.export.SessionAssessorExportExtension
 import org.nrg.populate.xnat_objects.extensions.experiments.export.SimpleSessionAssessorExportExtension
 import org.nrg.xnat.jackson.serializers.CustomSerializer

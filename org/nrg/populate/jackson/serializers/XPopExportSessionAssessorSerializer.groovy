@@ -14,6 +14,9 @@ class XPopExportSessionAssessorSerializer extends CustomSerializer<SessionAssess
         gen.writeObjectFieldStart(value.label)
         //noinspection GroovyAssignabilityCheck
         writeXnatResources(gen, value.resources)
+        if (!value.specificFields.isEmpty()) {
+            gen.writeObjectField('fields', value.specificFields)
+        }
         gen.writeEndObject()
     }
 

@@ -8,6 +8,7 @@ class PluginRegistry {
             new XnatPlugin('nrg_plugin_freesurfercommon', 'org.nrg.xnat.plugin', 'freesurfer-common', 'https://bitbucket.org/nrg_customizations/nrg_plugin_freesurfercommon'),
             new XnatPlugin('radreadPlugin'              , 'org.nrg.xnat.plugin', 'rad-read'         , 'https://bitbucket.org/nrg_customizations/nrg_plugin_radread'),
             new XnatPlugin('nrg_plugin_wmh'             , 'org.nrg.xnat.plugin', 'wmh'              , 'https://bitbucket.org/nrg_customizations/nrg_plugin_wmh'),
+            new XnatPlugin('nihcc-xnat'                 , 'org.nrg.xnat.plugin', 'nihcc'            , 'https://bitbucket.org/cmoore01/nihcc-xnat-plugin'),
             CONTAINER_SERVICE
     ]
 

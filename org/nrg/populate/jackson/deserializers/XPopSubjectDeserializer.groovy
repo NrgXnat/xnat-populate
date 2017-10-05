@@ -45,4 +45,5 @@ class XPopSubjectDeserializer extends SubjectDeserializer {
 
         subject
     }
+
 }

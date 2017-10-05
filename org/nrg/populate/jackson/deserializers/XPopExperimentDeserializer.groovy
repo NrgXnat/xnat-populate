@@ -15,6 +15,11 @@ abstract class XPopExperimentDeserializer extends CustomDeserializer<Experiment>
             final DataType dataType = DataType.lookup(experimentNode.get('xsiType').asText())
             experiment.setDataType(dataType)
         }
+        if (fieldNonnull(experimentNode, 'fields')) {
+            experiment.setSpecificFields(experimentNode.get('fields').fields().collectEntries {
+                [(it.key) : it.value.asText()]
+            })
+        }
         setResources(experimentNode, codec, resourceClass, experiment.&setResources)
         XPopShareDeserializer.INSTANCE.setShares(experimentNode, experiment.&setShares)
     }

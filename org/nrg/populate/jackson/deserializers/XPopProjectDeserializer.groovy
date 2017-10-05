@@ -6,17 +6,23 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import org.joda.time.LocalDate
 import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
+import org.nrg.populate.xnat_objects.injector.XnatParserInjector
+import org.nrg.populate.xnat_objects.injector.XnatProjectInjector
+import org.nrg.populate.xnat_objects.injector.XnatSessionInjector
+import org.nrg.populate.xnat_objects.injector.XnatSubjectInjector
 import org.nrg.xnat.jackson.deserializers.ProjectDeserializer
 import org.nrg.xnat.pogo.AnonScript
 import org.nrg.xnat.pogo.Investigator
 import org.nrg.xnat.pogo.Project
 import org.nrg.xnat.pogo.Subject
+import org.nrg.xnat.pogo.experiments.ImagingSession
 import org.nrg.xnat.pogo.resources.ProjectResource
 import org.nrg.xnat.pogo.users.CustomUserGroup
 import org.nrg.xnat.pogo.users.OwnerGroup
 import org.nrg.xnat.pogo.users.User
 import org.nrg.xnat.pogo.users.UserGroup
 import org.nrg.xnat.pogo.users.UserGroups
+import org.reflections.Reflections
 
 class XPopProjectDeserializer extends ProjectDeserializer {
 
@@ -70,6 +76,45 @@ class XPopProjectDeserializer extends ProjectDeserializer {
             extension.setLastUpdated(new LocalDate(node.get('lastUpdated').asText()))
         }
 
+        if (fieldNonnull(node, 'injectors')) {
+            final JsonNode injectors = node.get('injectors')
+            final List<XnatProjectInjector> projectInjectors = []
+            final List<XnatSubjectInjector> subjectInjectors = []
+            final List<XnatSessionInjector> sessionInjectors = []
+            injectors.fields().each { entry ->
+                final XnatParserInjector injector = new Reflections('org.nrg.populate.xnat_objects.injector').getSubTypesOf(XnatParserInjector).find {
+                    it.constructors.size() > 0 && it.newInstance().injectorKey() == entry.key
+                }.newInstance()
+                injector.initialize(codec, entry.value)
+                if (injector instanceof XnatProjectInjector) {
+                    projectInjectors << injector
+                } else if (injector instanceof XnatSubjectInjector) {
+                    subjectInjectors << injector
+                } else if (injector instanceof XnatSessionInjector) {
+                    sessionInjectors << injector
+                }
+            }
+
+            projectInjectors.each { injector ->
+                injector.injectData(project)
+            }
+
+            if (!subjectInjectors.isEmpty() || !sessionInjectors.isEmpty()) {
+                project.subjects.each { subject ->
+                    subjectInjectors.each { injector ->
+                        injector.injectData(project, subject)
+                    }
+                    if (!sessionInjectors.isEmpty()) {
+                        subject.experiments.findAll { it instanceof ImagingSession }.each { session ->
+                            sessionInjectors.each { injector ->
+                                injector.injectData(project, subject, session as ImagingSession)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         project
     }
 
@@ -78,4 +123,5 @@ class XPopProjectDeserializer extends ProjectDeserializer {
             new User(user.asText())
         }
     }
+
 }

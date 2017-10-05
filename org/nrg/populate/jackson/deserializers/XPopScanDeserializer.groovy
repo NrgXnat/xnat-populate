@@ -22,4 +22,5 @@ class XPopScanDeserializer extends ScanDeserializer {
 
         scan
     }
+
 }

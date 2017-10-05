@@ -30,9 +30,13 @@ __Knee_Pilot__: Contains knee imaging data. Reason for inclusion: modality diver
 
 __Mammo_MEG__: Contains breast imaging data. Reason for inclusion: modality diversity (MG).
 
+__MultiProcArc__: Contains FreeSurfer, WMH, and Manual QC session assessors, where access is defined by custom user groups. Requires NRG FreeSurfer Common Plugin and WMH plugin. Reason for inclusion: session assessors with files, custom user groups.
+
 __Nifti_Doc__: Runs xnat/dcm2niix container on all scans in this project. Requires Container Service plugin. Reason for inclusion: containers.
 
 __Nifti_Proc__: Contains BOGUS imaging data from XNAT Workshop 2012. Any subjects labeled \*001 have DicomToNifti run on all their sessions, while subjects labeled \*002 do not, so the results of a pipeline, or launching a new one can be demonstrated. So, for example, GSU001_v00_mr would already have Nifti generated, but GSU002_v01_mr would not. Reason for inclusion: pipelines (DicomToNifti).
+
+__NIHCC_Chest__: Contains a very large data set (~30000 patients and ~120000 sessions) made public by NIHCC. A simple session assessor is used to represent the findings in the chest xray imaging data. Reason for inclusion: big data.
 
 __OT_Arc_001__: Contains various “other modality” imaging data. Reason for inclusion: modality diversity (OT), public XNAT project accessibility.
 
