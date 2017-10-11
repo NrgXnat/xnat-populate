@@ -1,6 +1,6 @@
 def groupName = 'org.nrg'
 def artifactName = 'xnat-populate-core'
-def buildVersion = '5.0'
+def buildVersion = '5.1-SNAPSHOT'
 
 group groupName
 version buildVersion

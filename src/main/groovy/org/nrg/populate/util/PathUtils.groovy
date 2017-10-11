@@ -1,6 +1,7 @@
 package org.nrg.populate.util
 
 import org.joda.time.LocalDate
+import org.nrg.populate.DataManager
 import org.nrg.populate.enums.ActionRequired
 import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
 import org.nrg.xnat.pogo.Project
@@ -34,7 +35,7 @@ class PathUtils {
         [defaultPathForZip(project)]
     }
 
-    static String findYaml(String project) {
+    static String findYaml(String project, DataManager dataManager) {
         for (String path in possibleYamlPaths(project)) {
             if (new File(path).exists()) {
                 println "Metadata YAML for ${project} found in: ${path}"
@@ -43,8 +44,13 @@ class PathUtils {
                 println "Metadata YAML for ${project} not found in: ${path}..."
             }
         }
-        println "WARNING: Metadata.yaml for ${project} not found."
-        return null
+        try {
+            dataManager.downloadYaml(project)
+            return defaultPathForYaml(project)
+        } catch (Throwable ignored) {
+            println "WARNING: Metadata.yaml for ${project} not found."
+            return null
+        }
     }
 
     static ActionRequired locateData(Project project) {

@@ -39,7 +39,7 @@ class DataManager {
         final List<Project> requireUnzip = []
         new File('data').mkdir()
 
-        List<Project> projectList = YamlUtils.deserializeProjects(projects)
+        List<Project> projectList = YamlUtils.deserializeProjects(projects, this)
         projectList.each { project ->
             switch (PathUtils.locateData(project)) {
                 case ActionRequired.DOWNLOAD:
@@ -54,26 +54,16 @@ class DataManager {
         }
 
         if (requiredData.size() > 0) {
-            FTPClient ftp = new FTPClient()
-            ftp.connect("ftp.nrg.wustl.edu")
-            ftp.login("anonymous", 'xnatselenium@gmail.com')
-            assert FTPReply.isPositiveCompletion(ftp.getReplyCode())
-            ftp.enterLocalPassiveMode()
-            ftp.setFileTransferMode(FTPClient.BLOCK_TRANSFER_MODE)
-            ftp.setFileType(FTPClient.BINARY_FILE_TYPE)
+            final FTPClient ftp = connectToFTP()
 
             requiredData.each { project ->
                 final String projectId = project.getId()
-                final OutputStream output = new FileOutputStream(new File(PathUtils.defaultPathForZip(projectId)))
                 (project.extension as XPopProjectSetupExtension).setDataPath(PathUtils.defaultPathForZip(projectId))
                 println "Downloading data for ${projectId}..."
-                ftp.retrieveFile("/pub/data/xnat_populate/${projectId}.zip", output)
-                output.close()
-                assert ftp.getReplyCode() != 550
+                downloadFile(ftp, "/pub/data/xnat_populate/${projectId}.zip", new File(PathUtils.defaultPathForZip(projectId)))
             }
 
-            ftp.logout()
-            ftp.disconnect()
+            closeFTP(ftp)
         }
         if (requireUnzip.size() + requiredData.size() > 0) {
             (requiredData + requireUnzip).each { project ->
@@ -82,4 +72,34 @@ class DataManager {
             }
         }
     }
+
+    FTPClient connectToFTP() {
+        final FTPClient ftp = new FTPClient()
+        ftp.connect('ftp.nrg.wustl.edu')
+        ftp.login("anonymous", 'xnatselenium@gmail.com')
+        assert FTPReply.isPositiveCompletion(ftp.getReplyCode())
+        ftp.enterLocalPassiveMode()
+        ftp.setFileTransferMode(FTPClient.BLOCK_TRANSFER_MODE)
+        ftp.setFileType(FTPClient.BINARY_FILE_TYPE)
+        ftp
+    }
+
+    void downloadFile(FTPClient ftpClient, String filePath, File localFile) {
+        final OutputStream output = new FileOutputStream(localFile)
+        ftpClient.retrieveFile(filePath, output)
+        output.close()
+        assert ftpClient.getReplyCode() != 550
+    }
+
+    void closeFTP(FTPClient ftpClient) {
+        ftpClient.logout()
+        ftpClient.disconnect()
+    }
+
+    void downloadYaml(String projectId) {
+        final FTPClient ftpClient = connectToFTP()
+        downloadFile(ftpClient, "/pub/data/xnat_populate/${projectId}_metadata.yaml", new File(PathUtils.defaultPathForYaml(projectId)))
+        closeFTP(ftpClient)
+    }
+
 }

@@ -1,15 +1,16 @@
 package org.nrg.populate.util
 
+import org.nrg.populate.DataManager
 import org.nrg.populate.xnat_objects.Pipeline
 import org.nrg.xnat.pogo.Project
 
 class YamlUtils {
     private static final List<Project> projectList = []
 
-    static List<Project> deserializeProjects(List<String> projects) {
+    static List<Project> deserializeProjects(List<String> projects, DataManager dataManager) {
         projectList.clear()
         projects.each { project ->
-            final String yamlPath = PathUtils.findYaml(project)
+            final String yamlPath = PathUtils.findYaml(project, dataManager)
             if (yamlPath != null) {
                 projectList << deserializeYaml(yamlPath, Project)
                 println "Parsed YAML for project ${project}."

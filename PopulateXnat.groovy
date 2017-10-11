@@ -1,5 +1,4 @@
 #!/usr/bin/env groovy
-import org.apache.commons.lang3.StringUtils
 import org.nrg.populate.DataManager
 import org.nrg.populate.XnatDriver
 import org.nrg.populate.util.Globals
@@ -10,7 +9,7 @@ import org.nrg.populate.xnat_objects.SiteConfiguration
 @GrabResolver(name='NRG Snapshot Repo', root='https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot')
 @Grapes([
         @Grab(group='commons-cli', module='commons-cli', version='1.4'),
-        @Grab(group='org.nrg', module='xnat-populate-core', version='5.0'),
+        @Grab(group='org.nrg', module='xnat-populate-core', version='5.1-SNAPSHOT'),
         @GrabExclude('org.codehaus.groovy:groovy-all')
 ])
 
@@ -48,7 +47,7 @@ final boolean refreshYaml = params.y as boolean
 final String data = params.d as String
 final String user = params.u as String
 final String pass = params.p as String
-final String url = StringUtils.stripEnd(params.s as String, '/') + '/' // forcibly ensure trailing slash
+final String url = params.s as String
 final boolean clear = params.c as boolean
 final boolean insecureSSL = params.k as boolean
 final boolean secureUsers = params.su as boolean
