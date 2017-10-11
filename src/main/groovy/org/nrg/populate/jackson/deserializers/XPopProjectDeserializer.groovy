@@ -18,7 +18,6 @@ import org.nrg.xnat.pogo.Subject
 import org.nrg.xnat.pogo.experiments.ImagingSession
 import org.nrg.xnat.pogo.resources.ProjectResource
 import org.nrg.xnat.pogo.users.CustomUserGroup
-import org.nrg.xnat.pogo.users.OwnerGroup
 import org.nrg.xnat.pogo.users.User
 import org.nrg.xnat.pogo.users.UserGroup
 import org.nrg.xnat.pogo.users.UserGroups
@@ -83,7 +82,7 @@ class XPopProjectDeserializer extends ProjectDeserializer {
             final List<XnatSessionInjector> sessionInjectors = []
             injectors.fields().each { entry ->
                 final XnatParserInjector injector = new Reflections('org.nrg.populate.xnat_objects.injector').getSubTypesOf(XnatParserInjector).find {
-                    it.constructors.size() > 0 && it.newInstance().injectorKey() == entry.key
+                    !it.isInterface() && it.newInstance().injectorKey() == entry.key
                 }.newInstance()
                 injector.initialize(codec, entry.value)
                 if (injector instanceof XnatProjectInjector) {

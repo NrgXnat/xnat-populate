@@ -1,0 +1,129 @@
+def groupName = 'org.nrg'
+def artifactName = 'xnat-populate-core'
+def buildVersion = '5.0-SNAPSHOT'
+
+group groupName
+version buildVersion
+
+apply plugin: 'groovy'
+apply plugin: 'java'
+apply plugin: 'maven'
+apply plugin: 'maven-publish'
+apply plugin: 'idea'
+apply plugin: 'eclipse'
+apply plugin: 'io.spring.dependency-management'
+
+def vBom = '1.7'
+def vGroovy = '2.4.4'
+def vGrxnat = '1.6-SNAPSHOT'
+
+buildscript {
+    repositories {
+        mavenLocal()
+        mavenCentral()
+        jcenter()
+        maven {
+            url 'https://nrgxnat.jfrog.io/nrgxnat/libs-release'
+            name 'XNAT Release Repository'
+        }
+        maven {
+            url 'https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot'
+            name 'XNAT Snapshot Repository'
+        }
+    }
+    dependencies {
+        classpath "io.spring.gradle:dependency-management-plugin:1.0.3.RELEASE"
+    }
+}
+
+dependencyManagement {
+    imports {
+        mavenBom "org.nrg:test_dependencies:${vBom}"
+    }
+}
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+    jcenter()
+    maven {
+        url 'https://nrgxnat.jfrog.io/nrgxnat/libs-release'
+        name 'XNAT Release Repository'
+    }
+    maven {
+        url 'https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot'
+        name 'XNAT Snapshot Repository'
+    }
+    maven {
+        url 'https://nrgxnat.jfrog.io/nrgxnat/ext-release'
+        name 'XNAT External Release Repository'
+    }
+}
+
+sourceCompatibility = 1.7
+targetCompatibility = 1.7
+
+dependencies {
+    compile('org.reflections:reflections:0.9.10')
+    compile("org.codehaus.groovy:groovy-all:${vGroovy}")
+    compile('org.apache.ant:ant:1.9.4')
+    compile("org.nrg:grxnat:${vGrxnat}") {
+        exclude group: 'org.codehaus.groovy', module: '*'
+    }
+    compile('commons-net:commons-net:3.5')
+}
+
+publishing.publications {
+    mavenJava(MavenPublication) {
+        groupId groupName
+        artifactId artifactName
+        version buildVersion
+
+        from components.java
+
+        pom.withXml {
+            def root = asNode()
+            root.appendNode('name', 'xnat_populate')
+            root.appendNode('url', 'https://bitbucket.org/xnatdev/xnat_populate')
+            root.appendNode('inceptionYear', '2016')
+
+            def scm = root.appendNode('scm')
+            scm.appendNode('url', 'https://bitbucket.org/xnatdev/xnat_populate')
+            scm.appendNode('connection', 'https://bitbucket.org/xnatdev/xnat_populate')
+            scm.appendNode('developerConnection', 'scm:git://bitbucket.org/xnatdev/xnat_populate.git')
+
+            def developers = root.appendNode('developers')
+
+            def charlie = developers.appendNode('developer')
+            charlie.appendNode('id', 'grepStar')
+            charlie.appendNode('name', 'Charlie Moore')
+            charlie.appendNode('email', 'moore.c@wustl.edu')
+        }
+    }
+}
+
+jar {
+    from sourceSets.main.allSource
+}
+
+publishing.repositories {
+    maven {
+        credentials {
+            // These properties must be set in the ~/.gradle/gradle.properties file or passed on the Gradle command
+            // line in the form -PrepoUsername=foo -PrepoPassword=bar.
+            username propertyWithDefault('repoUsername', 'username')
+            password propertyWithDefault('repoPassword', 'password')
+        }
+        if (project.version.endsWith('-SNAPSHOT')) {
+            url "https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot-local"
+        } else {
+            url "https://nrgxnat.jfrog.io/nrgxnat/libs-release-local"
+        }
+    }
+}
+
+def propertyWithDefault(def String property, def Object value) {
+    hasProperty(property) ? getProperty(property) : value
+}
+
+defaultTasks 'clean', 'jar', 'test', 'publishMavenJavaPublicationToMavenRepository', 'publishToMavenLocal'

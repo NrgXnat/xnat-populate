@@ -6,3 +6,5 @@
 projectList.txt
 /export
 *.DS_Store*
+.gradle
+build/
