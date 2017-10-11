@@ -10,7 +10,7 @@ import org.nrg.populate.xnat_objects.SiteConfiguration
 @GrabResolver(name='NRG Snapshot Repo', root='https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot')
 @Grapes([
         @Grab(group='commons-cli', module='commons-cli', version='1.4'),
-        @Grab(group='org.nrg', module='xnat-populate-core', version='5.0-SNAPSHOT'),
+        @Grab(group='org.nrg', module='xnat-populate-core', version='5.0'),
         @GrabExclude('org.codehaus.groovy:groovy-all')
 ])
 

@@ -1,6 +1,6 @@
 def groupName = 'org.nrg'
 def artifactName = 'xnat-populate-core'
-def buildVersion = '5.0-SNAPSHOT'
+def buildVersion = '5.0'
 
 group groupName
 version buildVersion
@@ -15,7 +15,7 @@ apply plugin: 'io.spring.dependency-management'
 
 def vBom = '1.7'
 def vGroovy = '2.4.4'
-def vGrxnat = '1.6-SNAPSHOT'
+def vGrxnat = '1.6'
 
 buildscript {
     repositories {
