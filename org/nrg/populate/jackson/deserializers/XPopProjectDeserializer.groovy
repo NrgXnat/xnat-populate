@@ -22,6 +22,7 @@ import org.nrg.xnat.pogo.users.User
 import org.nrg.xnat.pogo.users.UserGroup
 import org.nrg.xnat.pogo.users.UserGroups
 import org.reflections.Reflections
+import org.reflections.util.ClasspathHelper
 
 class XPopProjectDeserializer extends ProjectDeserializer {
 
@@ -81,7 +82,7 @@ class XPopProjectDeserializer extends ProjectDeserializer {
             final List<XnatSubjectInjector> subjectInjectors = []
             final List<XnatSessionInjector> sessionInjectors = []
             injectors.fields().each { entry ->
-                final XnatParserInjector injector = new Reflections('org.nrg.populate.xnat_objects.injector').getSubTypesOf(XnatParserInjector).find {
+                final XnatParserInjector injector = new Reflections(ClasspathHelper.forPackage('org.nrg.populate.xnat_objects.injector')).getSubTypesOf(XnatParserInjector).find {
                     !it.isInterface() && it.newInstance().injectorKey() == entry.key
                 }.newInstance()
                 injector.initialize(codec, entry.value)
@@ -110,6 +111,27 @@ class XPopProjectDeserializer extends ProjectDeserializer {
                             }
                         }
                     }
+                }
+            }
+        }
+
+        if (fieldNonnull(node, 'parallelization')) {
+            node.get('parallelization').each {
+                switch (it.asText()) {
+                    case 'subjects':
+                        project.enableSubjectParallelization()
+                        break
+                    case 'subject_assessors':
+                        project.enableSubjectAssessorParallelization()
+                        break
+                    case 'session_assessors':
+                        project.enableSessionAssessorParallelization()
+                        break
+                    case 'scans':
+                        project.enableScanParallelization()
+                        break
+                    default:
+                        println "Unknown parallelization option: ${it}"
                 }
             }
         }

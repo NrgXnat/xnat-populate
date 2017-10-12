@@ -8,9 +8,11 @@ import org.nrg.populate.xnat_objects.SiteConfiguration
 @GrabResolver(name='NRG Release Repo', root='https://nrgxnat.jfrog.io/nrgxnat/libs-release')
 @GrabResolver(name='NRG Snapshot Repo', root='https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot')
 @Grapes([
-        @Grab(group='commons-cli', module='commons-cli', version='1.4'),
-        @Grab(group='org.nrg', module='xnat-populate-core', version='5.1-SNAPSHOT'),
-        @GrabExclude('org.codehaus.groovy:groovy-all')
+        @Grab(group='org.nrg', module='grxnat', version='1.7'),
+        @GrabExclude("org.codehaus.groovy:groovy-xml"),
+        @GrabExclude("org.codehaus.groovy:groovy-json"),
+        @Grab(group='commons-net', module='commons-net', version='3.5'),
+        @Grab(group='commons-beanutils', module='commons-beanutils', version='1.9.3')
 ])
 
 cli = new CliBuilder(
