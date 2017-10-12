@@ -1,4 +1,4 @@
-package org.nrg.populate.xnat_objects.injector
+package org.nrg.populate.injector
 
 import org.nrg.xnat.pogo.Project
 

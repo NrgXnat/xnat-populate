@@ -1,10 +1,10 @@
-package org.nrg.populate.xnat_objects.injector.injectors
+package org.nrg.populate.injector.injectors
 
 import com.fasterxml.jackson.core.ObjectCodec
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.node.ObjectNode
-import org.nrg.populate.xnat_objects.injector.XnatSessionInjector
+import org.nrg.populate.injector.XnatSessionInjector
 import org.nrg.xnat.pogo.Project
 import org.nrg.xnat.pogo.Subject
 import org.nrg.xnat.pogo.experiments.ImagingSession

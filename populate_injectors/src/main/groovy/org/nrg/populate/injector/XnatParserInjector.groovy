@@ -1,4 +1,4 @@
-package org.nrg.populate.xnat_objects.injector
+package org.nrg.populate.injector
 
 import com.fasterxml.jackson.core.ObjectCodec
 import com.fasterxml.jackson.databind.JsonNode

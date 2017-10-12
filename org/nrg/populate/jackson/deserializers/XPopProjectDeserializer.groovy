@@ -6,10 +6,10 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import org.joda.time.LocalDate
 import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
-import org.nrg.populate.xnat_objects.injector.XnatParserInjector
-import org.nrg.populate.xnat_objects.injector.XnatProjectInjector
-import org.nrg.populate.xnat_objects.injector.XnatSessionInjector
-import org.nrg.populate.xnat_objects.injector.XnatSubjectInjector
+import org.nrg.populate.injector.XnatParserInjector
+import org.nrg.populate.injector.XnatProjectInjector
+import org.nrg.populate.injector.XnatSessionInjector
+import org.nrg.populate.injector.XnatSubjectInjector
 import org.nrg.xnat.jackson.deserializers.ProjectDeserializer
 import org.nrg.xnat.pogo.AnonScript
 import org.nrg.xnat.pogo.Investigator
@@ -22,7 +22,6 @@ import org.nrg.xnat.pogo.users.User
 import org.nrg.xnat.pogo.users.UserGroup
 import org.nrg.xnat.pogo.users.UserGroups
 import org.reflections.Reflections
-import org.reflections.util.ClasspathHelper
 
 class XPopProjectDeserializer extends ProjectDeserializer {
 
@@ -82,7 +81,7 @@ class XPopProjectDeserializer extends ProjectDeserializer {
             final List<XnatSubjectInjector> subjectInjectors = []
             final List<XnatSessionInjector> sessionInjectors = []
             injectors.fields().each { entry ->
-                final XnatParserInjector injector = new Reflections(ClasspathHelper.forPackage('org.nrg.populate.xnat_objects.injector')).getSubTypesOf(XnatParserInjector).find {
+                final XnatParserInjector injector = new Reflections('org.nrg.populate.injector').getSubTypesOf(XnatParserInjector).find {
                     !it.isInterface() && it.newInstance().injectorKey() == entry.key
                 }.newInstance()
                 injector.initialize(codec, entry.value)
