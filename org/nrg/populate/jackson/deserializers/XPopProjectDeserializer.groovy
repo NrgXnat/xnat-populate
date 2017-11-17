@@ -5,6 +5,7 @@ import com.fasterxml.jackson.core.ObjectCodec
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import org.joda.time.LocalDate
+import org.nrg.populate.injector.InjectorRegistry
 import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
 import org.nrg.populate.injector.XnatParserInjector
 import org.nrg.populate.injector.XnatProjectInjector
@@ -81,9 +82,7 @@ class XPopProjectDeserializer extends ProjectDeserializer {
             final List<XnatSubjectInjector> subjectInjectors = []
             final List<XnatSessionInjector> sessionInjectors = []
             injectors.fields().each { entry ->
-                final XnatParserInjector injector = new Reflections('org.nrg.populate.injector').getSubTypesOf(XnatParserInjector).find {
-                    !it.isInterface() && it.newInstance().injectorKey() == entry.key
-                }.newInstance()
+                final XnatParserInjector injector = InjectorRegistry.find(entry.key)
                 injector.initialize(codec, entry.value)
                 if (injector instanceof XnatProjectInjector) {
                     projectInjectors << injector

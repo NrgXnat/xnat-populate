@@ -28,6 +28,7 @@ SPP_MTXV_T
 SPP_NS
 SPP_QXZ-91_T
 Text_Detect
+TS_Set
 UXE
 UXE_London
 UXE_NYC

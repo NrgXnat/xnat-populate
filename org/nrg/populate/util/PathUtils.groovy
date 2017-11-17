@@ -61,7 +61,7 @@ class PathUtils {
         final LocalDate lastUpdated = extension.lastUpdated
 
         if (lastUpdated != null) {
-            final long lastUpdatedApproximation = lastUpdated.toDateTimeAtStartOfDay().getMillis()
+            final long lastUpdatedApproximation = lastUpdated.plusDays(1).toDateTimeAtStartOfDay().getMillis() // skip to the next day for the earliest valid data time to handle the case where the data was downloaded some time during the update day
             final File dataFolder = new File(defaultPathForData(projectId))
             final File dataZip = new File(defaultPathForZip(projectId))
 

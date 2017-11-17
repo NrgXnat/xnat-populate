@@ -29,8 +29,7 @@ class XPopSubjectDeserializer extends SubjectDeserializer {
 
         if (fieldNonnull(node, 'sessions')) {
             node.get('sessions').each { session ->
-                final SimpleSession simpleSession = new SimpleSession(session.asText())
-                final SubjectAssessorExtension sessionExtension = new DefaultSessionExtension(simpleSession)
+                final SimpleSession simpleSession = readObject(session, codec, SimpleSession)
                 subject.addExperiment(simpleSession)
             }
         }

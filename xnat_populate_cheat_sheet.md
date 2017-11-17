@@ -62,6 +62,8 @@ __SPP/SPP_MTXV_T/SPP_NS/SPP_QXZ-91_T__: This is a simulated subject pool sharing
 
 __Text_Detect__: Contains RSNA2000 dataset to provide a demo sample for the text detection pipeline. Reason for inclusion: text detection pipeline, modality diversity (RTIMAGE, RTSTRUCT, RTPLAN scans in OT Session).
 
+__TS_Set__: Contains various DICOM images encoded in a wide variety of Transfer Syntaxes. Reason for inclusion: transfer syntax diversity.
+
 __UXE/UXE_London/UXE_NYC/UXE_Seoul__: This is a simulated umbrella project. UXE is the main project (umbrella project), and the data is uploaded into the other projects (the sites) with some labels. The data (subjects, sessions) is then shared into the main project and reassigned labels matching the sites. Additional accounts are added, where some only have access to individual projects in the UXE span (for example, uxeSeoulMember has member access to UXE_Seoul, and no access to the other projects) to demonstrate access controls. Reason for inclusion: sharing, umbrella project.
 
 __WhiteMatter_P8__: Contains MR sessions with WhiteMatterHyperintensitiesSegmentation (WMH) assessors. Requires XNAT WMH plugin. Reason for inclusion: session assessors with files, WMH, data types from plugin, synthetic scans. 
