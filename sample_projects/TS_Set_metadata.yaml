@@ -1,0 +1,26 @@
+title : Test Images for Various DICOM Transfer Syntaxes
+runningTitle : DICOM TS Set
+id : TS_Set
+keywords : Transfer Syntax Syntaxes 0002,0010 DICOM JPEG RLE
+subjects :
+    1_2_840_10008_1_2_1 : {}
+    1_2_840_10008_1_2_2 : {}
+    1_2_840_10008_1_2_4_50 : {}
+    1_2_840_10008_1_2_4_51 : {}
+    1_2_840_10008_1_2_4_57 : {}
+    1_2_840_10008_1_2_4_70 : {}
+    1_2_840_10008_1_2_4_80 : {}
+    1_2_840_10008_1_2_4_81 : {}
+    1_2_840_10008_1_2_4_90 : {}
+    1_2_840_10008_1_2_4_91 : {}
+    1_2_840_10008_1_2_5 : {}
+    1_2_840_10008_1_2 : {}
+users :
+    owners : [owner]
+    members : [member]
+    collaborators : [collaborator]
+resources :
+    about :
+        files : ["../../xnat_populate_cheat_sheet.md"]
+injectors :
+    simple_session_inject : $subjectLabel
