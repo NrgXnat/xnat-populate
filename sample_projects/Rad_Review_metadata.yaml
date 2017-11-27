@@ -22,12 +22,5 @@ subjects :
         complexSessions :
             9-BZ-02V-L_L_00001 :
                 assessors : [9-BZ-02V-L_L_00001_RR1, 9-BZ-02V-L_L_00001_RR2]
-users :
-    owners : [owner]
-    members : [member]
-    collaborators : [collaborator]
-resources :
-    about :
-        files : ["../../xnat_populate_cheat_sheet.md"]
 pluginDependencies :
 - radreadPlugin

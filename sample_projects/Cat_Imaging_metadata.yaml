@@ -21,11 +21,4 @@ subjects :
         sessions : [Nacho_CT]
     Rey :
         sessions : [Rey_MR]
-users :
-    owners : [owner]
-    members : [member]
-    collaborators : [collaborator]
-resources :
-    about :
-        files : ["../../xnat_populate_cheat_sheet.md"]
 lastUpdated : 2017-09-05

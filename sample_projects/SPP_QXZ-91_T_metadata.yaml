@@ -14,12 +14,9 @@ secondarySubjects :
     SPP_0x220790 :
         sessions : [SPP_0x220790_PETCT, SPP_0x220790_CT]
 users :
-    owners : [owner, sppQxzOwner, sppAll]
-    members : [member, sppQxzMember]
-    collaborators : [collaborator, sppQxzCollaborator]
+    owners : [sppQxzOwner, sppAll]
+    members : [sppQxzMember]
+    collaborators : [sppQxzCollaborator]
 pi :
     firstname : Ryuji
     lastname : Kawasaki
-resources :
-    about :
-        files : ["../../xnat_populate_cheat_sheet.md"]

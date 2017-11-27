@@ -17,6 +17,7 @@ class XPopResourceFileExtension extends ResourceFileExtension {
         new File("${(parentObject.resourceFolder.extension as ResourcePathExtension).effectivePath}/${parentObject.name}")
     }
 
+    @Override
     void uploadTo(Resource resource) {
         xnatInterface.queryBase().queryParams(SerializationUtils.serializeToMap(parentObject)).multiPart(getJavaFile()).put(CommonUtils.formatUrl(xnatInterface.resourceFilesUrl(resource), parentObject.name.split('/').last())).then().assertThat().statusCode(200)
     }

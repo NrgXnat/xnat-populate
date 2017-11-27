@@ -20,10 +20,3 @@ subjects :
         gender : Female
         handedness : ambidextrous
         sessions : ['009004']
-users :
-    owners : [owner]
-    members : [member]
-    collaborators : [collaborator]
-resources :
-    about :
-        files : ["../../xnat_populate_cheat_sheet.md"]

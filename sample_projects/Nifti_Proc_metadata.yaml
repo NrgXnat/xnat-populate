@@ -5,10 +5,6 @@ description : This project performs processing on DICOM sessions to generate Nif
 keywords : Pipeline Processing DicomToNifti Nifti
 pipelines :
     DicomToNifti :
-users :
-    owners : [owner]
-    members : [member]
-    collaborators : [collaborator]
 pi :
     title : Mrs
     firstname : Kim
@@ -76,6 +72,3 @@ subjects :
         yob : 1947
         handedness : Right
         sessions : [UCV002_v00_mr, UCV002_v00_pet, UCV002_v01_mr]
-resources :
-    about :
-        files : ["../../xnat_populate_cheat_sheet.md"]

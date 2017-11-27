@@ -21,4 +21,5 @@ class XPopResourceFileDeserializer extends CustomDeserializer<ResourceFile> {
 
         resourceFile
     }
+
 }

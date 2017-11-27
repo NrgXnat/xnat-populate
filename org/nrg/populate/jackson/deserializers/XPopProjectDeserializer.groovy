@@ -6,11 +6,15 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import org.joda.time.LocalDate
 import org.nrg.populate.injector.InjectorRegistry
+import org.nrg.populate.injector.XnatScanInjector
+import org.nrg.populate.util.Globals
+import org.nrg.populate.xnat_objects.extensions.DefaultSubjectExtension
 import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
 import org.nrg.populate.injector.XnatParserInjector
 import org.nrg.populate.injector.XnatProjectInjector
 import org.nrg.populate.injector.XnatSessionInjector
 import org.nrg.populate.injector.XnatSubjectInjector
+import org.nrg.populate.xnat_objects.extensions.XPopRootResourceFileExtension
 import org.nrg.xnat.jackson.deserializers.ProjectDeserializer
 import org.nrg.xnat.pogo.AnonScript
 import org.nrg.xnat.pogo.Investigator
@@ -18,12 +22,14 @@ import org.nrg.xnat.pogo.Project
 import org.nrg.xnat.pogo.Subject
 import org.nrg.xnat.pogo.experiments.ImagingSession
 import org.nrg.xnat.pogo.resources.ProjectResource
+import org.nrg.xnat.pogo.resources.Resource
+import org.nrg.xnat.pogo.resources.ResourceFile
 import org.nrg.xnat.pogo.users.CustomUserGroup
 import org.nrg.xnat.pogo.users.User
 import org.nrg.xnat.pogo.users.UserGroup
 import org.nrg.xnat.pogo.users.UserGroups
-import org.reflections.Reflections
 
+@SuppressWarnings("GrMethodMayBeStatic")
 class XPopProjectDeserializer extends ProjectDeserializer {
 
     @Override
@@ -63,9 +69,28 @@ class XPopProjectDeserializer extends ProjectDeserializer {
             }
         }
 
+        if (!project.owners.any { it.username == 'owner' }) project.addOwner(new User('owner'))
+        if (!project.members.any { it.username == 'member' }) project.addMember(new User('member'))
+        if (!project.collaborators.any { it.username == 'collaborator' }) project.addCollaborator(new User('collaborator'))
+
         setResources(node, codec, ProjectResource, project.&setProjectResources)
+        if (!project.projectResources.any { it.folder == Globals.XPOP_METADATA_RESOURCE }) {
+            final Resource xpopMetadata = new ProjectResource(project, Globals.XPOP_METADATA_RESOURCE)
+            for (String metadata in ['xnat_populate_cheat_sheet.md', 'xnat_populate_quick_summary.md']) {
+                final ResourceFile resourceFile = new ResourceFile(xpopMetadata, metadata)
+                resourceFile.extension(new XPopRootResourceFileExtension(resourceFile))
+                xpopMetadata.addResourceFile(resourceFile)
+            }
+            project.addResource(xpopMetadata)
+        }
         setMapList(node, 'subjects', codec, Subject, 'label', project.&setSubjects)
         setMapList(node, 'secondarySubjects', codec, Subject, 'label', project.&setSecondarySubjects)
+        if (fieldNonnull(node, 'simpleSubjects')) {
+            node.get('simpleSubjects').each { label ->
+                final Subject subject = new Subject(project, label.asText())
+                subject.extension(new DefaultSubjectExtension(subject))
+            }
+        }
 
         setObject(node, 'anon', codec, AnonScript, extension.&setAnonScript)
         setStringIfNonnull(node, 'src', extension.&setSrc)
@@ -78,34 +103,47 @@ class XPopProjectDeserializer extends ProjectDeserializer {
 
         if (fieldNonnull(node, 'injectors')) {
             final JsonNode injectors = node.get('injectors')
-            final List<XnatProjectInjector> projectInjectors = []
-            final List<XnatSubjectInjector> subjectInjectors = []
-            final List<XnatSessionInjector> sessionInjectors = []
-            injectors.fields().each { entry ->
-                final XnatParserInjector injector = InjectorRegistry.find(entry.key)
-                injector.initialize(codec, entry.value)
-                if (injector instanceof XnatProjectInjector) {
-                    projectInjectors << injector
-                } else if (injector instanceof XnatSubjectInjector) {
-                    subjectInjectors << injector
-                } else if (injector instanceof XnatSessionInjector) {
-                    sessionInjectors << injector
+            final List<XnatParserInjector> injectorObjects = []
+            if (injectors.isTextual()) {
+                addConfiglessInjector(codec, injectorObjects, injectors)
+            } else if (injectors.isArray()) {
+                injectors.each { injector ->
+                    addConfiglessInjector(codec, injectorObjects, injector)
+                }
+            } else {
+                injectors.fields().each { entry ->
+                    final XnatParserInjector injector = InjectorRegistry.find(entry.key)
+                    injector.initialize(codec, entry.value)
+                    injectorObjects << injector
                 }
             }
 
+            final List<XnatProjectInjector> projectInjectors = injectorObjects.findAll { it instanceof XnatProjectInjector }
+            final List<XnatSubjectInjector> subjectInjectors = injectorObjects.findAll { it instanceof XnatSubjectInjector }
+            final List<XnatSessionInjector> sessionInjectors = injectorObjects.findAll { it instanceof XnatSessionInjector }
+            final List<XnatScanInjector>    scanInjectors    = injectorObjects.findAll { it instanceof XnatScanInjector }
+
             projectInjectors.each { injector ->
-                injector.injectData(project)
+                injector.injectData(project, node)
             }
 
-            if (!subjectInjectors.isEmpty() || !sessionInjectors.isEmpty()) {
+            if (!subjectInjectors.isEmpty() || !sessionInjectors.isEmpty() || !scanInjectors.isEmpty()) {
                 project.subjects.each { subject ->
                     subjectInjectors.each { injector ->
                         injector.injectData(project, subject)
                     }
-                    if (!sessionInjectors.isEmpty()) {
-                        subject.experiments.findAll { it instanceof ImagingSession }.each { session ->
+                    if (!sessionInjectors.isEmpty() || !scanInjectors.isEmpty()) {
+                        //noinspection GroovyAssignabilityCheck
+                        subject.experiments.findAll { it instanceof ImagingSession }.each { ImagingSession session ->
                             sessionInjectors.each { injector ->
-                                injector.injectData(project, subject, session as ImagingSession)
+                                injector.injectData(project, subject, session)
+                            }
+                            if (!scanInjectors.isEmpty()) {
+                                session.scans.each { scan ->
+                                    scanInjectors.each { injector ->
+                                        injector.injectData(project, subject, session, scan)
+                                    }
+                                }
                             }
                         }
                     }
@@ -137,7 +175,13 @@ class XPopProjectDeserializer extends ProjectDeserializer {
         project
     }
 
-    private wrapUsernames = { JsonNode userArrayNode ->
+    private void addConfiglessInjector(ObjectCodec codec, List<XnatParserInjector> injectors, JsonNode textNode) {
+        final XnatParserInjector injector = InjectorRegistry.find(textNode.asText())
+        injector.initialize(codec, null)
+        injectors << injector
+    }
+
+    private List<User> wrapUsernames(JsonNode userArrayNode) {
         userArrayNode.collect { user ->
             new User(user.asText())
         }

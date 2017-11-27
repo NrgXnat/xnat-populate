@@ -1,6 +1,9 @@
 package org.nrg.populate.injector
 
+import org.nrg.populate.injector.injectors.XPopAboutResourceSuppressor
+import org.nrg.populate.injector.injectors.XPopDefaultUsersSuppressor
 import org.nrg.populate.injector.injectors.XnatSimpleSessionInjector
+import org.nrg.populate.injector.injectors.XnatTemplatizedScanContainerInjector
 import org.nrg.populate.injector.injectors.XnatTemplatizedScanInjector
 
 class InjectorRegistry {
@@ -14,8 +17,11 @@ class InjectorRegistry {
 
     private static Map<String, Class<XnatParserInjector>> readInjectors() {
         final Map<String, Class<XnatParserInjector>> injectors = [:]
+        readKey(injectors, XPopAboutResourceSuppressor)
+        readKey(injectors, XPopDefaultUsersSuppressor)
         readKey(injectors, XnatSimpleSessionInjector)
         readKey(injectors, XnatTemplatizedScanInjector)
+        readKey(injectors, XnatTemplatizedScanContainerInjector)
         injectors
     }
 

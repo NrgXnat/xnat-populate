@@ -94,18 +94,8 @@ subjects:
                   otherfiles.zip:
                     unzip: true
                 subFolder: resource_bpgAnzYiu3
-users:
-  owners:
-  - owner
-  members:
-  - member
-  collaborators:
-  - collaborator
 description: 'FreeSurfer Processing Archive, approved by IRB on 1997-12-30 (IRB protocol #M1)'
 keywords: FS FreeSurfer M1
 accessibility: private
-resources :
-  about :
-    files : ["../../xnat_populate_cheat_sheet.md"]
 pluginDependencies:
 - nrg_plugin_freesurfercommon

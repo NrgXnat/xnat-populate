@@ -35,13 +35,10 @@ subjects :
                 share :
                     UXE : UXE_Seoul_003_MR
 users :
-    owners : [owner, uxeSeoulOwner, uxeAll]
-    members : [member, uxeSeoulMember]
-    collaborators : [collaborator, uxeSeoulCollaborator]
+    owners : [uxeSeoulOwner, uxeAll]
+    members : [uxeSeoulMember]
+    collaborators : [uxeSeoulCollaborator]
 pi :
     title : Mr
     firstname : Yo-hwan
     lastname : Lim
-resources :
-    about :
-        files : ["../../xnat_populate_cheat_sheet.md"]

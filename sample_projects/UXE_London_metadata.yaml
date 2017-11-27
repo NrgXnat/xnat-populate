@@ -45,13 +45,10 @@ subjects :
                 share :
                     UXE : UXE_London_004_MR
 users :
-    owners : [owner, uxeLondonOwner, uxeAll]
-    members : [member, uxeLondonMember]
-    collaborators : [collaborator, uxeLondonCollaborator]
+    owners : [uxeLondonOwner, uxeAll]
+    members : [uxeLondonMember]
+    collaborators : [uxeLondonCollaborator]
 pi :
     title : Dr
     firstname : Atticus
     lastname : Cromwell
-resources :
-    about :
-        files : ["../../xnat_populate_cheat_sheet.md"]

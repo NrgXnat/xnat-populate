@@ -76,12 +76,9 @@ subjects :
             SPP_MTXV_T : SPP_0x220790
             SPP_NS : SPP_0x220790
 users :
-    owners : [owner, sppOwner, sppAll]
-    members : [member, sppMember]
-    collaborators : [collaborator, sppCollaborator]
+    owners : [sppOwner, sppAll]
+    members : [sppMember]
+    collaborators : [sppCollaborator]
 pi :
     firstname : Cathy
     lastname : Einspanier
-resources :
-    about :
-        files : ["../../xnat_populate_cheat_sheet.md"]

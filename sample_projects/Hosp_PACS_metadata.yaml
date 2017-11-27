@@ -32,10 +32,3 @@ subjects :
         src : PACS
         education : 3
         sessions : [patient_00xA_US]
-users :
-    owners : [owner]
-    members : [member]
-    collaborators : [collaborator]
-resources :
-    about :
-        files : ["../../xnat_populate_cheat_sheet.md"]

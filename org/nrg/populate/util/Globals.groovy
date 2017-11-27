@@ -11,17 +11,13 @@ import org.nrg.xnat.pogo.Project
 
 class Globals {
 
-    public static final String CSRF = 'enableCsrfToken'
     public static String siteUrl
     public static XnatInterface xnatClient
     public static List<Project> projects
     public static ExecutionMode mode = ExecutionMode.CREATE
-    public static final AntBuilder antBuilder = new AntBuilder()
     public static int delay
-    public static String csrfRestore
-    public static final ObjectMapper STRICT_XNAT_REST_READER = new XnatRestReadObjectMapper(true)
-    public static final ObjectMapper LOOSE_XNAT_REST_READER = new XnatRestReadObjectMapper(true)
-    public static final ObjectMapper XNAT_REST_WRITER = new XnatRestWriteObjectMapper()
+    public static final AntBuilder antBuilder = new AntBuilder()
+    public static final String XPOP_METADATA_RESOURCE = 'about'
     public static final ObjectMapper XPOP_YAML_READER = new YamlReader()
     public static final ObjectMapper XPOP_YAML_WRITER = new YamlWriter()
 
@@ -30,10 +26,6 @@ class Globals {
             println "${delay} millisecond delay..."
             sleep(delay)
         }
-    }
-
-    static void invalidateCachedSession() {
-        xnatClient.queryBase().delete(xnatClient.formatRestUrl("/data/JSESSION/${xnatClient.jsessionId()}")).then().assertThat().statusCode(200)
     }
 
 }

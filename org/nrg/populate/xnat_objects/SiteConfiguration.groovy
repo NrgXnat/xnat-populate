@@ -3,7 +3,6 @@ package org.nrg.populate.xnat_objects
 import com.jayway.restassured.http.ContentType
 import org.nrg.populate.util.XMLUtils
 import org.nrg.populate.xnat_collections.Pipelines
-import org.nrg.populate.util.Globals
 import org.nrg.populate.util.YamlUtils
 import org.nrg.xnat.pogo.AnonScript
 import org.nrg.xnat.pogo.DataType
@@ -38,14 +37,7 @@ class SiteConfiguration {
         }
     }
 
-    static void restoreCsrf() {
-        final SiteConfiguration restore = new SiteConfiguration()
-        restore.siteConfig.put(Globals.CSRF, Globals.csrfRestore)
-        restore.postConfig()
-    }
-
     void post() {
-        setCsrf()
         postConfig()
         postAnon()
         postPipelines()
@@ -54,20 +46,11 @@ class SiteConfiguration {
         pullImages()
     }
 
-    private void setCsrf() {
-        if (siteConfig.containsKey(Globals.CSRF)) {
-            Globals.csrfRestore = siteConfig.get(Globals.CSRF)
-        } else {
-            Globals.csrfRestore = xnatClient.queryBase().get(xnatClient.formatXapiUrl("siteConfig/${Globals.CSRF}")).
-                    then().assertThat().statusCode(200).and().extract().response().asString()
-        }
-
-        siteConfig.put(Globals.CSRF, 'false')
-    }
-
     private void postConfig() {
-        xnatClient.queryBase().contentType(ContentType.JSON).body(siteConfig).post(xnatClient.formatXapiUrl('siteConfig')).then().assertThat().statusCode(200)
-        "Properties were successfully posted to /xapi/siteConfig"
+        if (!siteConfig.isEmpty()) {
+            xnatClient.queryBase().contentType(ContentType.JSON).body(siteConfig).post(xnatClient.formatXapiUrl('siteConfig')).then().assertThat().statusCode(200)
+            println("Properties were successfully posted to /xapi/siteConfig")
+        }
     }
 
     private void postAnon() {
@@ -91,7 +74,7 @@ class SiteConfiguration {
             dataTypes.each { dataType ->
                 final String dataTypeYaml = genericDataType.replace('$xsiType', dataType.xsiType).replace('$code', dataType.code).replace('$singularName', dataType.singularName).replace('$pluralName', dataType.pluralName)
 
-                xnatClient.queryBase().contentType(ContentType.URLENC).formParams(YamlUtils.deserializeString(dataTypeYaml, Map)).post(xnatClient.formatXnatUrl('app/action/ElementSecurityWizard')).
+                xnatClient.requestWithCsrfToken().contentType(ContentType.URLENC).formParams(YamlUtils.deserializeString(dataTypeYaml, Map)).post(xnatClient.formatXnatUrl('app/action/ElementSecurityWizard')).
                         then().assertThat().statusCode(200)
                 println "Successfully set up data type: ${dataType.xsiType}..."
             }

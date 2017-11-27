@@ -45,13 +45,10 @@ subjects :
                 share :
                     UXE : UXE_NYC_004_MR
 users :
-    owners : [owner, uxeNycOwner, uxeAll]
-    members : [member, uxeNycMember]
-    collaborators : [collaborator, uxeNycCollaborator]
+    owners : [uxeNycOwner, uxeAll]
+    members : [uxeNycMember]
+    collaborators : [uxeNycCollaborator]
 pi :
     title : Mr
     firstname : Charlie
     lastname : Moore
-resources :
-    about :
-        files : ["../../xnat_populate_cheat_sheet.md"]

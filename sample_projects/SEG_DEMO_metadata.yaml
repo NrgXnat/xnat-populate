@@ -3,10 +3,6 @@ runningTitle : SEG Demo Project
 title : Segmentation (SEG) Modality DICOM Demo Project
 description : This project contains SEG modality DICOM data to demonstrate XNAT's recently improved handling of this type of data.
 keywords : "SEG Segmentation"
-users :
-    owners : [owner]
-    members : [member]
-    collaborators : [collaborator]
 subjects :
     UCSF-BR-20 :
         gender : female
@@ -52,9 +48,6 @@ subjects :
         gender : male
         yob : 1956
         sessions : ["4482356"]
-resources :
-    about :
-        files : ["../../xnat_populate_cheat_sheet.md"]
 pi :
     title : Mr
     firstname : David

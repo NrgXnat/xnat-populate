@@ -12,12 +12,9 @@ secondarySubjects :
     SPP_0x220790 :
         sessions : [SPP_0x220790_MR1, SPP_0x220790_MR2]
 users :
-    owners : [owner, sppMtxvOwner, sppAll]
-    members : [member, sppMtxvMember]
-    collaborators : [collaborator, sppMtxvCollaborator]
+    owners : [sppMtxvOwner, sppAll]
+    members : [sppMtxvMember]
+    collaborators : [sppMtxvCollaborator]
 pi :
     firstname : Jareczek
     lastname : Kowalczyk
-resources :
-    about :
-        files : ["../../xnat_populate_cheat_sheet.md"]

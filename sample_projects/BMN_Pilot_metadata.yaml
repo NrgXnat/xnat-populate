@@ -36,15 +36,8 @@ subjects :
         weight : 119
         height : 60
         sessions : [UCSF-BR-67_v01]
-users :
-    owners : [owner]
-    members : [member]
-    collaborators : [collaborator]
 pi :
     title : Dr
     firstname : Dan
     lastname : Marcus
 investigators : [{firstname : Jens, lastname : Aasgaard}, {firstname : Arthur, lastname : Compton}]
-resources :
-    about :
-        files : ["../../xnat_populate_cheat_sheet.md"]

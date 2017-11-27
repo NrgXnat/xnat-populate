@@ -1,7 +1,7 @@
 id : BJC_Pat_Res
 runningTitle : BJC Restricted PHI
 title : BJC Patient Restricted Data
-description : This project contains the exact same sessions as BJC_Pat, except that the sessions in this project were uploaded with no XNAT anonymization script applied to the project. Users must receive IRB approval before being added to this project because of the PHI contained in the session DICOM files.
+description : This project contains the exact same sessions as BJC_Pat, except that the sessions in this project were uploaded with no XNAT anonymization script applied to the project. Users must receive IRB approval before being added to this project because of the PHI contained in the session DICOM files. (There is no actual PHI. This is a sample project to demonstrate how anonymization works in XNAT.)
 keywords : PHI Restricted Sensitive
 subjects :
     Patient_007382 :
@@ -26,10 +26,3 @@ subjects :
         src : PACS
         height : 68
         sessions : [Patient_0888014]
-users :
-    owners : [owner]
-    members : [member]
-    collaborators : [collaborator]
-resources :
-    about :
-        files : ["../../xnat_populate_cheat_sheet.md"]

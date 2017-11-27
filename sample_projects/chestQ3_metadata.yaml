@@ -81,14 +81,7 @@ subjects :
         yob : 1966
         gender : Male
         sessions : [LIDC-IDRI-0019]
-users :
-    owners : [owner]
-    members : [member]
-    collaborators : [collaborator]
 pi :
     title : Dr.
     firstname : Greg
     lastname : House
-resources :
-    about :
-        files : ["../../xnat_populate_cheat_sheet.md"]

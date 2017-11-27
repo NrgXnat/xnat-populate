@@ -180,12 +180,6 @@ customUserGroups:
     'xnat:mrSessionData' : READ_ONLY
     'wmh:wmhData' : CREATE_AND_EDIT
 users:
-  owners:
-  - owner
-  members:
-  - member
-  collaborators:
-  - collaborator
   MRTech:
   - mrtech
   CTTech:
@@ -196,7 +190,4 @@ users:
   - wmhtech
 description: Contains DICOM sessions with processing results. Custom user groups are used to maintain more granular access controls.
 accessibility: private
-resources :
-  about :
-    files : ["../../xnat_populate_cheat_sheet.md"]
 pluginDependencies: [nrg_plugin_wmh, nrg_plugin_freesurfercommon]

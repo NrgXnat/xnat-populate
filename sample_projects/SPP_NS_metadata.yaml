@@ -37,12 +37,9 @@ secondarySubjects :
                 share :
                     SPP : SPP_0x220790_CT
 users :
-    owners : [owner, sppNsOwner, sppAll]
-    members : [member, sppNsMember]
-    collaborators : [collaborator, sppNsCollaborator]
+    owners : [sppNsOwner, sppAll]
+    members : [sppNsMember]
+    collaborators : [sppNsCollaborator]
 pi :
     firstname : Wawrzyniec
     lastname : Mazur
-resources :
-    about :
-        files : ["../../xnat_populate_cheat_sheet.md"]

@@ -45,4 +45,5 @@ class XPopResourceDeserializer<T extends Resource> extends ResourceDeserializer<
 
         resource
     }
+
 }
