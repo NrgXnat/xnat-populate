@@ -20,3 +20,4 @@ users :
 pi :
     firstname : Ryuji
     lastname : Kawasaki
+projectDependencies : [SPP, SPP_MTXV_T, SPP_NS]

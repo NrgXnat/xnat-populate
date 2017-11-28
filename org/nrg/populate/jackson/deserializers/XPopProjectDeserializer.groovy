@@ -100,6 +100,7 @@ class XPopProjectDeserializer extends ProjectDeserializer {
         if (fieldNonnull(node, 'lastUpdated')) {
             extension.setLastUpdated(new LocalDate(node.get('lastUpdated').asText()))
         }
+        setSimpleStringList(node, 'projectDependencies', extension.&setProjectDependencies)
 
         if (fieldNonnull(node, 'injectors')) {
             final JsonNode injectors = node.get('injectors')

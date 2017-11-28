@@ -42,3 +42,4 @@ pi :
     title : Mr
     firstname : Yo-hwan
     lastname : Lim
+projectDependencies : [UXE]

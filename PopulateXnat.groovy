@@ -69,7 +69,7 @@ if (projectListFile.exists()) {
     projects.remove(' ')
 } else {
     println "Data file not found. Interpretting data input as uploading comma-separated list of projects: ${data}..."
-    projects.addAll(data.split(","))
+    projects.addAll(data.split(','))
 }
 
 final XnatDriver xnat = (!cacheMode) ? new XnatDriver(user, pass, url, insecureSSL, secureUsers) : null
@@ -84,6 +84,7 @@ if (exportMode) {
 
     if (!cacheMode) {
         xnat.initialize()
+        xnat.checkProjectDependencies()
         xnat.checkPlugins()
         siteConfiguration.post()
 

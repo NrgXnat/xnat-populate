@@ -18,3 +18,4 @@ users :
 pi :
     firstname : Jareczek
     lastname : Kowalczyk
+projectDependencies : [SPP_QXZ-91_T, SPP_NS, SPP]

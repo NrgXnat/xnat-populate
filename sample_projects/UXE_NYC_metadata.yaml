@@ -52,3 +52,4 @@ pi :
     title : Mr
     firstname : Charlie
     lastname : Moore
+projectDependencies : [UXE]

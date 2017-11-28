@@ -21,6 +21,7 @@ class XPopProjectSetupExtension extends ProjectQueryPutExtension {
     AnonScript anonScript
     List<String> requiredCommandWrappers = []
     LocalDate lastUpdated
+    List<String> projectDependencies = []
     // TODO: secondarySubjects
 
     private Map<String, Map<String, String>> pipelineMaps = [:]

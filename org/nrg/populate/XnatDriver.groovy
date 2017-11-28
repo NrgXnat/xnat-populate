@@ -109,6 +109,31 @@ class XnatDriver {
         }
     }
 
+    void checkProjectDependencies() {
+        final List<Project> hasDependencies = projects.findAll { (it.extension as XPopProjectSetupExtension).projectDependencies.size() > 0 }
+        boolean performNextIteration = true
+        while (performNextIteration) {
+            performNextIteration = false
+            hasDependencies.removeIf { project ->
+                final List<String> dependencies = (project.extension as XPopProjectSetupExtension).projectDependencies
+                final String missingDependency = dependencies.find { dependency ->
+                    !projects.any { it.id == dependency }
+                }
+                if (missingDependency != null) {
+                    println "Project ${project} has an unfulfilled dependency on project ${missingDependency}, so it will be skipped from upload."
+                    performNextIteration = true
+                    projects.remove(project)
+                    return true
+                } else {
+                    return false
+                }
+            }
+        }
+        hasDependencies.each { project ->
+            println "Project dependencies are all satisfied for project ${project}."
+        }
+    }
+
     void fresh() {
         println 'Deleting existing project data...'
         final List<String> existingProjects = restClient.queryBase().queryParam('format', 'json').get(restClient.formatRestUrl('projects')).jsonPath().getList('ResultSet.Result.ID')
