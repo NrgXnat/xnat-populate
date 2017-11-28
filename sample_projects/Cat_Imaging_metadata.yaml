@@ -5,6 +5,10 @@ keywords : Felis Catus Cat
 subjects :
     Charlie :
         sessions : [Charlie_MR]
+    Chong :
+        sessions : [Chong_MR]
+    Conway_Twitty :
+        sessions : [Conway_Twitty_MR]
     Cooper :
         sessions : [Cooper_MR]
     Hobo :
@@ -19,6 +23,10 @@ subjects :
         sessions : [Moochi_MR]
     Nacho :
         sessions : [Nacho_CT]
+    Outlaw :
+        sessions : [Outlaw_NM]
     Rey :
         sessions : [Rey_MR]
-lastUpdated : 2017-09-05
+    Taylor :
+        sessions : [Taylor_CT]
+lastUpdated : 2017-11-28
