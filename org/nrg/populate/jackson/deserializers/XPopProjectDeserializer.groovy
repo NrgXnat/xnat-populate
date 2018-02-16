@@ -4,7 +4,6 @@ import com.fasterxml.jackson.core.JsonProcessingException
 import com.fasterxml.jackson.core.ObjectCodec
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
-import org.joda.time.LocalDate
 import org.nrg.populate.injector.InjectorRegistry
 import org.nrg.populate.injector.XnatScanInjector
 import org.nrg.populate.util.Globals
@@ -28,6 +27,8 @@ import org.nrg.xnat.pogo.users.CustomUserGroup
 import org.nrg.xnat.pogo.users.User
 import org.nrg.xnat.pogo.users.UserGroup
 import org.nrg.xnat.pogo.users.UserGroups
+
+import java.time.LocalDate
 
 @SuppressWarnings("GrMethodMayBeStatic")
 class XPopProjectDeserializer extends ProjectDeserializer {
@@ -54,16 +55,8 @@ class XPopProjectDeserializer extends ProjectDeserializer {
 
             users.fields().each { entry ->
                 final String groupString = entry.key
-                UserGroup group
-                if (groupString == 'owners') {
-                    group = UserGroups.OWNER
-                } else if (groupString == 'members') {
-                    group = UserGroups.MEMBER
-                } else if (groupString == 'collaborators') {
-                    group = UserGroups.COLLABORATOR
-                } else {
-                    group = project.customUserGroups.find { it.name == groupString }
-                }
+                final Map<String, UserGroup> defaultGroups = ['owners' : UserGroups.OWNER, 'members' : UserGroups.MEMBER, 'collaborators' : UserGroups.COLLABORATOR]
+                final UserGroup group = groupString in defaultGroups.keySet() ? defaultGroups.get(groupString) : project.customUserGroups.find { it.name == groupString }
 
                 project.users.put(group, wrapUsernames(entry.value))
             }
@@ -98,7 +91,7 @@ class XPopProjectDeserializer extends ProjectDeserializer {
         setSimpleStringList(node, 'pluginDependencies', extension.&setPluginDependencies)
         setSimpleStringList(node, 'enableWrappers', extension.&setRequiredCommandWrappers)
         if (fieldNonnull(node, 'lastUpdated')) {
-            extension.setLastUpdated(new LocalDate(node.get('lastUpdated').asText()))
+            extension.setLastUpdated(LocalDate.parse(node.get('lastUpdated').asText()))
         }
         setSimpleStringList(node, 'projectDependencies', extension.&setProjectDependencies)
 

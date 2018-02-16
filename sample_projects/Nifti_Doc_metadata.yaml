@@ -5,7 +5,7 @@ description : This project performs processing on DICOM sessions to generate Nif
 keywords : Pipeline Processing DicomToNifti Nifti Docker Container
 pi :
     title : Mr
-    firstname : Mobi
+    firstname : Moby
     lastname : Dock
 subjects :
     ZZ_RIDER_MR7_1 :

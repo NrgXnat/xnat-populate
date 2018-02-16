@@ -1,6 +1,5 @@
 package org.nrg.populate.xnat_objects.extensions
 
-import org.joda.time.LocalDate
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.YamlUtils
 import org.nrg.populate.xnat_collections.Pipelines
@@ -13,6 +12,8 @@ import org.nrg.xnat.pogo.containers.Wrapper
 import org.nrg.xnat.pogo.experiments.ImagingSession
 import org.nrg.xnat.pogo.extensions.project.ProjectQueryPutExtension
 import org.nrg.xnat.util.ListUtils
+
+import java.time.LocalDate
 
 class XPopProjectSetupExtension extends ProjectQueryPutExtension {
 

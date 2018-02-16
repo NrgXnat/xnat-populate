@@ -7,4 +7,4 @@ subjects :
         yob : 1979
         handedness : right
         gender : female
-        sessions : [SP1, SP2, SP3]
+        sessions : [SP1, SP3]

@@ -22,7 +22,7 @@ class XPopExportResourceSerializer extends CustomSerializer<Resource> {
             gen.writeObjectField('files', simpleFiles.collect { it.name })
         }
 
-        writeObjectListIfNonempty(gen, 'complexFiles', complexFiles)
+        writeObjectListAsMap(gen, 'complexFiles', complexFiles)
         writeStringFieldIfNonempty(gen, 'subFolder', (value.extension as ResourcePathExtension).subFolder)
 
         gen.writeEndObject()

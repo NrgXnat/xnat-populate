@@ -1,6 +1,5 @@
 package org.nrg.populate.util
 
-import org.joda.time.LocalDate
 import org.nrg.populate.DataManager
 import org.nrg.populate.enums.ActionRequired
 import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
@@ -8,6 +7,8 @@ import org.nrg.xnat.pogo.Project
 
 import java.nio.file.Path
 import java.nio.file.Paths
+import java.time.LocalDate
+import java.time.ZoneId
 
 class PathUtils {
 
@@ -61,7 +62,7 @@ class PathUtils {
         final LocalDate lastUpdated = extension.lastUpdated
 
         if (lastUpdated != null) {
-            final long lastUpdatedApproximation = lastUpdated.plusDays(1).toDateTimeAtStartOfDay().getMillis() // skip to the next day for the earliest valid data time to handle the case where the data was downloaded some time during the update day
+            final long lastUpdatedApproximation = lastUpdated.plusDays(1).atStartOfDay().atZone(ZoneId.systemDefault()).toInstant().toEpochMilli() // skip to the beginning of next day for the earliest valid data time to handle the case where the data was downloaded some time during the update day
             final File dataFolder = new File(defaultPathForData(projectId))
             final File dataZip = new File(defaultPathForZip(projectId))
 

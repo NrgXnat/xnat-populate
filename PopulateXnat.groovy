@@ -13,18 +13,18 @@ import org.nrg.populate.xnat_objects.SiteConfiguration
         @Grab(group='commons-net', module='commons-net', version='3.5'),
         @Grab(group='commons-beanutils', module='commons-beanutils', version='1.9.3'),
         @Grab(group = 'org.reflections', module = 'reflections', version = '0.9.10'),
-        @Grab(group = 'org.nrg', module = 'grxnat', version = '1.8-SNAPSHOT')
+        @Grab(group = 'org.nrg', module = 'grxnat', version = '1.9')
 ])
 
-cli = new CliBuilder(
+final CliBuilder cli = new CliBuilder(
         usage: 'groovy PopulateXnat.groovy -u adminUsername -p adminPassword -s siteUrl -d targetData',
         header: '\nParameters:\n',
         footer: 'The data parameter specifies a text file that contains newline separated data to populate XNAT (version 1.7 required).')
 
 cli.with {
     h( longOpt: 'help', 'Usage Information', required: false)
-    u( longOpt: 'user', 'Username for admin account', args: 1, required: true)
-    p( longOpt: 'pass', 'Password for the user', args: 1, required: true)
+    u( longOpt: 'user', 'Username for admin account', args: 1, required: false)
+    p( longOpt: 'pass', 'Password for the user', args: 1, required: false)
     s( longOpt: 'url', 'XNAT URL', args: 1, required: true)
     d( longOpt: 'data', 'Text file containing list of projects to be uploaded (separated by newlines). allData.txt can be used to send all sample data. Alternatively, specify project list here where project IDs are separated by commas.', args: 1, required: true)
     c( longOpt: 'clean', 'Delete projects matching data on start (DANGEROUS)', required: false)
@@ -43,13 +43,13 @@ if ('-h' in args || '--help' in args) {
     return
 }
 
-def params = cli.parse(args)
-final String config = (params.config) ? params.config : null
+final OptionAccessor params = cli.parse(args)
+final String config = params.config ?: null
 final boolean refreshData = params.r as boolean
 final boolean refreshYaml = params.y as boolean
 final String data = params.d as String
-final String user = params.u as String
-final String pass = params.p as String
+final String user = readUser(params)
+final String pass = readPassword(params)
 final String url = params.s as String
 final boolean clear = params.c as boolean
 final boolean insecureSSL = params.k as boolean
@@ -90,5 +90,25 @@ if (exportMode) {
 
         if (clear) xnat.fresh()
         xnat.postData()
+    }
+}
+
+String readUser(OptionAccessor params) {
+    final String provided = (params.u) ?: null
+    if (provided == null) {
+        println 'No username provided, falling back to default of "admin".'
+        'admin'
+    } else {
+        provided
+    }
+}
+
+String readPassword(OptionAccessor params) {
+    final String provided = (params.p) ?: null
+    if (provided == null) {
+        println 'No password provided, falling back to default of "admin".'
+        'admin'
+    } else {
+        provided
     }
 }

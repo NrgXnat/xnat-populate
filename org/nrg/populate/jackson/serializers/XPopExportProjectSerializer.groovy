@@ -16,7 +16,7 @@ class XPopExportProjectSerializer extends ProjectSerializer {
         writeStringFieldIfNonnull(gen, 'title', value.title)
         writeStringFieldIfNonnull(gen, 'runningTitle', value.runningTitle)
         writeListFieldIfNonempty(gen, 'aliases', value.aliases)
-        writeObjectListIfNonempty(gen, 'subjects', value.subjects)
+        writeObjectListAsMap(gen, 'subjects', value.subjects)
         if ((value.owners + value.members + value.collaborators).size() > 0) {
             gen.writeObjectFieldStart('users')
             writeListFieldIfNonempty(gen, 'owners', value.owners)

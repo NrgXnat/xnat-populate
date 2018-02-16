@@ -96,24 +96,38 @@ class SiteConfiguration {
     private void pullImages() {
         if (!images.isEmpty()) {
             if (xnatClient.queryBase().get(xnatClient.formatXapiUrl('plugins')).jsonPath().getList('collect { it.key }').contains(PluginRegistry.CONTAINER_SERVICE.id)) {
-                final List<String> knownImages = xnatClient.queryBase().get(xnatClient.formatXapiUrl('docker/images')).then().assertThat().statusCode(200).and().extract().response().jsonPath().getList('collect { it.tags }.flatten()')
+                List<Map> knownCommands = readKnownCommands()
+                List<String> knownImages = readKnownImages()
 
-                images.each { image ->
-                    final String imageTag = "${image.user}/${image.name}:${image.version}"
+                final List<Image> problemImages, satisfiedImages
+                (problemImages, satisfiedImages) = images.split { image -> // problematic := images that have at least one command that isn't recognized
+                    image.commands.any { command ->
+                        !knownCommands.any { it.image == image.toString() && it.name == command.name }
+                    }
+                }
+                satisfiedImages.each { image ->
+                    "Required container image ${image} is already installed..."
+                }
+                problemImages.each { image ->
+                    final String imageTag = image.toString()
                     if (imageTag in knownImages) {
-                        println "Required container image ${imageTag} is already installed..."
+                        println "At least one required command was missing from image ${imageTag}. Attempting to regenerate commands from image directly..."
+                        xnatClient.queryBase().queryParam('image', imageTag).post(xnatClient.formatXapiUrl('/docker/images/save')).then().assertThat().statusCode(200)
                     } else {
                         println "Installing required container image ${imageTag}..."
                         xnatClient.queryBase().queryParam('save-commands', true).queryParam('image', imageTag).post(xnatClient.formatXapiUrl('/docker/pull')).then().assertThat().statusCode(200)
                     }
                 }
 
-                final List<Map> knownCommands = xnatClient.queryBase().get(xnatClient.formatXapiUrl('commands')).then().assertThat().statusCode(200).and().extract().response().jsonPath().getList('')
+                if (!problemImages.isEmpty()) {
+                    knownCommands = readKnownCommands()
+                    knownImages = readKnownImages()
+                }
 
                 images.each { image ->
-                    final String imageTag = "${image.user}/${image.name}:${image.version}"
+                    final String imageTag = image.toString()
                     image.commands.each { command ->
-                        final Map commandMap = knownCommands.find { it.get('image') == imageTag }
+                        final Map commandMap = knownCommands.find { it.image == imageTag && it.name == command.name }
                         command.id(commandMap.get('id') as int)
                         ContainerRegistry.KNOWN_COMMANDS << command
                         command.wrappers.each { wrapper ->
@@ -127,6 +141,14 @@ class SiteConfiguration {
                 println "The site configuration specifies container images to pull, but the Container Service plugin for XNAT doesn't seem to be installed. Container launches will not succeed correctly."
             }
         }
+    }
+
+    private List<Map> readKnownCommands() {
+        xnatClient.queryBase().get(xnatClient.formatXapiUrl('commands')).then().assertThat().statusCode(200).and().extract().response().jsonPath().getList('')
+    }
+
+    private List<String> readKnownImages() {
+        xnatClient.queryBase().get(xnatClient.formatXapiUrl('docker/images')).then().assertThat().statusCode(200).and().extract().response().jsonPath().getList('collect { it.tags }.flatten()')
     }
 
 }

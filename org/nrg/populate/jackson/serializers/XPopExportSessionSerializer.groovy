@@ -17,7 +17,7 @@ class XPopExportSessionSerializer extends CustomSerializer<ImagingSession> {
     void serialize(ImagingSession value, JsonGenerator gen, SerializerProvider provider) throws IOException {
         gen.writeObjectFieldStart(value.label)
         writeXnatResources(gen, value.resources)
-        writeObjectListIfNonempty(gen, 'scans', value.scans)
+        writeObjectListAsMap(gen, 'scans', value.scans)
         writeAssessors(gen, value)
         injectAdditionalFields(gen, value)
         gen.writeEndObject()
