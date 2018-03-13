@@ -1,12 +1,15 @@
 package org.nrg.populate.xnat_objects
 
 import com.jayway.restassured.http.ContentType
+import org.nrg.populate.util.Globals
 import org.nrg.populate.util.XMLUtils
 import org.nrg.populate.xnat_collections.Pipelines
 import org.nrg.populate.util.YamlUtils
 import org.nrg.xnat.pogo.AnonScript
 import org.nrg.xnat.pogo.DataType
 import org.nrg.xnat.pogo.containers.Image
+import org.nrg.xnat.pogo.containers.Wrapper
+import org.nrg.xnat.pogo.events.Subscription
 
 import static org.nrg.populate.util.Globals.xnatClient
 
@@ -134,6 +137,24 @@ class SiteConfiguration {
                             wrapper.id(commandMap.get('xnat').find { it.name == wrapper.name }.get('id') as int)
                             ContainerRegistry.KNOWN_WRAPPERS.put(wrapper.uniqueAlias, wrapper)
                             println "Found command wrapper ${wrapper.name} (unique alias '${wrapper.uniqueAlias}')."
+                        }
+                    }
+                }
+
+                Globals.projects.each { project ->
+                    project.subscriptions.removeAll { subscription ->
+                        if (subscription.actionKey.startsWith(Subscription.COMMAND_ACTION_PROVIDER)) {
+                            final String requestedCommand = subscription.actionKey.split(':')[1]
+                            final Wrapper wrapper = ContainerRegistry.KNOWN_WRAPPERS.get(requestedCommand)
+                            if (wrapper == null) {
+                                println "I don't know of a command identified by ${requestedCommand}. The Event subscription for project ${project} that requested to use this command will be omitted."
+                                return true
+                            } else {
+                                subscription.setActionKey("${Subscription.COMMAND_ACTION_PROVIDER}:${wrapper.id}")
+                                return false
+                            }
+                        } else {
+                            return false
                         }
                     }
                 }

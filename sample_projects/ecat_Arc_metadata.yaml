@@ -1,0 +1,14 @@
+title : ECAT Imaging Archive
+runningTitle : ECAT Imaging Archive
+id : ecat_Arc
+description : This project contains entirely ECAT data. The data was all obtained as DICOM from https://doi.org/10.7937/K9/TCIA.2017.8oje5q00, and then converted into ECAT before upload to XNAT.
+keywords : ECAT
+subjects :
+    e408000 :
+        sessions : [e408000]
+    e4986740 :
+        sessions : [e4986740]
+    e8675309 :
+        gender : Male
+        handedness : right
+        sessions : [e8675309]

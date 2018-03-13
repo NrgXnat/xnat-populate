@@ -1,0 +1,16 @@
+id : EventDemo
+runningTitle : Event Service Demo
+title : Event Service Demo Project
+subjects :
+    C3L-00263 :
+        gender : Male
+        sessions : [CR__0000]
+    C3N-00704 :
+        gender : Female
+        sessions : [CT_0000, PTCT_0000]
+enableWrappers : [dcm2niix]
+subscriptions :
+  - event-id : org.nrg.xnat.eventservice.events.ScanArchiveEvent
+    action-key : org.nrg.containers.services.CommandActionProvider:dcm2niix
+    event-filter :
+      json-path-filter : '$[?(@.xsiType == "xnat:ctScanData")]'

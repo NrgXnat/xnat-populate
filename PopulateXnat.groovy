@@ -13,7 +13,7 @@ import org.nrg.populate.xnat_objects.SiteConfiguration
         @Grab(group='commons-net', module='commons-net', version='3.5'),
         @Grab(group='commons-beanutils', module='commons-beanutils', version='1.9.3'),
         @Grab(group = 'org.reflections', module = 'reflections', version = '0.9.10'),
-        @Grab(group = 'org.nrg', module = 'grxnat', version = '1.9')
+        @Grab(group = 'org.nrg', module = 'grxnat', version = '1.10-SNAPSHOT')
 ])
 
 final CliBuilder cli = new CliBuilder(

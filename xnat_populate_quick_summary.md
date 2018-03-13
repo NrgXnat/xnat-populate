@@ -1,6 +1,6 @@
 # XNAT Populate Quick Summary
 
-If you are new to XNAT Populate, or want more detailed descriptions, you should read the [Cheat Sheet](xnat_populate_cheat_sheet.md). If you're an XNAT developer looking to see at a glance if a particular configuration is available, see the table below:
+If you are new to XNAT Populate, or want more detailed descriptions, you should read the [Cheat Sheet](xnat_populate_cheat_sheet.md). If you're an XNAT developer looking to see at a glance if a particular configuration (or type of data) is available out-of-the-box, see the table below:
 
 | Looking for...                         | Find it in...                                                                     |
 |----------------------------------------|-----------------------------------------------------------------------------------|
@@ -12,10 +12,12 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 | Session assessors w/ data (FreeSurfer) | FS_Prot_IRBM1, MultiProcArc (plugin required)                                     |
 | Session assessors w/ data (WMH)        | WhiteMatter_P8, MultiProcArc (plugin required)                                    |
 | Containers                             | Nifti_Doc (plugin required)                                                       |
+| Event Subscriptions                    | EventDemo (plugin required)                                                       |
 | Data from variety of scanners          | ALI_US_X8W, IHE_MESA_test                                                         |
 | Data with variety of transfer syntaxes | TS_Set                                                                            |
 | Subject & custom scan resources        | ResourceDemo                                                                      |
 | Pipeline runs (DicomToNifti)           | Nifti_Proc (requires dcm2nii executable on XNAT's executable PATH)                |
+| ECAT7 data (non-DICOM)                 | ecat_Arc                                                                          |
 | CR modality DICOM                      | chestQ3, IHE_MESA_test                                                            |
 | CT modality DICOM                      | chestQ3, IHE_MESA_test, PETCT_x9, SEG_DEMO                                        |
 | DX modality DICOM                      | chestQ3                                                                           |
@@ -27,6 +29,5 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 | SEG modality DICOM                     | BMN_Pilot, SEG_DEMO                                                               |
 | US modality DICOM                      | ALI_US_X8W, IHE_MESA_test                                                         |
 | XA modality DICOM                      | Angio_XA                                                                          |
-| Cats                                   | Cat_Imaging                                                                       |
 | Custom User Groups                     | MultiProcArc (plugin required)                                                    |
 | Big data (~50 GB, zipped)              | NIHCC_Chest (plugin required)                                                     |

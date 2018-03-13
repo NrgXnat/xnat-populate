@@ -9,6 +9,7 @@ import org.nrg.xnat.pogo.AnonScript
 import org.nrg.xnat.pogo.Project
 import org.nrg.xnat.pogo.containers.Command
 import org.nrg.xnat.pogo.containers.Wrapper
+import org.nrg.xnat.pogo.events.Subscription
 import org.nrg.xnat.pogo.experiments.ImagingSession
 import org.nrg.xnat.pogo.extensions.project.ProjectQueryPutExtension
 import org.nrg.xnat.util.ListUtils
@@ -58,7 +59,7 @@ class XPopProjectSetupExtension extends ProjectQueryPutExtension {
     }
 
     boolean requiresContainerService() {
-        requiredCommandWrappers.size() > 0 || parentObject.subjects.any { subject ->
+        parentObject.subscriptions.any { it.actionKey.startsWith(Subscription.COMMAND_ACTION_PROVIDER) } || requiredCommandWrappers.size() > 0 || parentObject.subjects.any { subject ->
             subject.getExperiments().any { experiment ->
                 (experiment instanceof ImagingSession) && (experiment as ImagingSession).scans.any { scan ->
                     (scan.extension != null) && (scan.extension as XPopScanSetupExtension).containers.size() > 0

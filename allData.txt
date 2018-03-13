@@ -7,6 +7,8 @@ BMN_Pilot
 Card_001
 Cat_Imaging
 chestQ3
+ecat_Arc
+EventDemo
 Fruit_Struct
 FS_Prot_IRBM1
 Hosp_PACS

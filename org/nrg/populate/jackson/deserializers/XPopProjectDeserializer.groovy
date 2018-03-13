@@ -19,6 +19,7 @@ import org.nrg.xnat.pogo.AnonScript
 import org.nrg.xnat.pogo.Investigator
 import org.nrg.xnat.pogo.Project
 import org.nrg.xnat.pogo.Subject
+import org.nrg.xnat.pogo.events.Subscription
 import org.nrg.xnat.pogo.experiments.ImagingSession
 import org.nrg.xnat.pogo.resources.ProjectResource
 import org.nrg.xnat.pogo.resources.Resource
@@ -94,6 +95,7 @@ class XPopProjectDeserializer extends ProjectDeserializer {
             extension.setLastUpdated(LocalDate.parse(node.get('lastUpdated').asText()))
         }
         setSimpleStringList(node, 'projectDependencies', extension.&setProjectDependencies)
+        setObjectList(node, 'subscriptions', codec, Subscription, project.&setSubscriptions)
 
         if (fieldNonnull(node, 'injectors')) {
             final JsonNode injectors = node.get('injectors')
