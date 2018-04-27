@@ -24,7 +24,7 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 | MG modality DICOM                      | Mammo_MEG                                                                         |
 | NM modality DICOM                      | Card_001                                                                          |
 | OP,OPT modality DICOM                  | SPEC_OP_OPT                                                                       |
-| PET,PT modality DICOM                  | IHE_MESA_test, PETCT_x9, SEG_DEMO                                                 |
+| PET,PT modality DICOM                  | IHE_MESA_test, PETCT_X9, SEG_DEMO                                                 |
 | RTIMAGE,RTPLAN,RTSTRUCT modality DICOM | Text_Detect                                                                       |
 | SEG modality DICOM                     | BMN_Pilot, SEG_DEMO                                                               |
 | US modality DICOM                      | ALI_US_X8W, IHE_MESA_test                                                         |

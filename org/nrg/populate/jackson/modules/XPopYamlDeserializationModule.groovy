@@ -7,6 +7,7 @@ import org.nrg.populate.xnat_objects.experiments.SimpleSession
 import org.nrg.xnat.pogo.AnonScript
 import org.nrg.xnat.pogo.Project
 import org.nrg.xnat.pogo.Subject
+import org.nrg.xnat.pogo.custom_variable.CustomVariableSet
 import org.nrg.xnat.pogo.experiments.ImagingSession
 import org.nrg.xnat.pogo.experiments.NonimagingAssessor
 import org.nrg.xnat.pogo.experiments.Scan
@@ -37,6 +38,7 @@ class XPopYamlDeserializationModule {
             module.addDeserializer(resourceClass, new XPopResourceDeserializer(resourceClass))
         }
         module.addDeserializer(ResourceFile, new XPopResourceFileDeserializer())
+        module.addDeserializer(CustomVariableSet, new XPopCustomVariableSetDeserializer())
 
         module
     }

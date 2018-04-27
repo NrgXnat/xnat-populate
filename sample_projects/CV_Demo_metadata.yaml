@@ -1,0 +1,77 @@
+id : CV_Demo
+runningTitle : Custom Variable Demo
+title : Custom Variable Demo
+keywords : custom variable variables field fields
+description : This collection contains various examples of how XNAT custom variables can be used.
+subjects :
+    CV_0001 :
+        customVariables :
+            TreatmentArm : AZ8R
+            ConsentFormSigned : true
+            RecruitmentDate : 03/25/1995
+            EyeColor : green
+            WearsGlasses : true
+        complexSessions :
+            CV_0001-MR :
+                customVariables :
+                    MotionCoefficient : 0.371
+                    NumROIs : 4
+    CV_0002 :
+        customVariables :
+            TreatmentArm : LZX0
+            ConsentFormSigned : true
+            RecruitmentDate : 02/21/1995
+            EyeColor : brown
+            WearsGlasses : false
+        complexSessions :
+            CV_0002-MR :
+                customVariables :
+                    MotionCoefficient : 0.842
+                    NumROIs : 0
+    CV_0003 :
+        customVariables :
+            TreatmentArm : 4MMP
+            ConsentFormSigned : true
+            RecruitmentDate : 01/17/1995
+            EyeColor : black
+            WearsGlasses : true
+        complexSessions :
+            CV_0003-MR :
+                customVariables :
+                    MotionCoefficient : 0.029
+                    NumROIs : 11
+variableSets :
+    - name : 'Clinical Trial 7HZ1'
+      projectSpecific : true
+      dataType : 'xnat:subjectData'
+      variables :
+          - name : TreatmentArm
+            required : true
+            type : string
+            possibleValues : [AZ8R, LZX0, 4MMP]
+          - name : ConsentFormSigned
+            required : true
+            type : boolean
+          - name : RecruitmentDate
+            required : false
+            type : date
+    - name : 'Eye Data'
+      projectSpecific : true
+      dataType : 'xnat:subjectData'
+      variables :
+          - name : EyeColor
+            required : false
+            type : string
+          - name : WearsGlasses
+            required : false
+            type : boolean
+    - name : 'MR Acquisition'
+      projectSpecific : true
+      dataType : 'xnat:mrSessionData'
+      variables :
+          - name : MotionCoefficient
+            required : false
+            type : float
+          - name : NumROIs
+            required : false
+            type : integer

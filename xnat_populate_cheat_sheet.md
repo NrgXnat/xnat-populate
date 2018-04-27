@@ -44,7 +44,7 @@ __NIHCC_Chest__: Contains a very large data set (~30000 patients and ~120000 ses
 
 __OT_Arc_001__: Contains various “other modality” imaging data. Reason for inclusion: modality diversity (OT), public XNAT project accessibility.
 
-__PETCT_x9__: Contains various PET-CT imaging data. Reason for inclusion: data quality, modality diversity (PET, CT), moderately large number of files.
+__PETCT_X9__: Contains various PET-CT imaging data. Reason for inclusion: data quality, modality diversity (PET, CT), moderately large number of files.
 
 __QC_Review__: Contains some DICOM sessions with attached Manual QCs. Reason for inclusion: session assessors (Manual QC).
 

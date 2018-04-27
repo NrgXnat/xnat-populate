@@ -21,6 +21,7 @@ abstract class XPopExperimentDeserializer extends CustomDeserializer<Experiment>
             })
         }
         setResources(experimentNode, codec, resourceClass, experiment.&setResources)
+        setCustomVariables(experimentNode, codec, experiment)
         XPopShareDeserializer.INSTANCE.setShares(experimentNode, experiment.&setShares)
     }
 
