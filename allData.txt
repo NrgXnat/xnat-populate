@@ -7,6 +7,7 @@ BMN_Pilot
 Card_001
 Cat_Imaging
 chestQ3
+CV_Demo
 ecat_Arc
 EventDemo
 Fruit_Struct

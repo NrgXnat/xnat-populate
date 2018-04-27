@@ -24,10 +24,11 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 | MG modality DICOM                      | Mammo_MEG                                                                         |
 | NM modality DICOM                      | Card_001                                                                          |
 | OP,OPT modality DICOM                  | SPEC_OP_OPT                                                                       |
-| PET,PT modality DICOM                  | IHE_MESA_test, PETCT_X9, SEG_DEMO                                                 |
+| PT modality DICOM (PET data)           | IHE_MESA_test, PETCT_X9, SEG_DEMO                                                 |
 | RTIMAGE,RTPLAN,RTSTRUCT modality DICOM | Text_Detect                                                                       |
 | SEG modality DICOM                     | BMN_Pilot, SEG_DEMO                                                               |
 | US modality DICOM                      | ALI_US_X8W, IHE_MESA_test                                                         |
 | XA modality DICOM                      | Angio_XA                                                                          |
 | Custom User Groups                     | MultiProcArc (plugin required)                                                    |
+| Custom Variables                       | CV_Demo                                                                           |
 | Big data (~50 GB, zipped)              | NIHCC_Chest (plugin required)                                                     |

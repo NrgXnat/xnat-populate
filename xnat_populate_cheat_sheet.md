@@ -18,6 +18,8 @@ __Cat_Imaging__: Contains cat pictures converted into DICOM files. Reason for in
 
 __chestQ3__: Contains chest imaging data with CT, CR, and DX modalities. Reason for inclusion: modality diversity (CT, CR, DX).
 
+__CV_Demo__: Contains imaging data with custom variables at the subject and MR session levels. Reason for inclusion: custom variables.
+
 __ecat_Arc__: Contains ECAT7 PET imaging data (converted from DICOM). Reason for inclusion: data diversity (ECAT).
 
 __EventDemo__: Uses XNAT's Event Service and Container Service features to set up dcm2niix to run in a container for all scans with CT modality that are archived. Requires Container Service Plugin. Reason for inclusion: event services.
