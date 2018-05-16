@@ -1,6 +1,7 @@
 #!/usr/bin/env groovy
 import org.nrg.populate.DataManager
 import org.nrg.populate.XnatDriver
+import org.nrg.populate.tcia.TciaProcessor
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.YamlUtils
 import org.nrg.populate.xnat_objects.SiteConfiguration
@@ -13,7 +14,7 @@ import org.nrg.populate.xnat_objects.SiteConfiguration
         @Grab(group='commons-net', module='commons-net', version='3.5'),
         @Grab(group='commons-beanutils', module='commons-beanutils', version='1.9.3'),
         @Grab(group = 'org.reflections', module = 'reflections', version = '0.9.10'),
-        @Grab(group = 'org.nrg', module = 'grxnat', version = '1.10-SNAPSHOT')
+        @Grab(group = 'org.nrg', module = 'grxnat', version = '1.10')
 ])
 
 final CliBuilder cli = new CliBuilder(
@@ -34,6 +35,7 @@ cli.with {
     k( longOpt: 'insecure', 'Ignore SSL errors for dev/test environments.', required: false)
     e( longOpt: 'export-mode', 'Specify to export projects in data list FROM XNAT instead of adding them TO XNAT.', required: false)
     w( longOpt: 'delay', 'Optional delay (in milliseconds) to wait between session imports', args: 1, required: false)
+    t( longOpt: 'tcia-key', 'API key to pull data from TCIA (only needed if projects specifically request TCIA data).', args: 1, required: false)
     su(longOpt: 'secure-users', 'Only add existing users to projects (new users will not be created)', required: false)
     ch(longOpt: 'cache', 'Only downloads the required data instead of populating it', required: false)
 }
@@ -51,6 +53,7 @@ final String data = params.d as String
 final String user = readUser(params)
 final String pass = readPassword(params)
 final String url = params.s as String
+final String tciaKey = params.t ?: null
 final boolean clear = params.c as boolean
 final boolean insecureSSL = params.k as boolean
 final boolean secureUsers = params.su as boolean
@@ -81,6 +84,8 @@ if (exportMode) {
     final DataManager dataManager = new DataManager(refreshData, refreshYaml, projects)
     dataManager.clean()
     dataManager.downloadData()
+    final TciaProcessor tciaProcessor = new TciaProcessor(tciaKey)
+    tciaProcessor.processProjects()
 
     if (!cacheMode) {
         xnat.initialize()
@@ -90,6 +95,7 @@ if (exportMode) {
 
         if (clear) xnat.fresh()
         xnat.postData()
+        tciaProcessor.cacheMetadata()
     }
 }
 

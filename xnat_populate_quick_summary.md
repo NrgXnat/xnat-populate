@@ -26,6 +26,7 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 | OP,OPT modality DICOM                  | SPEC_OP_OPT                                                                       |
 | PT modality DICOM (PET data)           | IHE_MESA_test, PETCT_X9, SEG_DEMO                                                 |
 | RTIMAGE,RTPLAN,RTSTRUCT modality DICOM | Text_Detect                                                                       |
+| TCIA RTSTRUCT DICOM (for PET/MR, CT)   | TCIA_RT                                                                           |
 | SEG modality DICOM                     | BMN_Pilot, SEG_DEMO                                                               |
 | US modality DICOM                      | ALI_US_X8W, IHE_MESA_test                                                         |
 | XA modality DICOM                      | Angio_XA                                                                          |

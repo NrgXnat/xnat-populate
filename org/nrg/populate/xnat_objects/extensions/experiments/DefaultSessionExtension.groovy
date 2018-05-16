@@ -24,8 +24,12 @@ class DefaultSessionExtension extends SessionImportExtension {
     @Override
     void create(Project project, Subject subject) {
         setSessionZip(new File(src ?: "${(project.extension as XPopProjectSetupExtension).dataPath}/${parentObject}.zip"))
-        super.create(project, subject)
-        println "Imaging session '${parentObject}' successfully created"
+        try {
+            super.create(project, subject)
+            println "Imaging session '${parentObject}' successfully created"
+        } catch (Exception | Error e) {
+            println "WARNING: failed to upload session ${parentObject.label} due to: ${e}"
+        }
         Globals.sleep()
 
         if (!pipelines.isEmpty()) {

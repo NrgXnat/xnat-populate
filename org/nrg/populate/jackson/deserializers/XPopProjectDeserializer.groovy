@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import org.nrg.populate.injector.InjectorRegistry
 import org.nrg.populate.injector.XnatScanInjector
+import org.nrg.populate.tcia.TciaSpec
 import org.nrg.populate.util.Globals
 import org.nrg.populate.xnat_objects.extensions.DefaultSubjectExtension
 import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
@@ -169,6 +170,8 @@ class XPopProjectDeserializer extends ProjectDeserializer {
                 }
             }
         }
+
+        setObject(node, 'tciaSpec', codec, TciaSpec, extension.&setTciaSpec)
 
         project
     }

@@ -1,0 +1,12 @@
+id : TCIA_RT
+runningTitle : TCIA_RT
+title : 'TCIA RTSTRUCT Imaging Data'
+description : 'This data all comes from the TCIA (https://wiki.cancerimagingarchive.net). The source TCIA collection for any study can be found under the source attribute for the subject (patient).'
+src : empty
+tciaSpec :
+    collections : [TCGA-HNSC, Soft-tissue-Sarcoma]
+    subjectNaming : '$patientName'
+    sessionNaming : '$patientName_$hashStudyInstanceUID'
+    filters :
+        - type : studiesWithModality
+          modalities : [RTSTRUCT]

@@ -2,6 +2,7 @@ package org.nrg.populate
 
 import org.apache.commons.net.ftp.*
 import org.nrg.populate.enums.ActionRequired
+import org.nrg.populate.tcia.TciaSpec
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.PathUtils
 import org.nrg.populate.util.YamlUtils
