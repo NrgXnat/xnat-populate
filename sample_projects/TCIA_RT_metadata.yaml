@@ -5,8 +5,6 @@ description : 'This data all comes from the TCIA (https://wiki.cancerimagingarch
 src : empty
 tciaSpec :
     collections : [TCGA-HNSC, Soft-tissue-Sarcoma]
-    subjectNaming : '$patientName'
-    sessionNaming : '$patientName_$hashStudyInstanceUID'
     filters :
         - type : studiesWithModality
           modalities : [RTSTRUCT]

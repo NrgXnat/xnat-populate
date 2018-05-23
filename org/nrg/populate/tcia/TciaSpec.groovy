@@ -5,8 +5,8 @@ import org.nrg.populate.tcia.filter.TciaDataFilter
 class TciaSpec {
 
     List<String> collections = []
-    String subjectNaming
-    String sessionNaming
+    String subjectNaming = '$patientName'
+    String sessionNaming = '$patientName_$hashStudyInstanceUID'
     List<TciaDataFilter> filters = []
 
 }

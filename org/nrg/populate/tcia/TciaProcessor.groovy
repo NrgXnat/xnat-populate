@@ -76,6 +76,10 @@ class TciaProcessor {
                 }
             }
 
+            studies.removeIf { study ->
+                study.series.isEmpty()
+            }
+
             studies.each { study ->
                 final String xnatSubjectLabel = tciaSpec.subjectNaming.replace('$patientName', study.patientName).replace('$patientID', study.patientID)
                 final Subject xnatSubject = project.subjects.find { it.label == xnatSubjectLabel } ?: readNewSubject(project, xnatSubjectLabel, study)

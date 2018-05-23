@@ -40,6 +40,7 @@ class XnatDriver {
     private final XnatInterface restClient
     private List<Project> projects
     private final boolean skipUserCreation
+    private boolean previousDataDeleted = false
 
     XnatDriver(String username, String password, String url, boolean insecure, boolean skipUserCreation) {
         restClient = XnatInterface.authenticate(url, username, password, insecure)
@@ -143,9 +144,18 @@ class XnatDriver {
                 restClient.deleteAllProjectData(project)
             }
         }
+        previousDataDeleted = true
     }
 
     void postData() {
+        if (!previousDataDeleted) {
+            final List<Project> preexistingProjects = Globals.xnatClient.listProjects().findAll { project ->
+                project.id in projects.id
+            }
+            if (!preexistingProjects.isEmpty()) {
+                println "WARNING: some of the projects specified for uploading to XNAT already exist on the server. To populate data for projects that already exist, the -c flag should be used to delete the pre-existing data, since attempting to upload duplicate data will almost certainly cause a failure due to conflicts (HTTP 409). Affected projects: ${preexistingProjects.id}."
+            }
+        }
         createUsers()
 
         projects.each { project -> // create each project first so sharing will go fine
@@ -262,9 +272,10 @@ class XnatDriver {
 
     private void parseAndDownloadResourceFiles(Resource resource) {
         final List<Map> filesResponse = restClient.jsonQuery().get(restClient.formatXnatUrl("${resource.resourceUrl()}/resources/${resource.folder}/files")).jsonPath().get('ResultSet.Result').collect { file ->
+            //noinspection GroovyAssignabilityCheck
             file['path'] = file.URI.drop(file.URI.indexOf('files/') + 6) // set path equal to what's after /files/ in the URI
             file
-        }
+        } as List<Map>
 
         final List<Map<String, String>> filesInSubdirs, filesNotInSubdirs
         (filesInSubdirs, filesNotInSubdirs) = filesResponse.split { file ->
