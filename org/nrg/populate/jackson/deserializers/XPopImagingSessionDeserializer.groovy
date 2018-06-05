@@ -19,16 +19,14 @@ class XPopImagingSessionDeserializer extends XPopExperimentDeserializer {
 
     @Override
     ImagingSession deserialize(ObjectCodec codec, JsonNode node) throws IOException, JsonProcessingException {
-        final ImagingSession session
-        final SubjectAssessorExtension extension
+        ImagingSession session
 
         if (node.has('src') && node.get('src').asText() == 'empty') {
             session = new NonImporterSession()
-            extension = new DefaultSubjectAssessorExtension(session)
+            new DefaultSubjectAssessorExtension(session)
         } else {
             session = new ImagingSession()
-            extension = new DefaultSessionExtension(session)
-            setObject(node, 'pipelines', codec, Map, extension.&setPipelines)
+            setObject(node, 'pipelines', codec, Map, new DefaultSessionExtension(session).&setPipelines)
         }
 
         setCommonFields(node, session, codec, SubjectAssessorResource)
