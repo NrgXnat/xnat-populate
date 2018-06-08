@@ -9,6 +9,7 @@ import org.nrg.populate.xnat_objects.SiteConfiguration
 @GrabResolver(name='NRG Release Repo', root='https://nrgxnat.jfrog.io/nrgxnat/libs-release')
 @GrabResolver(name='NRG Snapshot Repo', root='https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot')
 @Grapes([
+        @GrabExclude("org.codehaus.groovy:groovy-all"),
         @GrabExclude("org.codehaus.groovy:groovy-xml"),
         @GrabExclude("org.codehaus.groovy:groovy-json"),
         @Grab(group='commons-net', module='commons-net', version='3.5'),
