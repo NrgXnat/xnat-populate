@@ -4,6 +4,7 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 
 | Looking for...                         | Find it in...                                                                     |
 |----------------------------------------|-----------------------------------------------------------------------------------|
+| Reconstructions                        | GBM_Recon                                                                         |
 | Non-imaging subject assessors          | Behavior_DB                                                                       |
 | Project-level anonymization            | BJC_Pat (has anonymization), BJC_Pat_Res (identical data without anonymization)   |
 | Sharing (umbrella project structure)   | UXE, UXE_London, UXE_NYC, UXE_Seoul                                               |

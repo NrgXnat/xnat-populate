@@ -8,6 +8,7 @@ import org.nrg.populate.xnat_objects.experiments.SimpleSessionAssessor
 import org.nrg.populate.xnat_objects.extensions.experiments.DefaultSessionAssessorExtension
 import org.nrg.populate.xnat_objects.extensions.experiments.DefaultSessionExtension
 import org.nrg.populate.xnat_objects.extensions.experiments.DefaultSubjectAssessorExtension
+import org.nrg.xnat.pogo.Reconstruction
 import org.nrg.xnat.pogo.experiments.ImagingSession
 import org.nrg.xnat.pogo.experiments.Scan
 import org.nrg.xnat.pogo.experiments.SessionAssessor
@@ -41,6 +42,8 @@ class XPopImagingSessionDeserializer extends XPopExperimentDeserializer {
                 session.addAssessor(sessionAssessor)
             }
         }
+
+        setObjectList(node, 'reconstructions', codec, Reconstruction, session.&setReconstructions)
 
         session
     }

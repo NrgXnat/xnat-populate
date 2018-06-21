@@ -28,6 +28,8 @@ __Fruit_Struct__: Contains imaging data of fruits and vegetables in an MRI scann
 
 __FS_Prot_IRBM1__: Contains FreeSurfer session assessors under MR Sessions. Requires NRG FreeSurfer Common Plugin. Reason for inclusion: session assessors with files, FreeSurfer, data types from plugin.
 
+__GBM_Recon__: Contains a few imaging sessions with (XNAT) reconstructions. The reconstructions have an 'IMAGE' resource with essentially a screencapture of a meaningless annotation I made. Reason for inclusion: reconstructions.
+
 __Hosp_PACS__: Contains ultrasound imaging data that was simulated patient data. Reason for inclusion: clinical data.
 
 __IHE_MESA_test__: Contains variety of IHE MESA Software test data. Reason for inclusion: modality diversity (US, CT, PT, CR), scanner diversity: Philips, Fuji, Siemens.

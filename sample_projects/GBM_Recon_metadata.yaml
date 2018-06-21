@@ -1,0 +1,35 @@
+id : GBM_Recon
+runningTitle : GBM_Recon
+title : GBM Reconstructions
+keywords : GBM Recon Reconstruction Reconstructions
+subjects :
+    C3L-00019 :
+        complexSessions :
+            C3L-00019 :
+                reconstructions :
+                    - label : C3L-00019_ROI
+                      type : ROI
+                      baseScanType : Axial T1
+                      resources :
+                          IMAGE :
+                              files : [annotation_C3L-00019.jpg]
+    C3L-00424 :
+        complexSessions :
+            C3L-00424 :
+                reconstructions :
+                    - label : C3L-00424_ROI
+                      type : ROI
+                      baseScanType : Axial T1
+                      resources :
+                          IMAGE :
+                              files : [annotation_C3L-00424.jpg]
+    C3L-00528 :
+        complexSessions :
+            C3L-00528 :
+                reconstructions :
+                    - label : C3L-00528_ROI
+                      type : ROI
+                      baseScanType : Axial T1
+                      resources :
+                          IMAGE :
+                              files : [annotation_C3L-00528.jpg]
