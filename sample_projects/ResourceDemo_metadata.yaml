@@ -13,6 +13,9 @@ subjects :
             xJ10mL1_ECG :
                 xsiType : xnat:ecgSessionData
                 src : empty
+                resources :
+                    session_notes :
+                        files : [m7_calculation.pdf]
                 scans :
                     1 :
                         type : 'Resting 12-lead'
@@ -56,6 +59,9 @@ subjects :
             bm9KP_ECG :
                 xsiType : xnat:ecgSessionData
                 src : empty
+                resources :
+                    session_notes :
+                        files : [m7_calculation.pdf]
                 scans :
                     1 :
                         type : 'Resting 12-lead'
@@ -90,3 +96,4 @@ subjects :
         resources :
             patient_forms :
                 files : [bm9KP_med_hist.pdf]
+lastUpdated : 2018-06-29

@@ -54,7 +54,7 @@ __QC_Review__: Contains some DICOM sessions with attached Manual QCs. Reason for
 
 __Rad_Review__: Contains some DICOM sessions with attached Radiology Reads. Requires XNAT Radiology Read plugin. Reason for inclusion: session assessors (Radiology Read), data type from plugin.
 
-__ResourceDemo__: Contains mocked ECG sessions from some simple text files and jpegs. Also includes a couple of medical history forms as subject resources. Reason for inclusion: subject resources, custom scan resources (custom snapshots).
+__ResourceDemo__: Contains mocked ECG sessions from some simple text files and jpegs. Also includes a couple of medical history forms as subject resources and a nonsense calculation PDF as session resources.. Reason for inclusion: subject resources, session resources, custom scan resources (custom snapshots).
 
 __SEG_DEMO__: Contains segmentation (SEG) modality data to demonstrate XNAT’s recently improved ability to handle this type of data. More specifically:
 
