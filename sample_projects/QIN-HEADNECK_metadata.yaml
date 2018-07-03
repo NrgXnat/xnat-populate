@@ -1,0 +1,13 @@
+id : QIN-HEADNECK
+runningTitle : QIN-HEADNECK
+title : 'QIN-HEADNECK'
+description : 'This data all comes from the QIN-HEADNECK collection in TCIA (https://dx.doi.org/10.7937/K9/TCIA.2015.K0F5CGLI). The studies included are a subset of those from that collection that contain one or more series of modality SR or RWV.'
+keywords : RWV SR
+src : empty
+tciaSpec :
+    collections : [QIN-HEADNECK]
+    filters :
+        - type : studiesWithModality
+          modalities : [RWV, SR]
+        - type : patientID
+          allowedPatients : [QIN-HEADNECK-01-0017, QIN-HEADNECK-01-0047, QIN-HEADNECK-01-0086, QIN-HEADNECK-01-0115]

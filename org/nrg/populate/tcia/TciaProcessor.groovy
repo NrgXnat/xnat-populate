@@ -3,8 +3,9 @@ package org.nrg.populate.tcia
 import com.jayway.restassured.RestAssured
 import com.jayway.restassured.response.Response
 import org.apache.commons.codec.digest.DigestUtils
-import org.nrg.populate.tcia.filter.TciaSeriesFilter
-import org.nrg.populate.tcia.filter.TciaStudyFilter
+import org.nrg.populate.tcia.filter.series.TciaSeriesFilter
+import org.nrg.populate.tcia.filter.study.TciaSeriesDependentStudyFilter
+import org.nrg.populate.tcia.filter.study.TciaSeriesIndependentStudyFilter
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.PathUtils
 import org.nrg.populate.util.YamlUtils
@@ -47,9 +48,9 @@ class TciaProcessor {
                 queryEndpoint('getPatientStudy', ['format' : 'json', 'Collection' : collection]).then().assertThat().statusCode(200).and().extract().response().as(TciaStudy[].class)
             }.flatten() as List<TciaStudy>
 
-            final List<TciaStudyFilter> seriesDependentStudyFilters, seriesIndependentStudyFilters
-            final List<TciaSeriesFilter> seriesFilters = tciaSpec.filters.findAll { it instanceof TciaSeriesFilter }
-            (seriesDependentStudyFilters, seriesIndependentStudyFilters) = tciaSpec.filters.findAll { it instanceof TciaStudyFilter }.split { (it as TciaStudyFilter).requiresSeriesData }
+            final List<TciaSeriesDependentStudyFilter> seriesDependentStudyFilters = tciaSpec.filters.findAll { it instanceof TciaSeriesDependentStudyFilter } as List<TciaSeriesDependentStudyFilter>
+            final List<TciaSeriesIndependentStudyFilter> seriesIndependentStudyFilters = tciaSpec.filters.findAll { it instanceof TciaSeriesIndependentStudyFilter } as List<TciaSeriesIndependentStudyFilter>
+            final List<TciaSeriesFilter> seriesFilters = tciaSpec.filters.findAll { it instanceof TciaSeriesFilter } as List<TciaSeriesFilter>
 
             seriesIndependentStudyFilters.each { filter -> // avoid unnecessary REST calls to get list of series for the studies that are filtered out before they could even get that far in the process
                 filter.filter(studies)

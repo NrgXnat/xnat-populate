@@ -1,4 +1,4 @@
-package org.nrg.populate.tcia.filter
+package org.nrg.populate.tcia.filter.series
 
 class ModalityWhitelistFilter extends SeriesModalityFilter {
 

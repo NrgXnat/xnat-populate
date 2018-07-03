@@ -1,15 +1,11 @@
-package org.nrg.populate.tcia.filter
+package org.nrg.populate.tcia.filter.study
 
 import org.nrg.populate.tcia.TciaProcessor
 import org.nrg.populate.tcia.TciaStudy
 
-class StudiesWithModality extends TciaStudyFilter {
+class StudiesWithModality extends TciaSeriesDependentStudyFilter {
 
     List<String> modalities = []
-
-    StudiesWithModality() {
-        super(true)
-    }
 
     @Override
     void filter(List<TciaStudy> filterables) {

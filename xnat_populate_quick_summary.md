@@ -7,7 +7,9 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 | CR                                                                          | chestQ3, IHE_MESA_test                                                            |
 | CT                                                                          | chestQ3, IHE_MESA_test, PETCT_x9, SEG_DEMO                                        |
 | DX                                                                          | chestQ3                                                                           |
+| KO                                                                          | QIN_Breast_DCE-MRI                                                                |
 | MG                                                                          | Mammo_MEG                                                                         |
+| MR                                                                          | BMN_Pilot (and many more)                                                         |
 | NM                                                                          | Card_001                                                                          |
 | OP                                                                          | SPEC_OP_OPT                                                                       |
 | OPT                                                                         | SPEC_OP_OPT                                                                       |
@@ -15,7 +17,9 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 | RTIMAGE                                                                     | TCIA_RT, Text_Detect                                                              |
 | RTPLAN                                                                      | TCIA_RT, Text_Detect                                                              |
 | RTSTRUCT                                                                    | TCIA_RT, Text_Detect                                                              |
+| RWV                                                                         | QIN-HEADNECK                                                                      |
 | SEG                                                                         | BMN_Pilot, SEG_DEMO                                                               |
+| SR                                                                          | QIN-HEADNECK                                                                      |
 | US                                                                          | ALI_US_X8W, IHE_MESA_test                                                         |
 | XA                                                                          | Angio_XA                                                                          |
 

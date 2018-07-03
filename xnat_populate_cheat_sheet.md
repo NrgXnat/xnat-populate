@@ -52,6 +52,10 @@ __PETCT_X9__: Contains various PET-CT imaging data. Reason for inclusion: data q
 
 __QC_Review__: Contains some DICOM sessions with attached Manual QCs. Reason for inclusion: session assessors (Manual QC).
 
+__QIN_Breast_DCE-MRI__:  Contains some DICOM studies from the QIN Breast DCE-MRI collection in TCIA. Reason for inclusion: modality diversity (KO).
+
+__QIN-HEADNECK__: Contains some DICOM studies from the QIN-HEADNECK TCIA collection where the studies have series of modality RWV or SR. Reason for incclusion: modality diversity (RWV, SR).
+
 __Rad_Review__: Contains some DICOM sessions with attached Radiology Reads. Requires XNAT Radiology Read plugin. Reason for inclusion: session assessors (Radiology Read), data type from plugin.
 
 __ResourceDemo__: Contains mocked ECG sessions from some simple text files and jpegs. Also includes a couple of medical history forms as subject resources and a nonsense calculation PDF as session resources.. Reason for inclusion: subject resources, session resources, custom scan resources (custom snapshots).

@@ -1,0 +1,13 @@
+id : QIN_Breast_DCE-MRI
+runningTitle : QIN_Breast_DCE-MRI
+title : QIN_Breast_DCE-MRI
+description : 'This data all comes from the QIN Breast DCE-MRI collection in TCIA (https://dx.doi.org/10.7937/K9/TCIA.2014.A2N1IXOX). The studies included are a subset of those from that collection that contain one or more series of modality KO.'
+keywords : KO
+src : empty
+tciaSpec :
+    collections : [QIN Breast DCE-MRI]
+    filters :
+        - type : studiesWithModality
+          modalities : [KO]
+        - type : patientID
+          allowedPatients : [QIN-Breast-DCE-MRI-BC01, QIN-Breast-DCE-MRI-BC12]

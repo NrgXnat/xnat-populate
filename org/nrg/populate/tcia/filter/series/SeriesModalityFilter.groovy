@@ -1,6 +1,7 @@
-package org.nrg.populate.tcia.filter
+package org.nrg.populate.tcia.filter.series
 
 import org.nrg.populate.tcia.TciaSeries
+import org.nrg.populate.tcia.filter.series.TciaSeriesFilter
 
 abstract class SeriesModalityFilter extends TciaSeriesFilter {
 
