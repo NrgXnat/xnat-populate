@@ -7,19 +7,19 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 | CR                                                                          | chestQ3, IHE_MESA_test                                                            |
 | CT                                                                          | chestQ3, IHE_MESA_test, PETCT_x9, SEG_DEMO                                        |
 | DX                                                                          | chestQ3                                                                           |
-| KO                                                                          | QIN_Breast_DCE-MRI                                                                |
+| KO                                                                          | QIN_Breast_DCE-MRI (TCIA API key required)                                        |
 | MG                                                                          | Mammo_MEG                                                                         |
 | MR                                                                          | BMN_Pilot (and many more)                                                         |
 | NM                                                                          | Card_001                                                                          |
 | OP                                                                          | SPEC_OP_OPT                                                                       |
 | OPT                                                                         | SPEC_OP_OPT                                                                       |
 | PT (PET)                                                                    | IHE_MESA_test, PETCT_X9, SEG_DEMO                                                 |
-| RTIMAGE                                                                     | TCIA_RT, Text_Detect                                                              |
-| RTPLAN                                                                      | TCIA_RT, Text_Detect                                                              |
-| RTSTRUCT                                                                    | TCIA_RT, Text_Detect                                                              |
-| RWV                                                                         | QIN-HEADNECK                                                                      |
+| RTIMAGE                                                                     | TCIA_RT (TCIA API key required), Text_Detect                                      |
+| RTPLAN                                                                      | TCIA_RT (TCIA API key required), Text_Detect                                      |
+| RTSTRUCT                                                                    | TCIA_RT (TCIA API key required), Text_Detect                                      |
+| RWV                                                                         | QIN-HEADNECK (TCIA API key required)                                              |
 | SEG                                                                         | BMN_Pilot, SEG_DEMO                                                               |
-| SR                                                                          | QIN-HEADNECK                                                                      |
+| SR                                                                          | QIN-HEADNECK (TCIA API key required)                                              |
 | US                                                                          | ALI_US_X8W, IHE_MESA_test                                                         |
 | XA                                                                          | Angio_XA                                                                          |
 
@@ -43,6 +43,7 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 
 
 | I'm looking for something else...                                           | Find it in...                                                                     |
+------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
 | DICOM data from variety of scanners                                         | ALI_US_X8W, IHE_MESA_test                                                         |
 | DICOM data encoded in a variety of transfer syntaxes                        | TS_Set                                                                            |
 | ECAT7 data (non-DICOM)                                                      | ecat_Arc                                                                          |
