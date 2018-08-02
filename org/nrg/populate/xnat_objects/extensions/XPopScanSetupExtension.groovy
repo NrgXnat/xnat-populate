@@ -5,6 +5,7 @@ import org.nrg.populate.util.Globals
 import org.nrg.populate.xnat_objects.ContainerRegistry
 import org.nrg.xnat.pogo.Extension
 import org.nrg.xnat.pogo.Project
+import org.nrg.xnat.pogo.containers.Wrapper
 import org.nrg.xnat.pogo.experiments.ImagingSession
 import org.nrg.xnat.pogo.experiments.Scan
 
@@ -18,16 +19,16 @@ class XPopScanSetupExtension extends Extension<Scan> {
 
     void launchContainers(Project project, ImagingSession session) {
         containers.each { uniqueAlias, containerParams ->
-            if (!ContainerRegistry.KNOWN_WRAPPERS.containsKey(uniqueAlias)) {
+            final Wrapper wrapper = ContainerRegistry.knownWrappers().find { it.uniqueAlias == uniqueAlias }
+            if (wrapper == null) {
                 println "Cannot run container wrapper identified as '${uniqueAlias}' because it was not set up in site configuration."
-                return
+            } else {
+                containerParams.each { key, val ->
+                    containerParams[key] = val.replace('$sessionId', session.getAccessionNumber()).replace('$scanLabel', parentObject.id)
+                }
+                Globals.xnatClient.queryBase().contentType(ContentType.JSON).body(containerParams).post(Globals.xnatClient.formatXapiUrl("/projects/${project}/wrappers/${wrapper.id}/launch")).then().assertThat().statusCode(200)
+                println "Successfully launched container with wrapper ${uniqueAlias} on scan ${parentObject.id} for session ${session}."
             }
-
-            containerParams.each { key, val ->
-                containerParams[key] = val.replace('$sessionId', session.getAccessionNumber()).replace('$scanLabel', parentObject.id)
-            }
-            Globals.xnatClient.queryBase().contentType(ContentType.JSON).body(containerParams).post(Globals.xnatClient.formatXapiUrl("/projects/${project}/wrappers/${ContainerRegistry.KNOWN_WRAPPERS.get(uniqueAlias).id}/launch")).then().assertThat().statusCode(200)
-            println "Successfully launched container with wrapper ${uniqueAlias} on scan ${parentObject.id} for session ${session}."
         }
     }
 

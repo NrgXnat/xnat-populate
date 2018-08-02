@@ -9,6 +9,7 @@ import org.nrg.populate.xnat_objects.Pipeline
 import org.nrg.xnat.pogo.AnonScript
 import org.nrg.xnat.pogo.Project
 import org.nrg.xnat.pogo.containers.Command
+import org.nrg.xnat.pogo.containers.Image
 import org.nrg.xnat.pogo.containers.Wrapper
 import org.nrg.xnat.pogo.events.Subscription
 import org.nrg.xnat.pogo.experiments.ImagingSession
@@ -23,6 +24,7 @@ class XPopProjectSetupExtension extends ProjectQueryPutExtension {
     String dataPath
     AnonScript anonScript
     List<String> requiredCommandWrappers = []
+    List<Image> imageDefinitions = []
     LocalDate lastUpdated
     List<String> projectDependencies = []
     TciaSpec tciaSpec
@@ -86,8 +88,8 @@ class XPopProjectSetupExtension extends ProjectQueryPutExtension {
     void enableCommands() {
         if (requiredCommandWrappers.size() > 0) {
             requiredCommandWrappers.each { uniqueAlias ->
-                final Wrapper requiredWrapper = ContainerRegistry.KNOWN_WRAPPERS.get(uniqueAlias)
-                final Command command = ContainerRegistry.KNOWN_COMMANDS.find { possibleCommand ->
+                final Wrapper requiredWrapper = ContainerRegistry.knownWrappers().find { it.uniqueAlias == uniqueAlias }
+                final Command command = ContainerRegistry.knownCommands().find { possibleCommand ->
                     possibleCommand.wrappers.any { wrapper ->
                         wrapper.id == requiredWrapper.id
                     }

@@ -30,7 +30,6 @@ class XPopSiteConfigDeserializer extends CustomDeserializer<SiteConfiguration> {
             configuration.dataTypes.addAll(readMapObjectList(typesField, codec, DataType, 'code'))
         }
         setSimpleStringList(node, 'searches', configuration.&setSearches)
-        setObjectList(node, 'images', codec, Image, configuration.&setImages)
 
         configuration
     }

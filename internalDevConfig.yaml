@@ -32,12 +32,3 @@ dataTypes :
         code : 'OT'
         xsiType : 'xnat:otherDicomSessionData'
 searches : [collegeSubjects, multipleMR, PETsBefore2010, unknownDateMRs]
-images :
-    - user : xnat
-      name : dcm2niix
-      version : 1.4
-      commands :
-          - name : dcm2niix
-            wrappers :
-                - name : dcm2niix-scan
-                  uniqueAlias : dcm2niix

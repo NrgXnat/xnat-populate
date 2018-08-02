@@ -4,6 +4,7 @@ import org.nrg.populate.XnatDriver
 import org.nrg.populate.tcia.TciaProcessor
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.YamlUtils
+import org.nrg.populate.xnat_objects.ContainerRegistry
 import org.nrg.populate.xnat_objects.SiteConfiguration
 
 @GrabResolver(name='NRG Release Repo', root='https://nrgxnat.jfrog.io/nrgxnat/libs-release')
@@ -93,6 +94,7 @@ if (exportMode) {
         xnat.checkProjectDependencies()
         xnat.checkPlugins()
         siteConfiguration.post()
+        ContainerRegistry.pullImages()
 
         if (clear) xnat.fresh()
         xnat.postData()
