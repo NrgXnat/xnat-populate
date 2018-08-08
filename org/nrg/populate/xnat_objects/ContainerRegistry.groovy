@@ -1,5 +1,6 @@
 package org.nrg.populate.xnat_objects
 
+import com.jayway.restassured.http.ContentType
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.YamlUtils
 import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
@@ -58,12 +59,8 @@ class ContainerRegistry {
             List<Map> installedCommands = readKnownCommands()
             List<String> installedImages = readKnownImages()
 
-            final List<Image> problemImages, satisfiedImages
-            (problemImages, satisfiedImages) = requiredImages.split { image -> // problematic := images that have at least one command that isn't recognized
-                image.commands.any { command ->
-                    !installedCommands.any { it.image == image.toString() && it.name == command.name }
-                }
-            }
+            List<Image> problemImages, satisfiedImages
+            (problemImages, satisfiedImages) = requiredImages.split { isProblematic(it, installedCommands) }
             satisfiedImages.each { image ->
                 println("Required container image ${image} is already installed...")
             }
@@ -79,6 +76,24 @@ class ContainerRegistry {
             }
 
             if (!problemImages.isEmpty()) {
+                installedCommands = readKnownCommands()
+                installedImages = readKnownImages()
+                problemImages = requiredImages.findAll { isProblematic(it, installedCommands) }
+                if (!problemImages.isEmpty()) {
+                    println "Images ${problemImages} did not have commands defined on the images themselves, attempting to look up the commands locally..."
+                    problemImages.each() { image ->
+                        image.commands.each() { command ->
+                            if (!commandRecognized(image, installedCommands, command)) {
+                                final File potentialCommandDefinition = new File("commands/${command.name}.json")
+                                if (potentialCommandDefinition.exists()) {
+                                    xnatClient.queryBase().queryParam('image', image).body(potentialCommandDefinition.text).contentType(ContentType.JSON).post(xnatClient.formatXapiUrl('/commands')).then().assertThat().statusCode(201)
+                                } else {
+                                    throw new RuntimeException("The command ${command.name} for image ${image} was not specified in the image itself, and I can't find a local definition for it!")
+                                }
+                            }
+                        }
+                    }
+                }
                 installedCommands = readKnownCommands()
                 installedImages = readKnownImages()
             }
@@ -115,6 +130,17 @@ class ContainerRegistry {
         } else {
             println "The site configuration specifies container images to pull, but the Container Service plugin for XNAT doesn't seem to be installed. Container launches will not succeed correctly."
         }
+    }
+
+    // problematic := images that have at least one command that isn't recognized
+    private static boolean isProblematic(Image image, List<Map> installedCommands) {
+        image.commands.any { command ->
+            !commandRecognized(image, installedCommands, command)
+        }
+    }
+
+    private static boolean commandRecognized(Image image, List<Map> installedCommands, Command command) {
+        installedCommands.any { it.image == image.toString() && it.name == command.name }
     }
 
     private static List<Map> readKnownCommands() {

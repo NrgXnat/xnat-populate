@@ -15,6 +15,7 @@ import org.nrg.populate.xnat_objects.XnatPlugin
 import org.nrg.populate.xnat_objects.extensions.ResourcePathExtension
 import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
 import org.nrg.populate.xnat_objects.extensions.XPopScanSetupExtension
+import org.nrg.populate.xnat_objects.extensions.experiments.DefaultSessionExtension
 import org.nrg.populate.xnat_objects.extensions.experiments.SecondarySubjectSessionExtension
 import org.nrg.populate.xnat_objects.extensions.experiments.export.DefaultSessionAssessorExportExtension
 import org.nrg.populate.xnat_objects.extensions.experiments.export.DefaultSessionExportExtension
@@ -172,7 +173,11 @@ class XnatDriver {
                 subject.experiments.findAll { experiment ->
                     experiment instanceof ImagingSession
                 }.each { session ->
-                    (session as ImagingSession).scans.each { scan ->
+                    final ImagingSession sessionObject = session as ImagingSession
+                    if (sessionObject.extension instanceof DefaultSessionExtension) {
+                        (sessionObject.extension as DefaultSessionExtension).launchContainers(project)
+                    }
+                    sessionObject.scans.each { scan ->
                         if (scan.extension instanceof XPopScanSetupExtension) {
                             (scan.extension as XPopScanSetupExtension).launchContainers(project, session as ImagingSession)
                         }

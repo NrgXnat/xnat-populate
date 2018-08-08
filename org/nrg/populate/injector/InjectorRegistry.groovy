@@ -5,6 +5,7 @@ import org.nrg.populate.injector.injectors.XPopDefaultUsersSuppressor
 import org.nrg.populate.injector.injectors.XnatSimpleSessionInjector
 import org.nrg.populate.injector.injectors.XnatTemplatizedScanContainerInjector
 import org.nrg.populate.injector.injectors.XnatTemplatizedScanInjector
+import org.nrg.populate.injector.injectors.XnatTemplatizedSessionContainerInjector
 
 class InjectorRegistry {
 
@@ -20,6 +21,7 @@ class InjectorRegistry {
         readKey(injectors, XPopAboutResourceSuppressor)
         readKey(injectors, XPopDefaultUsersSuppressor)
         readKey(injectors, XnatSimpleSessionInjector)
+        readKey(injectors, XnatTemplatizedSessionContainerInjector)
         readKey(injectors, XnatTemplatizedScanInjector)
         readKey(injectors, XnatTemplatizedScanContainerInjector)
         injectors

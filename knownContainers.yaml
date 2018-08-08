@@ -7,3 +7,12 @@
         wrappers :
             - name : dcm2niix-scan
               uniqueAlias : dcm2niix
+- user : poldracklab
+  name : mriqc
+  version : 0.10.0
+  type : docker
+  commands :
+      - name : bids-mriqc
+        wrappers :
+            - name : bids-mriqc-session
+              uniqueAlias : bids-mriqc-session

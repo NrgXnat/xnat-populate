@@ -21,7 +21,7 @@ class XPopScanSetupExtension extends Extension<Scan> {
         containers.each { uniqueAlias, containerParams ->
             final Wrapper wrapper = ContainerRegistry.knownWrappers().find { it.uniqueAlias == uniqueAlias }
             if (wrapper == null) {
-                println "Cannot run container wrapper identified as '${uniqueAlias}' because it was not set up in site configuration."
+                println "Cannot run container wrapper identified as '${uniqueAlias}' because it was not defined properly."
             } else {
                 containerParams.each { key, val ->
                     containerParams[key] = val.replace('$sessionId', session.getAccessionNumber()).replace('$scanLabel', parentObject.id)

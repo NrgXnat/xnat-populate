@@ -1,9 +1,12 @@
 package org.nrg.populate.xnat_objects.extensions.experiments
 
+import com.jayway.restassured.http.ContentType
 import org.nrg.populate.util.Globals
+import org.nrg.populate.xnat_objects.ContainerRegistry
 import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
 import org.nrg.xnat.pogo.Project
 import org.nrg.xnat.pogo.Subject
+import org.nrg.xnat.pogo.containers.Wrapper
 import org.nrg.xnat.pogo.experiments.ImagingSession
 import org.nrg.xnat.pogo.experiments.SubjectAssessor
 import org.nrg.xnat.pogo.extensions.subject_assessor.SessionImportExtension
@@ -12,6 +15,7 @@ class DefaultSessionExtension extends SessionImportExtension {
 
     String src
     Map<String, Map> pipelines = [:]
+    Map<String, Map<String, String>> containers = [:]
 
     DefaultSessionExtension(ImagingSession session) {
         super(Globals.xnatClient, session, null)
@@ -42,6 +46,21 @@ class DefaultSessionExtension extends SessionImportExtension {
 
             xnatInterface.queryBase().queryParams(pipelineParams).post(xnatInterface.formatRestUrl("/projects/${project}/pipelines/${pipeline}/experiments/${parentObject}")).then().assertThat().statusCode(200)
             println "Successfully launched pipeline ${pipeline} for session '${parentObject}'."
+        }
+    }
+
+    void launchContainers(Project project) {
+        containers.each { uniqueAlias, containerParams ->
+            final Wrapper wrapper = ContainerRegistry.knownWrappers().find { it.uniqueAlias == uniqueAlias }
+            if (wrapper == null) {
+                println "Cannot run container wrapper identified as '${uniqueAlias}' because it was not defined properly."
+            } else {
+                containerParams.each { key, val ->
+                    containerParams[key] = val.replace('$sessionId', (parentObject as ImagingSession).getAccessionNumber())
+                }
+                Globals.xnatClient.queryBase().contentType(ContentType.JSON).body(containerParams).post(Globals.xnatClient.formatXapiUrl("/projects/${project}/wrappers/${wrapper.id}/launch")).then().assertThat().statusCode(200)
+                println "Successfully launched container with wrapper ${uniqueAlias} on session ${parentObject}."
+            }
         }
     }
 

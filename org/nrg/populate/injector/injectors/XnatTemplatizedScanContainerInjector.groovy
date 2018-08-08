@@ -24,13 +24,14 @@ class XnatTemplatizedScanContainerInjector implements XnatScanInjector {
 
     @Override
     String injectorKey() {
-        'container_inject'
+        'scan_container_inject'
     }
 
     @SuppressWarnings("GroovyAssignabilityCheck")
     @Override
     void injectData(Project project, Subject subject, ImagingSession session, Scan scan) {
-        new XPopScanSetupExtension(scan).setContainers(mapper.readValue(archetypalContainer, CustomDeserializer.NESTED_STRING_MAP))
+        final XPopScanSetupExtension extension = scan.extension ?: new XPopScanSetupExtension(scan)
+        extension.setContainers(mapper.readValue(archetypalContainer, CustomDeserializer.NESTED_STRING_MAP))
     }
 
 }
