@@ -127,8 +127,6 @@ class ContainerRegistry {
                     }
                 }
             }
-        } else {
-            println "The site configuration specifies container images to pull, but the Container Service plugin for XNAT doesn't seem to be installed. Container launches will not succeed correctly."
         }
     }
 
