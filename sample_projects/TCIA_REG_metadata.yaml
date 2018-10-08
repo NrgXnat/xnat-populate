@@ -1,0 +1,13 @@
+id : TCIA_REG
+runningTitle : 'Deformable Registration'
+title : 'Deformable Spatial Registration Data'
+description : 'This data all comes from the Head-Neck-PET-CT collection in TCIA (https://doi.org/10.7937/K9/TCIA.2017.8oje5q00)'
+src : empty
+tciaSpec :
+    collections : [Head-Neck-PET-CT]
+    filters :
+        - type : studiesWithModality
+          modalities : [REG]
+        - type : patientID
+          allowedPatients : [HN-CHUM-00\d]
+          regex : true
