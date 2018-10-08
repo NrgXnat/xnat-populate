@@ -17,7 +17,7 @@ class XPopReconstructionSetupExtension extends ReconstructionQueryPutExtension {
     @Override
     void create(Project project, Subject subject, ImagingSession session) {
         super.create(project, subject, session)
-        println "Reconstruction '${parentObject.label}' successfully created."
+        println("Reconstruction '${parentObject.label}' successfully created.")
     }
 
 }

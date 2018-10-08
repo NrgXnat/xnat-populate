@@ -50,9 +50,9 @@ class Pipeline {
     private void setup(String successMessage, String failureMessage) {
         final Response response = Globals.xnatClient.requestWithCsrfToken().queryParams(SerializationUtils.serializeToMap(pipelineProperties)).contentType(ContentType.URLENC).post(Globals.xnatClient.formatXnatUrl('/app/action/ManagePipeline'))
         if (response.statusCode == 200) {
-            println successMessage
+            println(successMessage)
         } else {
-            println "${failureMessage}, status code ${response.statusCode}."
+            println("${failureMessage}, status code ${response.statusCode}.")
         }
     }
 

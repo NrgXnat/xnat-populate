@@ -21,13 +21,13 @@ class XPopScanSetupExtension extends Extension<Scan> {
         containers.each { uniqueAlias, containerParams ->
             final Wrapper wrapper = ContainerRegistry.knownWrappers().find { it.uniqueAlias == uniqueAlias }
             if (wrapper == null) {
-                println "Cannot run container wrapper identified as '${uniqueAlias}' because it was not defined properly."
+                println("Cannot run container wrapper identified as '${uniqueAlias}' because it was not defined properly.")
             } else {
                 containerParams.each { key, val ->
                     containerParams[key] = val.replace('$sessionId', session.getAccessionNumber()).replace('$scanLabel', parentObject.id)
                 }
                 Globals.xnatClient.queryBase().contentType(ContentType.JSON).body(containerParams).post(Globals.xnatClient.formatXapiUrl("/projects/${project}/wrappers/${wrapper.id}/launch")).then().assertThat().statusCode(200)
-                println "Successfully launched container with wrapper ${uniqueAlias} on scan ${parentObject.id} for session ${session}."
+                println("Successfully launched container with wrapper ${uniqueAlias} on scan ${parentObject.id} for session ${session}.")
             }
         }
     }

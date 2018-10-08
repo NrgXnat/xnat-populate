@@ -18,7 +18,7 @@ class DefaultSessionAssessorExtension extends SessionAssessorXMLExtension {
     void create(Project project, Subject subject, ImagingSession session) {
         setAssessorXML(new File("${(project.extension as XPopProjectSetupExtension).dataPath}/${parentObject}.xml"))
         super.create(project, subject, session)
-        println "Successfully uploaded session assessor: ${parentObject}"
+        println("Successfully uploaded session assessor: ${parentObject}")
     }
 
 }

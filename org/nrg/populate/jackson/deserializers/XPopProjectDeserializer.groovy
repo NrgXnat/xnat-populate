@@ -166,7 +166,7 @@ class XPopProjectDeserializer extends ProjectDeserializer {
                         project.enableScanParallelization()
                         break
                     default:
-                        println "Unknown parallelization option: ${it}"
+                        println("Unknown parallelization option: ${it}")
                 }
             }
         }

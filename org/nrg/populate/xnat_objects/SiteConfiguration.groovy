@@ -46,7 +46,7 @@ class SiteConfiguration {
     private void postConfig() {
         if (!siteConfig.isEmpty()) {
             xnatClient.queryBase().contentType(ContentType.JSON).body(siteConfig).post(xnatClient.formatXapiUrl('siteConfig')).then().assertThat().statusCode(200)
-            println("Properties were successfully posted to /xapi/siteConfig")
+            println('Properties were successfully posted to /xapi/siteConfig')
         }
     }
 
@@ -73,7 +73,7 @@ class SiteConfiguration {
 
                 xnatClient.requestWithCsrfToken().contentType(ContentType.URLENC).formParams(YamlUtils.deserializeString(dataTypeYaml, Map)).post(xnatClient.formatXnatUrl('app/action/ElementSecurityWizard')).
                         then().assertThat().statusCode(200)
-                println "Successfully set up data type: ${dataType.xsiType}..."
+                println("Successfully set up data type: ${dataType.xsiType}...")
             }
         }
     }
@@ -85,7 +85,7 @@ class SiteConfiguration {
 
                 xnatClient.queryBase().contentType(ContentType.XML).body(searchXML).put(xnatClient.formatRestUrl("search/saved/${search}")).then().assertThat().statusCode(200)
 
-                println "Successfully added stored search: ${search}..."
+                println("Successfully added stored search: ${search}...")
             }
         }
     }

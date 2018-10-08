@@ -67,10 +67,10 @@ class ContainerRegistry {
             problemImages.each { image ->
                 final String imageTag = image.toString()
                 if (imageTag in installedImages) {
-                    println "At least one required command was missing from image ${imageTag}. Attempting to regenerate commands from image directly..."
+                    println("At least one required command was missing from image ${imageTag}. Attempting to regenerate commands from image directly...")
                     xnatClient.queryBase().queryParam('image', imageTag).post(xnatClient.formatXapiUrl('/docker/images/save')).then().assertThat().statusCode(200)
                 } else {
-                    println "Installing required container image ${imageTag}..."
+                    println("Installing required container image ${imageTag}...")
                     xnatClient.queryBase().queryParam('save-commands', true).queryParam('image', imageTag).post(xnatClient.formatXapiUrl('/docker/pull')).then().assertThat().statusCode(200)
                 }
             }
@@ -80,7 +80,7 @@ class ContainerRegistry {
                 installedImages = readKnownImages()
                 problemImages = requiredImages.findAll { isProblematic(it, installedCommands) }
                 if (!problemImages.isEmpty()) {
-                    println "Images ${problemImages} did not have commands defined on the images themselves, attempting to look up the commands locally..."
+                    println("Images ${problemImages} did not have commands defined on the images themselves, attempting to look up the commands locally...")
                     problemImages.each() { image ->
                         image.commands.each() { command ->
                             if (!commandRecognized(image, installedCommands, command)) {
@@ -105,7 +105,7 @@ class ContainerRegistry {
                     command.id(commandMap.get('id') as int)
                     command.wrappers.each { wrapper ->
                         wrapper.id(commandMap.get('xnat').find { it.name == wrapper.name }.get('id') as int)
-                        println "Found command wrapper ${wrapper.name} (unique alias '${wrapper.uniqueAlias}')."
+                        println("Found command wrapper ${wrapper.name} (unique alias '${wrapper.uniqueAlias}').")
                     }
                 }
             }
@@ -116,7 +116,7 @@ class ContainerRegistry {
                         final String requestedCommand = subscription.actionKey.split(':')[1]
                         final Wrapper wrapper = knownWrappers().find { it.uniqueAlias == requestedCommand }
                         if (wrapper == null) {
-                            println "I don't know of a command identified by ${requestedCommand}. The Event subscription for project ${project} that requested to use this command will be omitted."
+                            println("I don't know of a command identified by ${requestedCommand}. The Event subscription for project ${project} that requested to use this command will be omitted.")
                             return true
                         } else {
                             subscription.setActionKey("${Subscription.COMMAND_ACTION_PROVIDER}:${wrapper.id}")

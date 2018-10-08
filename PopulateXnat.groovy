@@ -67,13 +67,13 @@ Globals.delay = (params.w) ? params.w as int : 0
 final List<String> projects = []
 final File projectListFile = new File(data)
 if (projectListFile.exists()) {
-    println "Data file found: ${projectListFile}..."
+    println("Data file found: ${projectListFile}...")
     projects.addAll(projectListFile.readLines())
     projects.remove(null)
     projects.remove('')
     projects.remove(' ')
 } else {
-    println "Data file not found. Interpretting data input as uploading comma-separated list of projects: ${data}..."
+    println("Data file not found. Interpretting data input as uploading comma-separated list of projects: ${data}...")
     projects.addAll(data.split(','))
 }
 
@@ -105,7 +105,7 @@ if (exportMode) {
 String readUser(OptionAccessor params) {
     final String provided = (params.u) ?: null
     if (provided == null) {
-        println 'No username provided, falling back to default of "admin".'
+        println('No username provided, falling back to default of "admin".')
         'admin'
     } else {
         provided
@@ -115,7 +115,7 @@ String readUser(OptionAccessor params) {
 String readPassword(OptionAccessor params) {
     final String provided = (params.p) ?: null
     if (provided == null) {
-        println 'No password provided, falling back to default of "admin".'
+        println('No password provided, falling back to default of "admin".')
         'admin'
     } else {
         provided

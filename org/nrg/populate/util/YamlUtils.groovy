@@ -13,7 +13,7 @@ class YamlUtils {
             final String yamlPath = PathUtils.findYaml(project, dataManager)
             if (yamlPath != null) {
                 projectList << deserializeYaml(yamlPath, Project)
-                println "Parsed YAML for project ${project}."
+                println("Parsed YAML for project ${project}.")
             }
         }
         Globals.projects = projectList

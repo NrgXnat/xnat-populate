@@ -23,7 +23,7 @@ class Globals {
 
     static void sleep() {
         if (delay > 0) {
-            println "${delay} millisecond delay..."
+            println("${delay} millisecond delay...")
             sleep(delay)
         }
     }

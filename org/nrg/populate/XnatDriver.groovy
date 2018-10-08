@@ -55,7 +55,7 @@ class XnatDriver {
         projects = Globals.projects
         final Response response = restClient.queryBase().get(restClient.formatXapiUrl('/siteConfig/initialized'))
         if (response.statusCode == 200 && response.asString() == 'true') {
-            println "XNAT instance has been initialized previously"
+            println('XNAT instance has been initialized previously')
         } else {
             postInit()
         }
@@ -65,7 +65,7 @@ class XnatDriver {
         restClient.queryBase().contentType(ContentType.JSON).body(['initialized': true, 'siteUrl': StringUtils.stripEnd(restClient.formatXnatUrl(), '/')]).post(restClient.formatXapiUrl('siteConfig')).
             then().assertThat().statusCode(200)
 
-        println "XNAT site initialized..."
+        println('XNAT site initialized...')
     }
 
     void checkPlugins() {
@@ -82,10 +82,10 @@ class XnatDriver {
             projects.findAll { (it.extension as XPopProjectSetupExtension).hasPluginDependencies() }.each { project ->
                 final Set<String> projectRequirements = (project.extension as XPopProjectSetupExtension).pluginDependencies.toSet()
                 if (installedPlugins.containsAll(projectRequirements)) {
-                    println "XNAT plugin requirements for project ${project} are all satisfied..."
+                    println("XNAT plugin requirements for project ${project} are all satisfied...")
                 } else {
                     final Set<String> missingPlugins = projectRequirements - installedPlugins
-                    println "XNAT plugin requirements are not satisfied for project ${project}. This project will NOT be uploaded. Missing plugins: ${missingPlugins}."
+                    println("XNAT plugin requirements are not satisfied for project ${project}. This project will NOT be uploaded. Missing plugins: ${missingPlugins}.")
                     missing.addAll(missingPlugins)
                     unsupportedProjects << project
                 }
@@ -94,20 +94,20 @@ class XnatDriver {
             missing.each { plugin ->
                 final XnatPlugin xnatPlugin = PluginRegistry.lookupPlugin(plugin)
                 if (xnatPlugin == null) {
-                    println "Unfortunately, I'm not familiar with the ${plugin} plugin, so I can't tell you where you can find it."
+                    println("Unfortunately, I'm not familiar with the ${plugin} plugin, so I can't tell you where you can find it.")
                 } else {
                     if (xnatPlugin.mavenArtifactId != null && xnatPlugin.mavenGroupId) {
-                        println "You may be able to find the ${plugin} plugin on the XNAT maven server (${PluginRegistry.XNAT_MAVEN_SERVER}) under the group ${xnatPlugin.mavenGroupId} and artifact ID ${xnatPlugin.mavenArtifactId}."
+                        println("You may be able to find the ${plugin} plugin on the XNAT maven server (${PluginRegistry.XNAT_MAVEN_SERVER}) under the group ${xnatPlugin.mavenGroupId} and artifact ID ${xnatPlugin.mavenArtifactId}.")
                     }
                     if (xnatPlugin.sourceUrl != null) {
-                        println "You may be able to find the source for the ${plugin} plugin at: ${xnatPlugin.sourceUrl}."
+                        println("You may be able to find the source for the ${plugin} plugin at: ${xnatPlugin.sourceUrl}.")
                     }
                 }
             }
 
             projects.removeAll(unsupportedProjects)
         } else {
-            println 'None of the XNAT projects selected require XNAT plugins. Skipping plugin checks...'
+            println('None of the XNAT projects selected require XNAT plugins. Skipping plugin checks...')
         }
     }
 
@@ -122,7 +122,7 @@ class XnatDriver {
                     !projects.any { it.id == dependency }
                 }
                 if (missingDependency != null) {
-                    println "Project ${project} has an unfulfilled dependency on project ${missingDependency}, so it will be skipped from upload."
+                    println("Project ${project} has an unfulfilled dependency on project ${missingDependency}, so it will be skipped from upload.")
                     performNextIteration = true
                     projects.remove(project)
                     return true
@@ -132,16 +132,16 @@ class XnatDriver {
             }
         }
         hasDependencies.each { project ->
-            println "Project dependencies are all satisfied for project ${project}."
+            println("Project dependencies are all satisfied for project ${project}.")
         }
     }
 
     void fresh() {
-        println 'Deleting existing project data...'
+        println('Deleting existing project data...')
         final List<String> existingProjects = restClient.queryBase().queryParam('format', 'json').get(restClient.formatRestUrl('projects')).jsonPath().getList('ResultSet.Result.ID')
         projects.each { project ->
             if (project.id in existingProjects) {
-                println "Deleting data for project: ${project.id}..."
+                println("Deleting data for project: ${project.id}...")
                 restClient.deleteAllProjectData(project)
             }
         }
@@ -154,14 +154,14 @@ class XnatDriver {
                 project.id in projects.id
             }
             if (!preexistingProjects.isEmpty()) {
-                println "WARNING: some of the projects specified for uploading to XNAT already exist on the server. To populate data for projects that already exist, the -c flag should be used to delete the pre-existing data, since attempting to upload duplicate data will almost certainly cause a failure due to conflicts (HTTP 409). Affected projects: ${preexistingProjects.id}."
+                println("WARNING: some of the projects specified for uploading to XNAT already exist on the server. To populate data for projects that already exist, the -c flag should be used to delete the pre-existing data, since attempting to upload duplicate data will almost certainly cause a failure due to conflicts (HTTP 409). Affected projects: ${preexistingProjects.id}.")
             }
         }
         createUsers()
 
         projects.each { project -> // create each project first so sharing will go fine
             new ProjectQueryPutExtension(Globals.xnatClient, new Project(project.id)).create()
-            println "Project '${project}' successfully created"
+            println("Project '${project}' successfully created")
         }
 
         projects.each { project ->
@@ -214,13 +214,13 @@ class XnatDriver {
 
             //noinspection GroovyAssignabilityCheck
             allRequiredUsers.intersect(xnatUsers).each { user ->
-                println "XNAT user '${user}' already exists..."
+                println("XNAT user '${user}' already exists...")
             }
 
             usersToCreate.each { user ->
-                println "Creating XNAT user ${user}..."
+                println("Creating XNAT user ${user}...")
                 restClient.createUser(Users.constructDefault(user))
-                println "Successfully created XNAT user '${user}'."
+                println("Successfully created XNAT user '${user}'.")
             }
         }
         Users.users = Users.queryFromXnat()
@@ -257,7 +257,7 @@ class XnatDriver {
                 }
             }
 
-            println "Project ${id} processed from XNAT..."
+            println("Project ${id} processed from XNAT...")
             project
         }.each { project ->
             YamlUtils.writeToFile(new File("export/${project.id}_metadata.yaml"), project)

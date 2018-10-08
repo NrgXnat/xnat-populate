@@ -30,9 +30,9 @@ class DefaultSessionExtension extends SessionImportExtension {
         setSessionZip(new File(src ?: "${(project.extension as XPopProjectSetupExtension).dataPath}/${parentObject}.zip"))
         try {
             super.create(project, subject)
-            println "Imaging session '${parentObject}' successfully created"
+            println("Imaging session '${parentObject}' successfully created")
         } catch (Exception | Error e) {
-            println "WARNING: failed to upload session ${parentObject.label} due to: ${e}"
+            println("WARNING: failed to upload session ${parentObject.label} due to: ${e}")
         }
         Globals.sleep()
 
@@ -45,7 +45,7 @@ class DefaultSessionExtension extends SessionImportExtension {
             pipelineParams.putAll(params)
 
             xnatInterface.queryBase().queryParams(pipelineParams).post(xnatInterface.formatRestUrl("/projects/${project}/pipelines/${pipeline}/experiments/${parentObject}")).then().assertThat().statusCode(200)
-            println "Successfully launched pipeline ${pipeline} for session '${parentObject}'."
+            println("Successfully launched pipeline ${pipeline} for session '${parentObject}'.")
         }
     }
 
@@ -53,13 +53,13 @@ class DefaultSessionExtension extends SessionImportExtension {
         containers.each { uniqueAlias, containerParams ->
             final Wrapper wrapper = ContainerRegistry.knownWrappers().find { it.uniqueAlias == uniqueAlias }
             if (wrapper == null) {
-                println "Cannot run container wrapper identified as '${uniqueAlias}' because it was not defined properly."
+                println("Cannot run container wrapper identified as '${uniqueAlias}' because it was not defined properly.")
             } else {
                 containerParams.each { key, val ->
                     containerParams[key] = val.replace('$sessionId', (parentObject as ImagingSession).getAccessionNumber())
                 }
                 Globals.xnatClient.queryBase().contentType(ContentType.JSON).body(containerParams).post(Globals.xnatClient.formatXapiUrl("/projects/${project}/wrappers/${wrapper.id}/launch")).then().assertThat().statusCode(200)
-                println "Successfully launched container with wrapper ${uniqueAlias} on session ${parentObject}."
+                println("Successfully launched container with wrapper ${uniqueAlias} on session ${parentObject}.")
             }
         }
     }

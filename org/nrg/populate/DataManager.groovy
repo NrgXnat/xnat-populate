@@ -60,7 +60,7 @@ class DataManager {
             requiredData.each { project ->
                 final String projectId = project.getId()
                 (project.extension as XPopProjectSetupExtension).setDataPath(PathUtils.defaultPathForZip(projectId))
-                println "Downloading data for ${projectId}..."
+                println("Downloading data for ${projectId}...")
                 downloadFile(ftp, "/pub/data/xnat_populate/${projectId}.zip", new File(PathUtils.defaultPathForZip(projectId)))
             }
 

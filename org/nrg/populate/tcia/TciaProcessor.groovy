@@ -33,7 +33,7 @@ class TciaProcessor {
 
     void processProjects() {
         if (tciaProjects().size() > 0 && apiKey == null) {
-            println "Projects ${tciaProjects()} require TCIA API access for their data, but no API key was provided. These projects will be filtered out. Retry uploading these projects while passing a valid TCIA API key with the -t parameter."
+            println("Projects ${tciaProjects()} require TCIA API access for their data, but no API key was provided. These projects will be filtered out. Retry uploading these projects while passing a valid TCIA API key with the -t parameter.")
             Globals.projects.removeAll(tciaProjects())
             return
         }
@@ -61,7 +61,7 @@ class TciaProcessor {
             }
 
             studies.eachWithIndex { study, index ->
-                println "Querying TCIA for series list for study ${study.studyInstanceUID} (${index + 1}/${studies.size()})..."
+                println("Querying TCIA for series list for study ${study.studyInstanceUID} (${index + 1}/${studies.size()})...")
                 study.setSeries(
                         queryEndpoint('getSeries', ['format' : 'json', 'StudyInstanceUID' : study.studyInstanceUID]).then().assertThat().statusCode(200).and().extract().response().as(TciaSeries[].class) as List<TciaSeries>
                 )

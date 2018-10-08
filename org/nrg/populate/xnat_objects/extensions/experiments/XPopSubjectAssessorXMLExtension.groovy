@@ -17,7 +17,7 @@ class XPopSubjectAssessorXMLExtension extends SubjectAssessorXMLExtension {
     void create(Project project, Subject subject) {
         setAssessorXML(new File("${(project.extension as XPopProjectSetupExtension).dataPath}/${parentObject}.xml"))
         super.create(project, subject)
-        println "Successfully uploaded subject assessor: ${parentObject}"
+        println("Successfully uploaded subject assessor: ${parentObject}")
     }
 
 }

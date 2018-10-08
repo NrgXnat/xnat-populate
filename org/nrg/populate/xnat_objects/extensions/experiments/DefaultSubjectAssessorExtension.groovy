@@ -15,7 +15,7 @@ class DefaultSubjectAssessorExtension extends SubjectAssessorQueryPutExtension {
     @Override
     void create(Project project, Subject subject) {
         super.create(project, subject)
-        println "Successfully uploaded subject assessor: ${parentObject}"
+        println("Successfully uploaded subject assessor: ${parentObject}")
     }
 
 }

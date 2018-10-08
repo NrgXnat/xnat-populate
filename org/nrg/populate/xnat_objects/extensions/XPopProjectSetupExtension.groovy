@@ -95,7 +95,7 @@ class XPopProjectSetupExtension extends ProjectQueryPutExtension {
                     }
                 }
                 Globals.xnatClient.queryBase().put(Globals.xnatClient.formatXapiUrl("/projects/${parentObject.id}/commands/${command.id}/wrappers/${requiredWrapper.name}/enabled")).then().assertThat().statusCode(200)
-                println "Enabled command wrapper ${requiredWrapper.name} (unique alias '${uniqueAlias}') on project ${parentObject}..."
+                println("Enabled command wrapper ${requiredWrapper.name} (unique alias '${uniqueAlias}') on project ${parentObject}...")
             }
         }
     }

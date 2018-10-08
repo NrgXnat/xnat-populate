@@ -39,17 +39,17 @@ class PathUtils {
     static String findYaml(String project, DataManager dataManager) {
         for (String path in possibleYamlPaths(project)) {
             if (new File(path).exists()) {
-                println "Metadata YAML for ${project} found in: ${path}"
+                println("Metadata YAML for ${project} found in: ${path}")
                 return path
             } else {
-                println "Metadata YAML for ${project} not found in: ${path}..."
+                println("Metadata YAML for ${project} not found in: ${path}...")
             }
         }
         try {
             dataManager.downloadYaml(project)
             return defaultPathForYaml(project)
         } catch (Throwable ignored) {
-            println "WARNING: Metadata.yaml for ${project} not found."
+            println("WARNING: Metadata.yaml for ${project} not found.")
             return null
         }
     }
@@ -68,12 +68,12 @@ class PathUtils {
 
             if (dataFolder.exists() && dataFolder.isDirectory() && dataFolder.lastModified() < lastUpdatedApproximation) {
                 dataFolder.deleteDir()
-                println "Data folder is older than lastUpdated time specified for project ${projectId}. Folder will be deleted to force download of newest data."
+                println("Data folder is older than lastUpdated time specified for project ${projectId}. Folder will be deleted to force download of newest data.")
             }
 
             if (dataZip.exists() && dataZip.isFile() && dataZip.lastModified() < lastUpdatedApproximation) {
                 dataZip.delete()
-                println "Data zip is older than lastUpdated time specified for project ${projectId}. Zip will be deleted to force download of newest data."
+                println("Data zip is older than lastUpdated time specified for project ${projectId}. Zip will be deleted to force download of newest data.")
             }
         }
 
@@ -85,7 +85,7 @@ class PathUtils {
         if (src != null) {
             if (srcFile.exists() && srcFile.isDirectory()) {
                 extension.setDataPath(src)
-                println "Data folder for ${projectId} found in: ${src}"
+                println("Data folder for ${projectId} found in: ${src}")
                 return ActionRequired.NONE
             }
         }
@@ -93,7 +93,7 @@ class PathUtils {
         for (String path in possibleDataPaths(project.getId())) {
             if (new File(path).exists() && new File(path).isDirectory()) {
                 extension.setDataPath(path)
-                println "Data folder for ${projectId} found in: ${path}"
+                println("Data folder for ${projectId} found in: ${path}")
                 return ActionRequired.NONE
             }
         }
@@ -101,22 +101,22 @@ class PathUtils {
         if (src != null) {
             if (srcFile.exists() && srcFile.isFile()) {
                 extension.setDataPath(src)
-                println "Data zip for ${projectId} found in: ${src}"
+                println("Data zip for ${projectId} found in: ${src}")
                 return ActionRequired.UNZIP
             } else {
-                println "WARNING: project src specified, but project data could not be found at the path: ${src}"
+                println("WARNING: project src specified, but project data could not be found at the path: ${src}")
             }
         }
 
         for (String path in possibleZipPaths(projectId)) {
             if (new File(path).exists() && new File(path).isFile()) {
                 extension.setDataPath(path)
-                println "Data zip for ${projectId} found in: ${path}"
+                println("Data zip for ${projectId} found in: ${path}")
                 return ActionRequired.UNZIP
             }
         }
 
-        println "Data zip for ${projectId} not found. Download from FTP site will be attempted."
+        println("Data zip for ${projectId} not found. Download from FTP site will be attempted.")
         return ActionRequired.DOWNLOAD
     }
 
