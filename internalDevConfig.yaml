@@ -31,4 +31,8 @@ dataTypes :
         singularName : 'OT Session'
         code : 'OT'
         xsiType : 'xnat:otherDicomSessionData'
+    SR :
+        singularName : 'Structured Report'
+        code : 'SR'
+        xsiType : 'xnat:srSessionData'
 searches : [collegeSubjects, multipleMR, PETsBefore2010, unknownDateMRs]

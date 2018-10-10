@@ -1,0 +1,41 @@
+id : R9Q_BW
+runningTitle : R9Q Brainwaves
+title : R9Q Brainwaves
+keywords : R9Q Brain sleep ECG
+description : This collection contains data related to Dr. Brain's study on the effects of sleep on R9Q brainwaves, and how they interact with various other parts of the body.
+subjects :
+    R9Q_BW_x55 :
+        yob : 1958
+        gender : Male
+        handedness : right
+        sessions : [R9Q_BW_x55_XAECG, R9Q_BW_x55_3DXA]
+    R9Q_BW_p73 :
+        yob : 1991
+        gender : Male
+        handedness : left
+        sessions : [R9Q_BW_p73_SR]
+    R9Q_BW_a98 :
+        yob : 1988
+        sessions : [R9Q_BW_a98_US]
+    R9Q_BW_c93 :
+        yob : 2000
+        sessions : [R9Q_BW_c93_COIN_PHANTOM]
+    R9Q_BW_q05 :
+        gender : Female
+        handedness : right
+        sessions : [R9Q_BW_q05_MG]
+    R9Q_BW_x29 :
+        yob : 1900
+        gender : Female
+        sessions : [R9Q_BW_x29_CT]
+    R9Q_BW_b44 :
+        yob : 1901
+        gender : Female
+        sessions : [R9Q_BW_b44_MGCAD]
+    R9Q_BW_d13 :
+        sessions : [R9Q_BW_d13_ENPTCT]
+        
+pi :
+    title : Dr
+    firstname : Big
+    lastname : Brain
