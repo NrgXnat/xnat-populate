@@ -50,6 +50,8 @@ __OT_Arc_001__: Contains various “other modality” imaging data. Reason for i
 
 __PETCT_X9__: Contains various PET-CT imaging data. Reason for inclusion: data quality, modality diversity (PET, CT), moderately large number of files.
 
+__Q0L_BW__: Contains various DICOM studies with a wide variety of rare SOP classes. Reason for inclusion: SOP class diversity (many rare SOP classes), modality diversity (ES, HC, HD, IO, RF, SM, XC).
+
 __QC_Review__: Contains some DICOM sessions with attached Manual QCs. Reason for inclusion: session assessors (Manual QC).
 
 __QIN_Breast_DCE-MRI__:  Contains some DICOM studies from the QIN Breast DCE-MRI collection in TCIA. Reason for inclusion: modality diversity (KO).

@@ -34,6 +34,9 @@ class DefaultSessionExtension extends SessionImportExtension {
         } catch (Exception | Error e) {
             println("WARNING: failed to upload session ${parentObject.label} due to: ${e}")
         }
+        if (parentObject.notes != null) {
+            xnatInterface.queryBase().queryParam('note', parentObject.notes).put(xnatInterface.formatRestUrl("/projects/${project.id}/subjects/${subject.label}/experiments/${parentObject.label}")).then().assertThat().statusCode(200)
+        }
         Globals.sleep()
 
         if (!pipelines.isEmpty()) {

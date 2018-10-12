@@ -11,6 +11,7 @@ abstract class XPopExperimentDeserializer extends CustomDeserializer<Experiment>
 
     protected void setCommonFields(JsonNode experimentNode, Experiment experiment, ObjectCodec codec, Class<? extends Resource> resourceClass) {
         setStringIfNonnull(experimentNode, 'label', experiment.&setLabel)
+        setStringIfNonnull(experimentNode, 'notes', experiment.&setNotes)
         if (fieldNonnull(experimentNode, 'xsiType')) {
             final DataType dataType = DataType.lookup(experimentNode.get('xsiType').asText())
             experiment.setDataType(dataType)

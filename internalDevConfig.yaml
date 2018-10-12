@@ -6,7 +6,7 @@ pipelines :
     DicomToNifti :
         path : "/data/xnat/pipeline/catalog/mricron/DicomToNifti.xml"
 dataTypes :
-    sessions : [DX, MG, NM, OPT, US, XA, ECG]
+    sessions : [DX, ECG, MG, NM, OPT, US, XA]
     YGTSS :
         singularName : 'Yale Global Tic Severity Scale Assessment'
         code : 'YGTSS'

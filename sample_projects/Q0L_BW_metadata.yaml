@@ -1,0 +1,101 @@
+id : Q0L_BW
+runningTitle : Q0L Brainwaves
+title : Q0L Brainwaves
+keywords : Q0L Brain sleep
+description : This collection contains data related to Dr. Brain's study on the effects of sleep on Q0L brainwaves, and how they interact with various other parts of the body.
+subjects :
+    Q0L_BW_b03 :
+        gender : Male
+        yob : 1960
+        sessions : [Q0L_BW_b03_MGWSC]
+    Q0L_BW_d03 :
+        complexSessions :
+            Q0L_BW_d03_SM :
+                src : smuggled
+    Q0L_BW_d13 :
+        gender : Female
+        sessions : [Q0L_BW_d13_ENSR]
+    Q0L_BW_e00 :
+        gender : Male
+        yob : 1950
+        complexSessions :
+            Q0L_BW_e00_ECG :
+                src : smuggled
+    Q0L_BW_e13 :
+        gender : Female
+        yob : 1961
+        sessions : [Q0L_BW_e13_MSBSC]
+    Q0L_BW_h88_VPI :
+        gender : Male
+        yob : 1970
+        complexSessions :
+            Q0L_BW_h88_VPI :
+                src : smuggled
+    Q0L_BW_i04 :
+        gender : Male
+        yob : 1961
+        complexSessions :
+            Q0L_BW_i04_IO :
+                src : smuggled
+    Q0L_BW_m30 :
+        gender : Female
+        yob : 1958
+        sessions : [Q0L_BW_m30_MTCSC]
+    Q0L_BW_n59 :
+        gender : Female
+        yob : 1979
+        sessions : [Q0L_BW_n59_CTPTPR]
+    Q0L_BW_o45 :
+        gender : Male
+        yob : 1950
+        complexSessions :
+            Q0L_BW_o45_VLPI :
+                src : smuggled
+    Q0L_BW_q00 :
+        gender : Male
+        yob : 1959
+        sessions : [Q0L_BW_q00_MGBSC]
+    Q0L_BW_r43 :
+        gender : Male
+        yob : 1961
+        complexSessions :
+            Q0L_BW_r43_RF :
+                src : smuggled
+    Q0L_BW_s18 :
+        complexSessions :
+            Q0L_BW_s18_SSS :
+                src : smuggled
+    Q0L_BW_s31 :
+        complexSessions :
+            Q0L_BW_s31_SPHC :
+                src : smuggled
+    Q0L_BW_u44 :
+        gender : Male
+        yob : 1978
+        sessions : [Q0L_BW_u44_US]
+    Q0L_BW_v10 :
+        gender : Male
+        yob : 1930
+        complexSessions :
+            Q0L_BW_v10_ES :
+                src : smuggled
+                notes : 'These DICOM files can be opened in VLC without conversion.'
+    Q0L_BW_v68 :
+        gender : Female
+        yob : 1955
+        sessions : [Q0L_BW_v68_NMMTCSC]
+    Q0L_BW_w43 :
+        gender : Male
+        yob : 1944
+        complexSessions :
+            Q0L_BW_w43_HW :
+                src : smuggled
+    Q0L_BW_z64 :
+        gender : Male
+        yob : 1978
+        sessions : [Q0L_BW_z64_BTSR]    
+    
+pi :
+    title : Dr
+    firstname : Big
+    lastname : Brain
