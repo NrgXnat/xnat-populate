@@ -62,16 +62,16 @@ class PathUtils {
         final LocalDate lastUpdated = extension.lastUpdated
 
         if (lastUpdated != null) {
-            final long lastUpdatedApproximation = lastUpdated.plusDays(1).atStartOfDay().atZone(ZoneId.systemDefault()).toInstant().toEpochMilli() // skip to the beginning of next day for the earliest valid data time to handle the case where the data was downloaded some time during the update day
+            final long thresholdTime = lastUpdated.minusDays(1).atStartOfDay().atZone(ZoneId.systemDefault()).toInstant().toEpochMilli() // rewind to the beginning of the day preceding the update day to estimate the earliest valid data time. This gives plenty of leeway to handle the case where the data was downloaded some time during the update day and/or timezone traps.
             final File dataFolder = new File(defaultPathForData(projectId))
             final File dataZip = new File(defaultPathForZip(projectId))
 
-            if (dataFolder.exists() && dataFolder.isDirectory() && dataFolder.lastModified() < lastUpdatedApproximation) {
+            if (dataFolder.exists() && dataFolder.isDirectory() && dataFolder.lastModified() < thresholdTime) {
                 dataFolder.deleteDir()
                 println("Data folder is older than lastUpdated time specified for project ${projectId}. Folder will be deleted to force download of newest data.")
             }
 
-            if (dataZip.exists() && dataZip.isFile() && dataZip.lastModified() < lastUpdatedApproximation) {
+            if (dataZip.exists() && dataZip.isFile() && dataZip.lastModified() < thresholdTime) {
                 dataZip.delete()
                 println("Data zip is older than lastUpdated time specified for project ${projectId}. Zip will be deleted to force download of newest data.")
             }

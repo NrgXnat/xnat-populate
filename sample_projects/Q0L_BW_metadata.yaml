@@ -8,6 +8,9 @@ subjects :
         gender : Male
         yob : 1960
         sessions : [Q0L_BW_b03_MGWSC]
+    Q0L_BW_c12 :
+        yob : 1988
+        sessions : [Q0L_BW_c12_CF]
     Q0L_BW_d03 :
         complexSessions :
             Q0L_BW_d03_SM :
@@ -51,6 +54,8 @@ subjects :
         complexSessions :
             Q0L_BW_o45_VLPI :
                 src : smuggled
+    Q0L_BW_p33 :
+        sessions : [Q0L_BW_p33_PM]
     Q0L_BW_q00 :
         gender : Male
         yob : 1959
@@ -69,6 +74,8 @@ subjects :
         complexSessions :
             Q0L_BW_s31_SPHC :
                 src : smuggled
+    Q0L_BW_t35_TS :
+        sessions : [Q0L_BW_t35_TS]
     Q0L_BW_u44 :
         gender : Male
         yob : 1978
@@ -99,3 +106,4 @@ pi :
     title : Dr
     firstname : Big
     lastname : Brain
+lastUpdated : 2018-10-16
