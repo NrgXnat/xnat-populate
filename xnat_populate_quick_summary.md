@@ -58,7 +58,7 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 | ECAT7 data (non-DICOM)                                                      | ecat_Arc                                                                          |
 
 
-| I'm looking for some data with the SOP Class UID...                         | SOP Class                                                                         | Find it in session (formatted as project/session)...                |
+| I'm looking for some data with the SOP Class UID...                         | SOP Class Name                                                                    | Find it in session (formatted as project/session)...                |
 |-----------------------------------------------------------------------------|-----------------------------------------------------------------------------------|---------------------------------------------------------------------|
 | 1.2.840.10008.5.1.1.27                                                      | Stored Print Storage SOP Class (Retired)                                          | Q0L_BW/Q0L_BW_s31_SPHC                                              |
 | 1.2.840.10008.5.1.1.29                                                      | Hardcopy Grayscale Image Storage SOP Class (Retired)                              | Q0L_BW/Q0L_BW_s31_SPHC                                              |
@@ -75,6 +75,7 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 | 1.2.840.10008.5.1.4.1.1.4                                                   | MR Image Storage                                                                  | BMN_Pilot/UCSF-BR-01_v00                                            |
 | 1.2.840.10008.5.1.4.1.1.4.1                                                 | Enhanced MR Image Storage                                                         | Fruit_Struct/Dragon_Fruit_MR1                                       |
 | 1.2.840.10008.5.1.4.1.1.4.2                                                 | MR Spectroscopy Storage                                                           | Rad_Review/7-OV-44B-Z_M_00001                                       |
+| 1.2.840.10008.5.1.4.1.1.4.4                                                 | Legacy Converted Enhanced MR Image Storage                                        | R9Q_BW/R9Q_BW_l36_LCEMR                                             |
 | 1.2.840.10008.5.1.4.1.1.6                                                   | Ultrasound Image Storage (Retired)                                                | TS_Set/1_2_840_10008_1_2_1                                          |
 | 1.2.840.10008.5.1.4.1.1.6.1                                                 | Ultrasound Image Storage                                                          | ALI_US_X8W/SIDJDD_US2                                               |
 | 1.2.840.10008.5.1.4.1.1.6.2                                                 | Enhanced US Volume Storage                                                        | R9Q_BW/R9Q_BW_a98_US                                                |

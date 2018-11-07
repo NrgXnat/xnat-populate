@@ -34,8 +34,12 @@ subjects :
         sessions : [R9Q_BW_b44_MGCAD]
     R9Q_BW_d13 :
         sessions : [R9Q_BW_d13_ENPTCT]
+    R9Q_BW_l36 :
+        yob : 1995
+        sessions : [R9Q_BW_l36_LCEMR]
         
 pi :
     title : Dr
     firstname : Big
     lastname : Brain
+lastUpdated : 2018-11-06
