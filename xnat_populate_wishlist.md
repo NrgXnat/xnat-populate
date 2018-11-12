@@ -62,7 +62,6 @@ The [Quick Summary](xnat_populate_quick_summary.md) document contains a list of 
 | 1.2.840.10008.5.1.4.1.1.88.72                             | Simplified Adult Echo SR Storage                                                 |
 | 1.2.840.10008.5.1.4.1.1.88.73                             | Patient Radiation Dose SR Storage                                                |
 | 1.2.840.10008.5.1.4.1.1.90.1                              | Content Assessment Results Storage                                               |
-| 1.2.840.10008.5.1.4.1.1.104.2                             | Encapsulated CDA Storage                                                         |
 | 1.2.840.10008.5.1.4.1.1.130                               | Enhanced PET Image Storage                                                       |
 | 1.2.840.10008.5.1.4.1.1.131                               | Basic Structured Display Storage                                                 |
 | 1.2.840.10008.5.1.4.1.1.200.2                             | CT Performed Procedure Protocol Storage                                          |

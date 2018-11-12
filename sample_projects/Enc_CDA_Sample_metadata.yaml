@@ -1,0 +1,14 @@
+id : Enc_CDA_Sample
+runningTitle : Encapsulated CDA Samples
+title : Encapsulated HL7 CDA Document Samples
+keywords : CDA Encapsulated Embedded HL7
+description : This project contains examples of various HL7 CDA documents that have been encapsulated into DICOM objects. The process was done with dcm4che-tool-pdf2dcm. Inserted into DICOM header (0008,4000) for each DICOM SOP instance can be found the URL for the source of the original CDA document.
+subjects :
+    Everyman_Adam :
+        gender : Male
+        dob : 1954-11-25
+        sessions : [Everyman_Adam_Diagnostic_Imaging_Report]
+    Jones_Isabella :
+        gender : Female
+        dob : 1930-05-01
+        sessions : [Jones_Isabella_Discharge_Summary, Jones_Isabella_History_and_Physical]
