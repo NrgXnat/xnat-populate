@@ -9,6 +9,7 @@ Cat_Imaging
 chestQ3
 CV_Demo
 ecat_Arc
+Enc_CDA_Sample
 Fruit_Struct
 GBM_Recon
 FS_Prot_IRBM1
@@ -29,6 +30,7 @@ R9Q_BW
 Rad_Review
 ResourceDemo
 SEG_DEMO
+SlicerRtData
 SPEC_OP_OPT
 SPP
 SPP_MTXV_T

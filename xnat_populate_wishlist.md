@@ -25,8 +25,6 @@ The [Quick Summary](xnat_populate_quick_summary.md) document contains a list of 
 | 1.2.840.10008.5.1.4.1.1.13.1.5                            | Breast Projection X-Ray Image Storage - For Processing                           |
 | 1.2.840.10008.5.1.4.1.1.14.1                              | Intravascular Optical Coherence Tomography Image Storage - For Presentation      |
 | 1.2.840.10008.5.1.4.1.1.14.2                              | Intravascular Optical Coherence Tomography Image Storage - For Processing        |
-| 1.2.840.10008.5.1.4.1.1.66.1                              | Spatial Registration Storage                                                     |
-| 1.2.840.10008.5.1.4.1.1.66.2                              | Spatial Fiducials Storage                                                        |
 | 1.2.840.10008.5.1.4.1.1.68.1                              | Surface Scan Mesh Storage                                                        |
 | 1.2.840.10008.5.1.4.1.1.68.2                              | Surface Scan Point Cloud Storage                                                 |
 | 1.2.840.10008.5.1.4.1.1.77.1.1                            | VL Endoscopic Image Storage                                                      |
@@ -67,8 +65,5 @@ The [Quick Summary](xnat_populate_quick_summary.md) document contains a list of 
 | 1.2.840.10008.5.1.4.1.1.200.2                             | CT Performed Procedure Protocol Storage                                          |
 | 1.2.840.10008.5.1.4.1.1.481.4                             | RT Beams Treatment Record Storage                                                |
 | 1.2.840.10008.5.1.4.1.1.481.6                             | RT Brachy Treatment Record Storage                                               |
-| 1.2.840.10008.5.1.4.1.1.481.7                             | RT Treatment Summary Record Storage                                              |
-| 1.2.840.10008.5.1.4.1.1.481.8                             | RT Ion Plan Storage                                                              |
-| 1.2.840.10008.5.1.4.1.1.481.9                             | RT Ion Beams Treatment Record Storage                                            |
 | 1.2.840.10008.5.1.4.34.7                                  | RT Beams Delivery Instruction Storage                                            |
 | 1.2.840.10008.5.1.4.34.10                                 | RT Brachy Application Setup Delivery Instruction Storage                         |

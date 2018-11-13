@@ -20,6 +20,8 @@ __chestQ3__: Contains chest imaging data with CT, CR, and DX modalities. Reason 
 
 __CV_Demo__: Contains imaging data with custom variables at the subject and MR session levels. Reason for inclusion: custom variables.
 
+__Enc_CDA_Sample__: Contains HL7 CDA documents encapsulated into DICOM objects. Reason for inclusion: SOP class diversity.
+
 __ecat_Arc__: Contains ECAT7 PET imaging data (converted from DICOM). Reason for inclusion: data diversity (ECAT).
 
 __EventDemo__: Uses XNAT's Event Service and Container Service features to set up dcm2niix to run in a container for all scans with CT modality that are archived. Requires Container Service Plugin. Reason for inclusion: event services.
@@ -71,6 +73,8 @@ __SEG_DEMO__: Contains segmentation (SEG) modality data to demonstrate XNAT’s 
 * 4482356 is a CT scan with a large number (100+!) of SEG scans.
 
 Reason for inclusion: modality diversity (SEG), SEG demo.
+
+__SlicerRtData__: Contains some of the SlicerRtData testing data. Reason for inclusion: modality diversity (FID, RTIMAGE, RTRECORD), SOP class diversity.
 
 __SPEC_OP_OPT__: Contains Spectralis test data. Reason for inclusion: modality diversity (OP, OPT).
 

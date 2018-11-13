@@ -1,0 +1,10 @@
+id : SlicerRtData
+runningTitle : SlicerRtData
+title : Test Data from SlicerRt Project
+keywords : RT RTION
+description : This project contains the DICOM data from https://github.com/SlicerRt/SlicerRtData/tree/master/HIT-H1-head to include some examples of rare SOP class instances.
+subjects :
+    H00032 :
+        gender : Female
+        dob : 1998-04-09
+        sessions : [H00032-ID20100222_CTRT, H00032-ID20100222_MR, H00032-ID20100222_OT-SR, H00032-ID20100222_SR, H00032-ID20100222_SR_2]

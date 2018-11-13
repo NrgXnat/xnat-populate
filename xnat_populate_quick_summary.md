@@ -9,6 +9,7 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 | DX                                                                          | chestQ3                                                                           |
 | ECG                                                                         | R9Q_BW                                                                            |
 | ES                                                                          | Q0L_BW                                                                            |
+| FID                                                                         | SlicerRtData                                                                      |
 | HC                                                                          | Q0L_BW                                                                            |
 | HD                                                                          | Q0L_BW                                                                            |
 | IO                                                                          | Q0L_BW                                                                            |
@@ -21,8 +22,10 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 | PT (PET)                                                                    | IHE_MESA_test, PETCT_X9, SEG_DEMO                                                 |
 | REG                                                                         | TCIA_REG (TCIA API key required)                                                  |
 | RF                                                                          | Q0L_BW                                                                            |
+| RTDOSE                                                                      | SlicerRtData                                                                      |
 | RTIMAGE                                                                     | TCIA_RT (TCIA API key required), Text_Detect                                      |
 | RTPLAN                                                                      | TCIA_RT (TCIA API key required), Text_Detect                                      |
+| RTRECORD                                                                    | SlicerRtData                                                                      |
 | RTSTRUCT                                                                    | TCIA_RT (TCIA API key required), Text_Detect                                      |
 | RWV                                                                         | QIN-HEADNECK (TCIA API key required)                                              |
 | SEG                                                                         | BMN_Pilot, SEG_DEMO                                                               |
@@ -98,6 +101,8 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 | 1.2.840.10008.5.1.4.1.1.20                                                  | Nuclear Medicine Image Storage                                                    | Card_001/NM_Card_NM1                                                |
 | 1.2.840.10008.5.1.4.1.1.30                                                  | Parametric Map Storage                                                            | Q0L_BW/Q0L_BW_p33_PM                                                |
 | 1.2.840.10008.5.1.4.1.1.66                                                  | Raw Data Storage                                                                  | Fruit_Struct/Dragon_Fruit_MR1                                       |
+| 1.2.840.10008.5.1.4.1.1.66.1                                                | Spatial Registration Storage                                                      | SlicerRtData/H00032-ID20100222_CTRT                                 |
+| 1.2.840.10008.5.1.4.1.1.66.2                                                | Spatial Fiducials Storage                                                         | SlicerRtData/H00032-ID20100222_CTRT                                 |
 | 1.2.840.10008.5.1.4.1.1.66.3                                                | Deformable Spatial Registration Storage                                           | TCIA_REG/HN-CHUM-002_43knhuz1smrklompp68ff5tz1                      |
 | 1.2.840.10008.5.1.4.1.1.66.4                                                | Segmentation Storage                                                              | SEG_DEMO/QIN-HEADNECK-01-0028                                       |
 | 1.2.840.10008.5.1.4.1.1.66.5                                                | Surface Segmentation Storage                                                      | Q0L_BW/Q0L_BW_s18_SSS                                               |
@@ -123,6 +128,10 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 | 1.2.840.10008.5.1.4.1.1.481.2                                               | RT Dose Storage                                                                   | TCIA_RT/STS_014_1hhnsg68xn3mewbwdobqso8jd                           |
 | 1.2.840.10008.5.1.4.1.1.481.3                                               | RT Structure Set Storage                                                          | TCIA_RT/STS_014_1hhnsg68xn3mewbwdobqso8jd                           |
 | 1.2.840.10008.5.1.4.1.1.481.5                                               | RT Plan Storage                                                                   | TCIA_RT/STS_014_1hhnsg68xn3mewbwdobqso8jd                           |
+| 1.2.840.10008.5.1.4.1.1.481.7                                               | RT Treatment Summary Record Storage                                               | SlicerRtData/H00032-ID20100222_CTRT                                 |
+| 1.2.840.10008.5.1.4.1.1.481.8                                               | RT Ion Plan Storage                                                               | SlicerRtData/H00032-ID20100222_CTRT                                 |
+| 1.2.840.10008.5.1.4.1.1.481.9                                               | RT Ion Beams Treatment Record Storage                                             | SlicerRtData/H00032-ID20100222_CTRT                                 |
+| 1.3.12.2.1107.5.9.1                                                         | Siemens CSA Non-Image Storage (Private)                                           | SlicerRtData/H00032-ID20100222_CTRT                                 |
 | 1.3.46.670589.11.0.0.12.2                                                   | Philips MR Series Data Storage (Private)                                          | Knee_Pilot/Ingenia-436                                              |
 | 1.3.46.670589.11.0.0.12.4                                                   | Philips MR ExamCard Storage (Private)                                             | Knee_Pilot/Ingenia-436                                              |
 
