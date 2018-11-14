@@ -7,7 +7,6 @@ The [Quick Summary](xnat_populate_quick_summary.md) document contains a list of 
 | 1.2.840.10008.5.1.4.1.1.4.3                               | Enhanced MR Color Image Storage                                                  |
 | 1.2.840.10008.5.1.4.1.1.9.1.3                             | Ambulatory ECG Waveform Storage                                                  |
 | 1.2.840.10008.5.1.4.1.1.9.3.1                             | Cardiac Electrophysiology Waveform Storage                                       |
-| 1.2.840.10008.5.1.4.1.1.9.4.1                             | Basic Voice Audio Waveform Storage                                               |
 | 1.2.840.10008.5.1.4.1.1.9.4.2                             | General Audio Waveform Storage                                                   |
 | 1.2.840.10008.5.1.4.1.1.9.5.1                             | Arterial Pulse Waveform Storage                                                  |
 | 1.2.840.10008.5.1.4.1.1.9.6.1                             | Respiratory Waveform Storage                                                     |

@@ -4,6 +4,7 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 
 | I'm looking for DICOM data of a particular modality...                      | Find it in...                                                                     |
 |-----------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
+| AU                                                                          | R9Q_BW                                                                            |
 | CR                                                                          | chestQ3, IHE_MESA_test                                                            |
 | CT                                                                          | chestQ3, IHE_MESA_test, PETCT_x9, SEG_DEMO                                        |
 | DX                                                                          | chestQ3                                                                           |
@@ -90,6 +91,7 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 | 1.2.840.10008.5.1.4.1.1.9.1.1                                               | 12-lead ECG Waveform Storage                                                      | Q0L_BW/Q0L_BW_e00_ECG                                               |
 | 1.2.840.10008.5.1.4.1.1.9.1.2                                               | General ECG Waveform Storage                                                      | R9Q_BW/R9Q_BW_x55_XAECG                                             |
 | 1.2.840.10008.5.1.4.1.1.9.2.1                                               | Hemodynamic Waveform Storage                                                      | Q0L_BW/Q0L_BW_w43_HW                                                |
+| 1.2.840.10008.5.1.4.1.1.9.4.1                                               | Basic Voice Audio Waveform Storage                                                | R9Q_BW/R9Q_BW_a10_AU                                                |
 | 1.2.840.10008.5.1.4.1.1.11.1                                                | Grayscale Softcopy Presentation State Storage                                     | Knee_Pilot/Ingenia-436                                              |
 | 1.2.840.10008.5.1.4.1.1.11.4                                                | Blending Softcopy Presentation State Storage                                      | Q0L_BW/Q0L_BW_n59_CTPTPR                                            |
 | 1.2.840.10008.5.1.4.1.1.12.1                                                | X-Ray Angiographic Image Storage                                                  | Angio_XA/556342B                                                    |
