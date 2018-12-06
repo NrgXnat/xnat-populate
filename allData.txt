@@ -36,6 +36,7 @@ SPP
 SPP_MTXV_T
 SPP_NS
 SPP_QXZ-91_T
+Synthetic_SOP
 TCIA_REG
 TCIA_RT
 Text_Detect

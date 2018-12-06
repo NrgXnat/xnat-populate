@@ -1,0 +1,25 @@
+id : Synthetic_SOP
+runningTitle : Synthetic_SOP
+title : Synthetic Instances for Rare SOP Classes
+keywords : Rare
+description : "This collection contains two types of data: (1) relatively normal SOP instances from various sources, and (2) test data of various rarer SOP classes. Instances from (1) can be identified from the source being burned-in to (0008,4000) Identifying Comments, as usual. Instances from (2) can be identified from the Manufacturer (0008,0070) value of 'XNAT'. These instances were created simply to have examples, and as such, the data is likely to be extremely unreasonable."
+subjects :
+    '12' :
+        gender : Female
+        sessions : [12_ContentAssessmentFailed]
+    '21' :
+        gender : Male
+        sessions : [21_StereometricRelationship]
+    '44' :
+        gender : Male
+        sessions : [44_BasicStructuredDisplay]
+    '5' :
+        gender : Male
+        dob : 1950-07-04
+        sessions : [5_ContentAssessmentPassed]
+    '93' :
+        gender : Male
+        dob : 1929-01-01
+        complexSessions :
+            93_OphthalmicMeasurements :
+                src : smuggled

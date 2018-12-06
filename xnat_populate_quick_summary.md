@@ -4,6 +4,8 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 
 | I'm looking for DICOM data of a particular modality...                      | Find it in...                                                                     |
 |-----------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
+| AR                                                                          | Synthetic_SOP                                                                     |
+| ASMT                                                                        | Synthetic_SOP                                                                     |
 | AU                                                                          | R9Q_BW                                                                            |
 | CR                                                                          | chestQ3, IHE_MESA_test                                                            |
 | CT                                                                          | chestQ3, IHE_MESA_test, PETCT_x9, SEG_DEMO                                        |
@@ -14,13 +16,19 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 | HC                                                                          | Q0L_BW                                                                            |
 | HD                                                                          | Q0L_BW                                                                            |
 | IO                                                                          | Q0L_BW                                                                            |
+| IOL                                                                         | Synthetic_SOP                                                                     |
+| KER                                                                         | Synthetic_SOP                                                                     |
 | KO                                                                          | QIN_Breast_DCE-MRI (TCIA API key required)                                        |
+| LEN                                                                         | Synthetic_SOP                                                                     |
 | MG                                                                          | Mammo_MEG                                                                         |
 | MR                                                                          | BMN_Pilot (and many more)                                                         |
 | NM                                                                          | Card_001                                                                          |
+| OAM                                                                         | Synthetic_SOP                                                                     |
 | OP                                                                          | SPEC_OP_OPT                                                                       |
 | OPT                                                                         | SPEC_OP_OPT                                                                       |
+| OPV                                                                         | Synthetic_SOP                                                                     |
 | PT (PET)                                                                    | IHE_MESA_test, PETCT_X9, SEG_DEMO                                                 |
+| PR                                                                          | Fruit_Struct                                                                      |
 | REG                                                                         | TCIA_REG (TCIA API key required)                                                  |
 | RF                                                                          | Q0L_BW                                                                            |
 | RTDOSE                                                                      | SlicerRtData                                                                      |
@@ -31,8 +39,11 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 | RWV                                                                         | QIN-HEADNECK (TCIA API key required)                                              |
 | SEG                                                                         | BMN_Pilot, SEG_DEMO                                                               |
 | SM                                                                          | Q0L_BW                                                                            |
+| SMR                                                                         | Synthetic_SOP                                                                     |
 | SR                                                                          | R9Q_BW, QIN-HEADNECK (TCIA API key required)                                      |
+| SRF                                                                         | Synthetic_SOP                                                                     |
 | US                                                                          | ALI_US_X8W, IHE_MESA_test                                                         |
+| VA                                                                          | Synthetic_SOP                                                                     |
 | XA                                                                          | Angio_XA                                                                          |
 | XC                                                                          | Q0L_BW                                                                            |
 
@@ -114,18 +125,29 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 | 1.2.840.10008.5.1.4.1.1.77.1.4                                              | VL Photographic Image Storage                                                     | Q0L_BW/Q0L_BW_o45_VLPI                                              |
 | 1.2.840.10008.5.1.4.1.1.77.1.4.1                                            | Video Photographic Image Storage                                                  | Q0L_BW/Q0L_BW_h88_VPI                                               |
 | 1.2.840.10008.5.1.4.1.1.77.1.5.1                                            | Ophthalmic Photography 8 Bit Image Storage                                        | SPEC_OP_OPT/SP3                                                     |
+| 1.2.840.10008.5.1.4.1.1.77.1.5.3                                            | Stereometric Relationship Storage                                                 | Synthetic_SOP/21_StereometricRelationship                           |
 | 1.2.840.10008.5.1.4.1.1.77.1.5.4                                            | Ophthalmic Tomography Image Storage                                               | SPEC_OP_OPT/SP3                                                     |
 | 1.2.840.10008.5.1.4.1.1.77.1.6                                              | VL Whole Slide Microscopy Image Storage                                           | Q0L_BW/Q0L_BW_d03_SM                                                |
+| 1.2.840.10008.5.1.4.1.1.78.1                                                | Lensometry Measurements Storage                                                   | Synthetic_SOP/93_OphthalmicMeasurements                             |
+| 1.2.840.10008.5.1.4.1.1.78.2                                                | Autorefraction Measurements Storage                                               | Synthetic_SOP/93_OphthalmicMeasurements                             |
+| 1.2.840.10008.5.1.4.1.1.78.3                                                | Keratometry Measurements Storage                                                  | Synthetic_SOP/93_OphthalmicMeasurements                             |
+| 1.2.840.10008.5.1.4.1.1.78.4                                                | Subjective Refraction Measurements Storage                                        | Synthetic_SOP/93_OphthalmicMeasurements                             |
+| 1.2.840.10008.5.1.4.1.1.78.5                                                | Visual Acuity Measurements Storage                                                | Synthetic_SOP/93_OphthalmicMeasurements                             |
+| 1.2.840.10008.5.1.4.1.1.78.7                                                | Ophthalmic Axial Measurements Storage                                             | Synthetic_SOP/93_OphthalmicMeasurements                             |
+| 1.2.840.10008.5.1.4.1.1.78.8                                                | Intraocular Lens Calculations Storage                                             | Synthetic_SOP/93_OphthalmicMeasurements                             |
+| 1.2.840.10008.5.1.4.1.1.80.1                                                | Ophthalmic Visual Field Static Perimetry Measurements Storage                     | Synthetic_SOP/93_OphthalmicMeasurements                             |
 | 1.2.840.10008.5.1.4.1.1.88.11                                               | Basic Text SR Storage                                                             | Q0L_BW/Q0L_BW_z64_BTSR                                              |
 | 1.2.840.10008.5.1.4.1.1.88.22                                               | Enhanced SR Storage                                                               | Q0L_BW/Q0L_BW_d13_ENSR                                              |
 | 1.2.840.10008.5.1.4.1.1.88.33                                               | Comprehensive SR Storage                                                          | Hosp_PACS/patient_00x8_US                                           |
 | 1.2.840.10008.5.1.4.1.1.88.50                                               | Mammography CAD SR Storage                                                        | R9Q_BW/R9Q_BW_b44_MGCAD                                             |
 | 1.2.840.10008.5.1.4.1.1.88.59                                               | Key Object Selection Document Storage                                             | QIN_Breast_DCE-MRI/QIN-Breast-DCE-MRI-BC12_vlpv4hjicr94m6vmcg2imt3v |
 | 1.2.840.10008.5.1.4.1.1.88.67                                               | X-Ray Radiation Dose SR Storage                                                   | R9Q_BW/R9Q_BW_p73_SR                                                |
+| 1.2.840.10008.5.1.4.1.1.90.1                                                | Content Assessment Results Storage                                                | Synthetic_SOP/12_ContentAssessmentFailed                            |
 | 1.2.840.10008.5.1.4.1.1.104.1                                               | Encapsulated PDF Storage                                                          | Hosp_PACS/patient_00x8_US                                           |
 | 1.2.840.10008.5.1.4.1.1.104.2                                               | Encapsulated CDA Storage                                                          | Enc_CDA_Sample/Jones_Isabella_History_and_Physical                  |
 | 1.2.840.10008.5.1.4.1.1.128                                                 | Positron Emission Tomography Image Storage                                        | PETCT_X9/Jacobs_14-008-M2_PETCT                                     |
 | 1.2.840.10008.5.1.4.1.1.128.1                                               | Legacy Converted Enhanced PET Image Storage                                       | R9Q_BW/R9Q_BW_d13_ENPTCT                                            |
+| 1.2.840.10008.5.1.4.1.1.131                                                 | Basic Structured Display Storage                                                  | Synthetic_SOP/44_BasicStructuredDisplay                             |
 | 1.2.840.10008.5.1.4.1.1.481.1                                               | RT Image Storage                                                                  | Text_Detect/Patient_35                                              |
 | 1.2.840.10008.5.1.4.1.1.481.2                                               | RT Dose Storage                                                                   | TCIA_RT/STS_014_1hhnsg68xn3mewbwdobqso8jd                           |
 | 1.2.840.10008.5.1.4.1.1.481.3                                               | RT Structure Set Storage                                                          | TCIA_RT/STS_014_1hhnsg68xn3mewbwdobqso8jd                           |

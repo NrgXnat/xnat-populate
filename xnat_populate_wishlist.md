@@ -31,21 +31,12 @@ The [Quick Summary](xnat_populate_quick_summary.md) document contains a list of 
 | 1.2.840.10008.5.1.4.1.1.77.1.2.1                          | Video Microscopic Image Storage                                                  |
 | 1.2.840.10008.5.1.4.1.1.77.1.3                            | VL Slide-Coordinates Microscopic Image Storage                                   |
 | 1.2.840.10008.5.1.4.1.1.77.1.5.2                          | Ophthalmic Photography 16 Bit Image Storage                                      |
-| 1.2.840.10008.5.1.4.1.1.77.1.5.3                          | Stereometric Relationship Storage                                                |
 | 1.2.840.10008.5.1.4.1.1.77.1.5.5                          | Wide Field Ophthalmic Photography Stereographic Projection Image Storage         |
 | 1.2.840.10008.5.1.4.1.1.77.1.5.6                          | Wide Field Ophthalmic Photography 3D Coordinates Image Storage                   |
 | 1.2.840.10008.5.1.4.1.1.77.1.5.7                          | Ophthalmic Optical Coherence Tomography En Face Image Storage                    |
 | 1.2.840.10008.5.1.4.1.1.77.1.5.8                          | Ophthalmic Optical Coherence Tomography B-scan Volume Analysis Storage           |
-| 1.2.840.10008.5.1.4.1.1.78.1                              | Lensometry Measurements Storage                                                  |
-| 1.2.840.10008.5.1.4.1.1.78.2                              | Autorefraction Measurements Storage                                              |
-| 1.2.840.10008.5.1.4.1.1.78.3                              | Keratometry Measurements Storage                                                 |
-| 1.2.840.10008.5.1.4.1.1.78.4                              | Subjective Refraction Measurements Storage                                       |
-| 1.2.840.10008.5.1.4.1.1.78.5                              | Visual Acuity Measurements Storage                                               |
 | 1.2.840.10008.5.1.4.1.1.78.6                              | Spectacle Prescription Report Storage                                            |
-| 1.2.840.10008.5.1.4.1.1.78.7                              | Ophthalmic Axial Measurements Storage                                            |
-| 1.2.840.10008.5.1.4.1.1.78.8                              | Intraocular Lens Calculations Storage                                            |
 | 1.2.840.10008.5.1.4.1.1.79.1                              | Macular Grid Thickness and Volume Report                                         |
-| 1.2.840.10008.5.1.4.1.1.80.1                              | Ophthalmic Visual Field Static Perimetry Measurements Storage                    |
 | 1.2.840.10008.5.1.4.1.1.81.1                              | Ophthalmic Thickness Map Storage                                                 |
 | 1.2.840.10008.5.1.4.1.1.82.1                              | Corneal Topography Map Storage                                                   |
 | 1.2.840.10008.5.1.4.1.1.88.34                             | Comprehensive 3D SR Storage                                                      |
@@ -58,11 +49,13 @@ The [Quick Summary](xnat_populate_quick_summary.md) document contains a list of 
 | 1.2.840.10008.5.1.4.1.1.88.71                             | Acquisition Context SR Storage                                                   |
 | 1.2.840.10008.5.1.4.1.1.88.72                             | Simplified Adult Echo SR Storage                                                 |
 | 1.2.840.10008.5.1.4.1.1.88.73                             | Patient Radiation Dose SR Storage                                                |
-| 1.2.840.10008.5.1.4.1.1.90.1                              | Content Assessment Results Storage                                               |
+| 1.2.840.10008.5.1.4.1.1.88.74                             | Planned Imaging Agent Administration SR Storage                                  |
+| 1.2.840.10008.5.1.4.1.1.88.75                             | Performed Imaging Agent Administration SR Storage                                |
 | 1.2.840.10008.5.1.4.1.1.130                               | Enhanced PET Image Storage                                                       |
-| 1.2.840.10008.5.1.4.1.1.131                               | Basic Structured Display Storage                                                 |
 | 1.2.840.10008.5.1.4.1.1.200.2                             | CT Performed Procedure Protocol Storage                                          |
 | 1.2.840.10008.5.1.4.1.1.481.4                             | RT Beams Treatment Record Storage                                                |
 | 1.2.840.10008.5.1.4.1.1.481.6                             | RT Brachy Treatment Record Storage                                               |
+| 1.2.840.10008.5.1.4.1.1.481.10                            | RT Physician Intent Storage                                                      |
+| 1.2.840.10008.5.1.4.1.1.481.11                            | RT Segment Annotation Storage                                                    |
 | 1.2.840.10008.5.1.4.34.7                                  | RT Beams Delivery Instruction Storage                                            |
 | 1.2.840.10008.5.1.4.34.10                                 | RT Brachy Application Setup Delivery Instruction Storage                         |
