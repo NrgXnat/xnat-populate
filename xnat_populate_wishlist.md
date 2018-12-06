@@ -51,6 +51,7 @@ The [Quick Summary](xnat_populate_quick_summary.md) document contains a list of 
 | 1.2.840.10008.5.1.4.1.1.88.73                             | Patient Radiation Dose SR Storage                                                |
 | 1.2.840.10008.5.1.4.1.1.88.74                             | Planned Imaging Agent Administration SR Storage                                  |
 | 1.2.840.10008.5.1.4.1.1.88.75                             | Performed Imaging Agent Administration SR Storage                                |
+| 1.2.840.10008.5.1.4.1.1.104.3                             | Encapsulated STL Storage                                                         |
 | 1.2.840.10008.5.1.4.1.1.130                               | Enhanced PET Image Storage                                                       |
 | 1.2.840.10008.5.1.4.1.1.200.2                             | CT Performed Procedure Protocol Storage                                          |
 | 1.2.840.10008.5.1.4.1.1.481.4                             | RT Beams Treatment Record Storage                                                |
