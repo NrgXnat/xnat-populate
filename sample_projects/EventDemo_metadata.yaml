@@ -10,7 +10,8 @@ subjects :
         sessions : [CT_0000, PTCT_0000]
 enableWrappers : [dcm2niix]
 subscriptions :
-  - event-id : org.nrg.xnat.eventservice.events.ScanArchiveEvent
-    action-key : org.nrg.containers.services.CommandActionProvider:dcm2niix
+  - action-key : org.nrg.containers.services.CommandActionProvider:dcm2niix
     event-filter :
-      json-path-filter : '$[?(@.xsiType == "xnat:ctScanData")]'
+      event-type : org.nrg.xnat.eventservice.events.ScanEvent
+      status : CREATED
+      payload-filter : '(@.xsiType == "xnat:ctScanData")'
