@@ -28,7 +28,7 @@ subjects :
         gender : Female
         yob : 1961
         sessions : [Q0L_BW_e13_MSBSC]
-    Q0L_BW_h88_VPI :
+    Q0L_BW_h88 :
         gender : Male
         yob : 1970
         complexSessions :
@@ -74,7 +74,7 @@ subjects :
         complexSessions :
             Q0L_BW_s31_SPHC :
                 src : smuggled
-    Q0L_BW_t35_TS :
+    Q0L_BW_t35 :
         sessions : [Q0L_BW_t35_TS]
     Q0L_BW_u44 :
         gender : Male
