@@ -1,5 +1,4 @@
 id : SEG_DEMO
-i
 runningTitle : SEG Demo Project
 title : Segmentation (SEG) Modality DICOM Demo Project
 description : This project contains SEG modality DICOM data (segmentation series) to demonstrate XNAT's handling of this type of data.
