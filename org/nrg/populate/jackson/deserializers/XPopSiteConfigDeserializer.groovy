@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException
 import com.fasterxml.jackson.core.ObjectCodec
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.node.ObjectNode
+import org.nrg.populate.xnat_objects.ReportAction
 import org.nrg.populate.xnat_objects.SiteConfiguration
 import org.nrg.xnat.jackson.deserializers.CustomDeserializer
 import org.nrg.xnat.pogo.AnonScript
@@ -29,6 +30,7 @@ class XPopSiteConfigDeserializer extends CustomDeserializer<SiteConfiguration> {
             }
             configuration.dataTypes.addAll(readMapObjectList(typesField, codec, DataType, 'code'))
         }
+        setObjectList(node, 'reportActions', codec, ReportAction, configuration.&setReportActions)
         setSimpleStringList(node, 'searches', configuration.&setSearches)
 
         configuration

@@ -16,6 +16,7 @@ class SiteConfiguration {
     AnonScript anonScript
     Map<String, String> siteConfig = [:]
     List<DataType> dataTypes = []
+    List<ReportAction> reportActions = []
     List<String> searches = []
 
     void readPipelines() {
@@ -40,6 +41,7 @@ class SiteConfiguration {
         postAnon()
         postPipelines()
         postDataTypes()
+        postReportActions()
         postSearches()
     }
 
@@ -74,6 +76,22 @@ class SiteConfiguration {
                 xnatClient.requestWithCsrfToken().contentType(ContentType.URLENC).formParams(YamlUtils.deserializeString(dataTypeYaml, Map)).post(xnatClient.formatXnatUrl('app/action/ElementSecurityWizard')).
                         then().assertThat().statusCode(200)
                 println("Successfully set up data type: ${dataType.xsiType}...")
+            }
+        }
+    }
+
+    private void postReportActions() {
+        if (!reportActions.isEmpty()) {
+            final String genericReportAction = new File('data_types/generic_report_action.yaml').text
+
+            reportActions.each { reportAction ->
+                reportAction.xsiTypes.each { xsiType ->
+                    final String reportActionYaml = genericReportAction.replace('$xsiType', xsiType).replace('$name', reportAction.name).replace('$displayName', reportAction.displayName).replace('$popup', reportAction.popup).replace('$secureAccess', reportAction.secureAccess)
+
+                    xnatClient.requestWithCsrfToken().contentType(ContentType.URLENC).formParams(YamlUtils.deserializeString(reportActionYaml, Map)).post(xnatClient.formatXnatUrl('/app/action/ModifyItem')).
+                        then().assertThat().statusCode(302)
+                    println("Successfully added '${reportAction.name}' report action to ${xsiType} data type.")
+                }
             }
         }
     }

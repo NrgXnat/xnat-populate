@@ -35,4 +35,15 @@ dataTypes :
         singularName : 'Structured Report'
         code : 'SR'
         xsiType : 'xnat:srSessionData'
+reportActions :
+    - xsiTypes : ['xnat:mrSessionData', 'xnat:petSessionData', 'xnat:ctSessionData']
+      name : 'PipelineScreen_launch_pipeline'
+      displayName : 'Build'
+      popup : 'sometimes'
+      secureAccess : 'edit'
+    - xsiTypes : ['xnat:mrSessionData']
+      name : 'XDATScreen_edit_xnat_qcManualAssessorData'
+      displayName : 'Add Manual QC'
+      popup : ''
+      secureAccess : 'edit'
 searches : [collegeSubjects, multipleMR, PETsBefore2010, unknownDateMRs]
