@@ -1,6 +1,7 @@
 package org.nrg.populate.xnat_objects
 
 import com.jayway.restassured.http.ContentType
+import org.hamcrest.Matchers
 import org.nrg.populate.util.XMLUtils
 import org.nrg.populate.xnat_collections.Pipelines
 import org.nrg.populate.util.YamlUtils
@@ -89,7 +90,7 @@ class SiteConfiguration {
                     final String reportActionYaml = genericReportAction.replace('$xsiType', xsiType).replace('$name', reportAction.name).replace('$displayName', reportAction.displayName).replace('$popup', reportAction.popup).replace('$secureAccess', reportAction.secureAccess)
 
                     xnatClient.requestWithCsrfToken().contentType(ContentType.URLENC).formParams(YamlUtils.deserializeString(reportActionYaml, Map)).post(xnatClient.formatXnatUrl('/app/action/ModifyItem')).
-                        then().assertThat().statusCode(302)
+                        then().assertThat().statusCode(Matchers.isOneOf(200, 302))
                     println("Successfully added '${reportAction.name}' report action to ${xsiType} data type.")
                 }
             }
