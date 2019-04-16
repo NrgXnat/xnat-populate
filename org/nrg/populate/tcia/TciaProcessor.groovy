@@ -6,6 +6,7 @@ import org.apache.commons.codec.digest.DigestUtils
 import org.nrg.populate.tcia.filter.series.TciaSeriesFilter
 import org.nrg.populate.tcia.filter.study.TciaSeriesDependentStudyFilter
 import org.nrg.populate.tcia.filter.study.TciaSeriesIndependentStudyFilter
+import org.nrg.populate.util.ConsoleUtils
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.PathUtils
 import org.nrg.populate.util.YamlUtils
@@ -33,7 +34,7 @@ class TciaProcessor {
 
     void processProjects() {
         if (tciaProjects().size() > 0 && apiKey == null) {
-            println("Projects ${tciaProjects()} require TCIA API access for their data, but no API key was provided. These projects will be filtered out. Retry uploading these projects while passing a valid TCIA API key with the -t parameter.")
+            ConsoleUtils.warn("Projects ${tciaProjects()} require TCIA API access for their data, but no API key was provided. These projects will be filtered out. Retry uploading these projects while passing a valid TCIA API key with the -t parameter.")
             Globals.projects.removeAll(tciaProjects())
             return
         }

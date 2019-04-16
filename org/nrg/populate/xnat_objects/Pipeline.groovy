@@ -2,6 +2,7 @@ package org.nrg.populate.xnat_objects
 
 import com.jayway.restassured.http.ContentType
 import com.jayway.restassured.response.Response
+import org.nrg.populate.util.ConsoleUtils
 import org.nrg.populate.util.Globals
 import org.nrg.xnat.rest.SerializationUtils
 
@@ -52,7 +53,7 @@ class Pipeline {
         if (response.statusCode == 200) {
             println(successMessage)
         } else {
-            println("${failureMessage}, status code ${response.statusCode}.")
+            ConsoleUtils.warn("${failureMessage}, status code ${response.statusCode}.")
         }
     }
 

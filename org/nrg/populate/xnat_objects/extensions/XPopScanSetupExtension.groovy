@@ -1,6 +1,7 @@
 package org.nrg.populate.xnat_objects.extensions
 
 import com.jayway.restassured.http.ContentType
+import org.nrg.populate.util.ConsoleUtils
 import org.nrg.populate.util.Globals
 import org.nrg.populate.xnat_objects.ContainerRegistry
 import org.nrg.xnat.pogo.Extension
@@ -21,7 +22,7 @@ class XPopScanSetupExtension extends Extension<Scan> {
         containers.each { uniqueAlias, containerParams ->
             final Wrapper wrapper = ContainerRegistry.knownWrappers().find { it.uniqueAlias == uniqueAlias }
             if (wrapper == null) {
-                println("Cannot run container wrapper identified as '${uniqueAlias}' because it was not defined properly.")
+                ConsoleUtils.warn("Cannot run container wrapper identified as '${uniqueAlias}' because it was not defined properly.")
             } else {
                 containerParams.each { key, val ->
                     containerParams[key] = val.replace('$sessionId', session.getAccessionNumber()).replace('$scanLabel', parentObject.id)

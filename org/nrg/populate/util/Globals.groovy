@@ -5,8 +5,6 @@ import org.nrg.populate.enums.ExecutionMode
 import org.nrg.populate.jackson.object_mapping.YamlReader
 import org.nrg.populate.jackson.object_mapping.YamlWriter
 import org.nrg.xnat.interfaces.XnatInterface
-import org.nrg.xnat.jackson.mappers.XnatRestReadObjectMapper
-import org.nrg.xnat.jackson.mappers.XnatRestWriteObjectMapper
 import org.nrg.xnat.pogo.Project
 
 class Globals {
@@ -23,7 +21,7 @@ class Globals {
 
     static void sleep() {
         if (delay > 0) {
-            println("${delay} millisecond delay...")
+            ConsoleUtils.inform("${delay} millisecond delay...")
             sleep(delay)
         }
     }

@@ -1,6 +1,7 @@
 package org.nrg.populate.xnat_objects
 
 import com.jayway.restassured.http.ContentType
+import org.nrg.populate.util.ConsoleUtils
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.YamlUtils
 import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
@@ -116,7 +117,7 @@ class ContainerRegistry {
                         final String requestedCommand = subscription.actionKey.split(':')[1]
                         final Wrapper wrapper = knownWrappers().find { it.uniqueAlias == requestedCommand }
                         if (wrapper == null) {
-                            println("I don't know of a command identified by ${requestedCommand}. The Event subscription for project ${project} that requested to use this command will be omitted.")
+                            ConsoleUtils.warn("I don't know of a command identified by ${requestedCommand}. The Event subscription for project ${project} that requested to use this command will be omitted.")
                             return true
                         } else {
                             subscription.setActionKey("${Subscription.COMMAND_ACTION_PROVIDER}:${wrapper.id}")

@@ -5,6 +5,7 @@ import com.jayway.restassured.response.Response
 import groovy.io.FileType
 import org.apache.commons.lang3.RandomStringUtils
 import org.apache.commons.lang3.StringUtils
+import org.nrg.populate.util.ConsoleUtils
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.PathUtils
 import org.nrg.populate.util.XMLUtils
@@ -85,7 +86,7 @@ class XnatDriver {
                     println("XNAT plugin requirements for project ${project} are all satisfied...")
                 } else {
                     final Set<String> missingPlugins = projectRequirements - installedPlugins
-                    println("XNAT plugin requirements are not satisfied for project ${project}. This project will NOT be uploaded. Missing plugins: ${missingPlugins}.")
+                    ConsoleUtils.warn("XNAT plugin requirements are not satisfied for project ${project}. This project will NOT be uploaded. Missing plugins: ${missingPlugins}.")
                     missing.addAll(missingPlugins)
                     unsupportedProjects << project
                 }
@@ -94,13 +95,13 @@ class XnatDriver {
             missing.each { plugin ->
                 final XnatPlugin xnatPlugin = PluginRegistry.lookupPlugin(plugin)
                 if (xnatPlugin == null) {
-                    println("Unfortunately, I'm not familiar with the ${plugin} plugin, so I can't tell you where you can find it.")
+                    ConsoleUtils.warn("Unfortunately, I'm not familiar with the ${plugin} plugin, so I can't tell you where you can find it.")
                 } else {
                     if (xnatPlugin.mavenArtifactId != null && xnatPlugin.mavenGroupId) {
-                        println("You may be able to find the ${plugin} plugin on the XNAT maven server (${PluginRegistry.XNAT_MAVEN_SERVER}) under the group ${xnatPlugin.mavenGroupId} and artifact ID ${xnatPlugin.mavenArtifactId}.")
+                        ConsoleUtils.warn("You may be able to find the ${plugin} plugin on the XNAT maven server (${PluginRegistry.XNAT_MAVEN_SERVER}) under the group ${xnatPlugin.mavenGroupId} and artifact ID ${xnatPlugin.mavenArtifactId}.")
                     }
                     if (xnatPlugin.sourceUrl != null) {
-                        println("You may be able to find the source for the ${plugin} plugin at: ${xnatPlugin.sourceUrl}.")
+                        ConsoleUtils.warn("You may be able to find the source for the ${plugin} plugin at: ${xnatPlugin.sourceUrl}.")
                     }
                 }
             }
@@ -122,7 +123,7 @@ class XnatDriver {
                     !projects.any { it.id == dependency }
                 }
                 if (missingDependency != null) {
-                    println("Project ${project} has an unfulfilled dependency on project ${missingDependency}, so it will be skipped from upload.")
+                    ConsoleUtils.warn("Project ${project} has an unfulfilled dependency on project ${missingDependency}, so it will be skipped from upload.")
                     performNextIteration = true
                     projects.remove(project)
                     return true
@@ -137,11 +138,11 @@ class XnatDriver {
     }
 
     void fresh() {
-        println('Deleting existing project data...')
+        ConsoleUtils.inform('Deleting existing project data...')
         final List<String> existingProjects = restClient.queryBase().queryParam('format', 'json').get(restClient.formatRestUrl('projects')).jsonPath().getList('ResultSet.Result.ID')
         projects.each { project ->
             if (project.id in existingProjects) {
-                println("Deleting data for project: ${project.id}...")
+                ConsoleUtils.inform("Deleting data for project: ${project.id}...")
                 restClient.deleteAllProjectData(project)
             }
         }
@@ -154,7 +155,7 @@ class XnatDriver {
                 project.id in projects.id
             }
             if (!preexistingProjects.isEmpty()) {
-                println("WARNING: some of the projects specified for uploading to XNAT already exist on the server. To populate data for projects that already exist, the -c flag should be used to delete the pre-existing data, since attempting to upload duplicate data will almost certainly cause a failure due to conflicts (HTTP 409). Affected projects: ${preexistingProjects.id}.")
+                ConsoleUtils.warn("WARNING: some of the projects specified for uploading to XNAT already exist on the server. To populate data for projects that already exist, the -c flag should be used to delete the pre-existing data, since attempting to upload duplicate data will almost certainly cause a failure due to conflicts (HTTP 409). Affected projects: ${preexistingProjects.id}.")
             }
         }
         createUsers()

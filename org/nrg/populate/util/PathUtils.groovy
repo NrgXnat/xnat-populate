@@ -49,7 +49,7 @@ class PathUtils {
             dataManager.downloadYaml(project)
             return defaultPathForYaml(project)
         } catch (Throwable ignored) {
-            println("WARNING: Metadata.yaml for ${project} not found.")
+            ConsoleUtils.warn("WARNING: Metadata.yaml for ${project} not found.")
             return null
         }
     }
@@ -68,12 +68,12 @@ class PathUtils {
 
             if (dataFolder.exists() && dataFolder.isDirectory() && dataFolder.lastModified() < thresholdTime) {
                 dataFolder.deleteDir()
-                println("Data folder is older than lastUpdated time specified for project ${projectId}. Folder will be deleted to force download of newest data.")
+                ConsoleUtils.inform("Data folder is older than lastUpdated time specified for project ${projectId}. Folder will be deleted to force download of newest data.")
             }
 
             if (dataZip.exists() && dataZip.isFile() && dataZip.lastModified() < thresholdTime) {
                 dataZip.delete()
-                println("Data zip is older than lastUpdated time specified for project ${projectId}. Zip will be deleted to force download of newest data.")
+                ConsoleUtils.inform("Data zip is older than lastUpdated time specified for project ${projectId}. Zip will be deleted to force download of newest data.")
             }
         }
 
@@ -104,7 +104,7 @@ class PathUtils {
                 println("Data zip for ${projectId} found in: ${src}")
                 return ActionRequired.UNZIP
             } else {
-                println("WARNING: project src specified, but project data could not be found at the path: ${src}")
+                ConsoleUtils.warn("WARNING: project src specified, but project data could not be found at the path: ${src}")
             }
         }
 
@@ -116,7 +116,7 @@ class PathUtils {
             }
         }
 
-        println("Data zip for ${projectId} not found. Download from FTP site will be attempted.")
+        ConsoleUtils.inform("Data zip for ${projectId} not found. Download from FTP site will be attempted.")
         return ActionRequired.DOWNLOAD
     }
 

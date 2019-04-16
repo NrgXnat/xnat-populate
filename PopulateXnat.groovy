@@ -2,6 +2,7 @@
 import org.nrg.populate.DataManager
 import org.nrg.populate.XnatDriver
 import org.nrg.populate.tcia.TciaProcessor
+import org.nrg.populate.util.ConsoleUtils
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.YamlUtils
 import org.nrg.populate.xnat_objects.ContainerRegistry
@@ -105,7 +106,7 @@ if (exportMode) {
 String readUser(OptionAccessor params) {
     final String provided = (params.u) ?: null
     if (provided == null) {
-        println('No username provided, falling back to default of "admin".')
+        ConsoleUtils.inform('No username provided, falling back to default of "admin".')
         'admin'
     } else {
         provided
@@ -115,7 +116,7 @@ String readUser(OptionAccessor params) {
 String readPassword(OptionAccessor params) {
     final String provided = (params.p) ?: null
     if (provided == null) {
-        println('No password provided, falling back to default of "admin".')
+        ConsoleUtils.inform('No password provided, falling back to default of "admin".')
         'admin'
     } else {
         provided

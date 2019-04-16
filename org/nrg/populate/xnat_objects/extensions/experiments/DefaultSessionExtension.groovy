@@ -1,6 +1,7 @@
 package org.nrg.populate.xnat_objects.extensions.experiments
 
 import com.jayway.restassured.http.ContentType
+import org.nrg.populate.util.ConsoleUtils
 import org.nrg.populate.util.Globals
 import org.nrg.populate.xnat_objects.ContainerRegistry
 import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
@@ -32,7 +33,7 @@ class DefaultSessionExtension extends SessionImportExtension {
             super.create(project, subject)
             println("Imaging session '${parentObject}' successfully created")
         } catch (Exception | Error e) {
-            println("WARNING: failed to upload session ${parentObject.label} due to: ${e}")
+            ConsoleUtils.warn("WARNING: failed to upload session ${parentObject.label} due to: ${e}")
         }
         if (parentObject.notes != null) {
             xnatInterface.queryBase().queryParam('note', parentObject.notes).put(xnatInterface.formatRestUrl("/projects/${project.id}/subjects/${subject.label}/experiments/${parentObject.label}")).then().assertThat().statusCode(200)
@@ -56,7 +57,7 @@ class DefaultSessionExtension extends SessionImportExtension {
         containers.each { uniqueAlias, containerParams ->
             final Wrapper wrapper = ContainerRegistry.knownWrappers().find { it.uniqueAlias == uniqueAlias }
             if (wrapper == null) {
-                println("Cannot run container wrapper identified as '${uniqueAlias}' because it was not defined properly.")
+                ConsoleUtils.warn("Cannot run container wrapper identified as '${uniqueAlias}' because it was not defined properly.")
             } else {
                 containerParams.each { key, val ->
                     containerParams[key] = val.replace('$sessionId', (parentObject as ImagingSession).getAccessionNumber())
