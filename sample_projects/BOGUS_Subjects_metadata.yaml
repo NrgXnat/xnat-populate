@@ -3,5 +3,77 @@ runningTitle: BOGUS Subjects
 title: BOGUS Study Subject Recruitment Pool
 keywords: BOGUS recruitment sharing
 description: This project is collecting only subject recruitment data
+subjects :
+    BOGUS_S0001 :
+        yob : 1949
+        gender : female
+        src : Internet
+        handedness : right
+        weight : 130
+        height : 64
+        education : 12
+        group : TG1
+        race : Asian
+        ethnicity : Korean
+        share :
+            BOGUS_MTXV : BOGUS_S0001
+            BOGUS_NS : BOGUS_S0001
+    BOGUS_S0002 :
+        yob : 1993
+        gender : male
+        src : Internet
+        handedness : right
+        weight : 250
+        height : 72
+        education : 16
+        group : TG1
+        race : White
+        ethnicity : American
+        share :
+            BOGUS_NS : BOGUS_S0002
+    BOGUS_S0003 :
+        yob : 1955
+        gender : male
+        src : Phone book ad
+        handedness : left
+        weight : 150
+        height : 67
+        education : 12
+        group : TG2
+        race : White
+        ethnicity : Swedish
+        share :
+            BOGUS_MTXV : BOGUS_S0003
+    BOGUS_S0004 :
+        yob : 1991
+        gender : female
+        src : Phone book ad
+        handedness : right
+        weight : 111
+        height : 64
+        education : 12
+        group : TG2
+        race : Black
+        ethnicity : Ghanaian
+        share :
+            BOGUS_NS : BOGUS_S0004
+    BOGUS_S0005 :
+        yob : 1973
+        gender : male
+        src : Word of mouth
+        handedness : ambidextrous
+        weight : 150
+        height : 66
+        education : 12
+        group : TG1
+        race : White
+        ethnicity : British
+        share :
+            BOGUS_MTXV : BOGUS_S0005
+            BOGUS_NS : BOGUS_S0005
 users: 
-    owners: [bogusCoordinator,owner]
+    owners: [bogusCoordinator]
+pi :
+    firstname : XNAT
+    lastname : Academy
+projectDependencies : [BOGUS_MTXV, BOGUS_NS]

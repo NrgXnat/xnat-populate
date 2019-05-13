@@ -17,4 +17,4 @@ users :
 pi :
     firstname : XNAT
     lastname : Academy
-
+projectDependencies : [BOGUS_Subjects, BOGUS_NS]
