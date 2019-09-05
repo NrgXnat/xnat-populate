@@ -11,8 +11,6 @@ import org.nrg.populate.util.PathUtils
 import org.nrg.populate.util.XMLUtils
 import org.nrg.populate.util.YamlUtils
 import org.nrg.populate.xnat_collections.Users
-import org.nrg.populate.xnat_objects.PluginRegistry
-import org.nrg.populate.xnat_objects.XnatPlugin
 import org.nrg.populate.xnat_objects.extensions.ResourcePathExtension
 import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
 import org.nrg.populate.xnat_objects.extensions.XPopScanSetupExtension
@@ -25,8 +23,10 @@ import org.nrg.populate.xnat_objects.extensions.experiments.export.SimpleSession
 import org.nrg.populate.xnat_objects.extensions.experiments.export.SimpleSessionExtension
 import org.nrg.xnat.interfaces.XnatInterface
 import org.nrg.xnat.pogo.Extension
+import org.nrg.xnat.pogo.PluginRegistry
 import org.nrg.xnat.pogo.Project
 import org.nrg.xnat.pogo.Subject
+import org.nrg.xnat.pogo.XnatPlugin
 import org.nrg.xnat.pogo.experiments.ImagingSession
 import org.nrg.xnat.pogo.experiments.NonimagingAssessor
 import org.nrg.xnat.pogo.experiments.Scan
@@ -75,7 +75,7 @@ class XnatDriver {
         }
 
         if (projects.any { (it.extension as XPopProjectSetupExtension).hasPluginDependencies() } ) {
-            final Set<String> installedPlugins = restClient.queryBase().get(restClient.formatXapiUrl('plugins')).jsonPath().getList('collect { it.key }')
+            final Set<String> installedPlugins = restClient.readInstalledPlugins().id as Set<String>
 
             final List<Project> unsupportedProjects = []
             final Set<String> missing = []

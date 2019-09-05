@@ -116,7 +116,7 @@ class PathUtils {
             }
         }
 
-        ConsoleUtils.inform("Data zip for ${projectId} not found. Download from FTP site will be attempted.")
+        ConsoleUtils.inform("Data zip for ${projectId} not found. Download from NRG download site will be attempted.")
         return ActionRequired.DOWNLOAD
     }
 

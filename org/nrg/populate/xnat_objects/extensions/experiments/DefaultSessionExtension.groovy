@@ -51,6 +51,9 @@ class DefaultSessionExtension extends SessionImportExtension {
             xnatInterface.queryBase().queryParams(pipelineParams).post(xnatInterface.formatRestUrl("/projects/${project}/pipelines/${pipeline}/experiments/${parentObject}")).then().assertThat().statusCode(200)
             println("Successfully launched pipeline ${pipeline} for session '${parentObject}'.")
         }
+        if (parentObject.primaryProject == null) {
+            parentObject.setPrimaryProject(project)
+        }
     }
 
     void launchContainers(Project project) {

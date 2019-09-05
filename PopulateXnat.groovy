@@ -17,7 +17,8 @@ import org.nrg.populate.xnat_objects.SiteConfiguration
         @Grab(group='commons-net', module='commons-net', version='3.5'),
         @Grab(group='commons-beanutils', module='commons-beanutils', version='1.9.3'),
         @Grab(group = 'org.reflections', module = 'reflections', version = '0.9.10'),
-        @Grab(group = 'org.nrg', module = 'grxnat', version = '1.13')
+        @Grab(group = 'org.apache.ant', module = 'ant', version = '1.9.4'),
+        @Grab(group = 'org.nrg', module = 'grxnat', version = '1.15-SNAPSHOT')
 ])
 
 final CliBuilder cli = new CliBuilder(
@@ -39,6 +40,7 @@ cli.with {
     e( longOpt: 'export-mode', 'Specify to export projects in data list FROM XNAT instead of adding them TO XNAT.', required: false)
     w( longOpt: 'delay', 'Optional delay (in milliseconds) to wait between session imports', args: 1, required: false)
     t( longOpt: 'tcia-key', 'API key to pull data from TCIA (only needed if projects specifically request TCIA data).', args: 1, required: false)
+    m( longOpt: 'prompt', 'Specify this flag to allow prompting for the password to use instead of requiring it to be provided.', required: false)
     su(longOpt: 'secure-users', 'Only add existing users to projects (new users will not be created)', required: false)
     ch(longOpt: 'cache', 'Only downloads the required data instead of populating it', required: false)
 }
@@ -54,7 +56,7 @@ final boolean refreshData = params.r as boolean
 final boolean refreshYaml = params.y as boolean
 final String data = params.d as String
 final String user = readUser(params)
-final String pass = readPassword(params)
+final String pass = readPassword(user, params)
 final String url = params.s as String
 final String tciaKey = params.t ?: null
 final boolean clear = params.c as boolean
@@ -113,11 +115,15 @@ String readUser(OptionAccessor params) {
     }
 }
 
-String readPassword(OptionAccessor params) {
+String readPassword(String user, OptionAccessor params) {
     final String provided = (params.p) ?: null
     if (provided == null) {
-        ConsoleUtils.inform('No password provided, falling back to default of "admin".')
-        'admin'
+        if (params.m as boolean) {
+            System.console().readPassword("Password for XNAT account '${user}': ") as String
+        } else {
+            ConsoleUtils.inform('No password provided, falling back to default of "admin".')
+            'admin'
+        }
     } else {
         provided
     }

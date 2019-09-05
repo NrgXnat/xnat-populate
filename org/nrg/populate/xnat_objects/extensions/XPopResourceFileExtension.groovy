@@ -1,6 +1,6 @@
 package org.nrg.populate.xnat_objects.extensions
 
-import org.nrg.testing.CommonUtils
+import org.nrg.testing.CommonStringUtils
 import org.nrg.xnat.pogo.extensions.ResourceFileExtension
 import org.nrg.xnat.pogo.resources.Resource
 import org.nrg.xnat.pogo.resources.ResourceFile
@@ -19,7 +19,7 @@ class XPopResourceFileExtension extends ResourceFileExtension {
 
     @Override
     void uploadTo(Resource resource) {
-        xnatInterface.queryBase().queryParams(SerializationUtils.serializeToMap(parentObject)).multiPart(getJavaFile()).put(CommonUtils.formatUrl(xnatInterface.resourceFilesUrl(resource), parentObject.name.split('/').last())).then().assertThat().statusCode(200)
+        xnatInterface.queryBase().queryParams(SerializationUtils.serializeToMap(parentObject)).multiPart(getJavaFile()).put(CommonStringUtils.formatUrl(xnatInterface.resourceFilesUrl(resource), parentObject.name.split('/').last())).then().assertThat().statusCode(200)
     }
 
 }

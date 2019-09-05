@@ -14,6 +14,7 @@ import org.nrg.populate.xnat_objects.extensions.DefaultSubjectExtension
 import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
 import org.nrg.populate.xnat_objects.extensions.experiments.DefaultSessionExtension
 import org.nrg.populate.xnat_objects.extensions.experiments.export.SimpleSessionExtension
+import org.nrg.testing.HttpUtils
 import org.nrg.xnat.enums.Gender
 import org.nrg.xnat.pogo.Project
 import org.nrg.xnat.pogo.Subject
@@ -94,7 +95,7 @@ class TciaProcessor {
                     study.series.each { series ->
                         final Path zip = Files.createTempFile(sessionDir, series.seriesInstanceUID, '.zip')
                         final Response response = queryEndpoint('getImage', ['SeriesInstanceUID' : series.seriesInstanceUID])
-                        Globals.xnatClient.saveBinaryResponseToFile(response, zip.toFile())
+                        HttpUtils.saveBinaryResponseToFile(response, zip.toFile())
                     }
                     Globals.antBuilder.zip(basedir: sessionDir, destfile: sessionZip)
                 }
