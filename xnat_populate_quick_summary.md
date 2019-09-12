@@ -66,6 +66,13 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 | Subject, session & custom scan resources                                    | ResourceDemo                                                                      |
 
 
+| I'm looking for an edge case...                                             | Find it in...                                                                     |
+|-----------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
+| Study with a large number of series (>100)                                  | SEG_DEMO (session: 4482356)                                                       |
+| Repeated series numbers (e.g. scan IDs like 1000-OT1)                       | SEG_DEMO (session: 4482356)                                                       |
+| Missing series numbers (e.g. scan IDs like 1_3_6_1_4_1_14519...)            | SEG_DEMO (session: QIN-HEADNECK-01-0017)                                          |
+
+
 | I'm looking for something else...                                           | Find it in...                                                                     |
 ------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
 | DICOM data from variety of scanners                                         | ALI_US_X8W, IHE_MESA_test                                                         |
