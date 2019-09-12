@@ -1,4 +1,3 @@
-#!/usr/bin/env groovy
 import org.nrg.populate.DataManager
 import org.nrg.populate.XnatDriver
 import org.nrg.populate.tcia.TciaProcessor

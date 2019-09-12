@@ -1,0 +1,10 @@
+id : Brain-Tumor-Prog
+runningTitle : Brain-Tumor-Progression
+title : Brain-Tumor-Progression Collection
+description : 'The studies in the project are a complete copy of the Brain-Tumor-Progression collection in TCIA (https://doi.org/10.7937/K9/TCIA.2018.15quzvnb).'
+keywords : MR Brain Tumor Deep Learning Machine AI ML
+src : empty
+tciaSpec :
+  collections : [Brain-Tumor-Progression]
+  sessionNaming : $patientID_$studyDate
+

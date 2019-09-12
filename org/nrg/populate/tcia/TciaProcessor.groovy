@@ -2,7 +2,6 @@ package org.nrg.populate.tcia
 
 import com.jayway.restassured.RestAssured
 import com.jayway.restassured.response.Response
-import org.apache.commons.codec.digest.DigestUtils
 import org.nrg.populate.tcia.filter.series.TciaSeriesFilter
 import org.nrg.populate.tcia.filter.study.TciaSeriesDependentStudyFilter
 import org.nrg.populate.tcia.filter.study.TciaSeriesIndependentStudyFilter
@@ -43,7 +42,7 @@ class TciaProcessor {
         tciaProjects().each { project ->
             final TciaSpec tciaSpec = (project.extension as XPopProjectSetupExtension).tciaSpec
 
-            final Path dataPath = Paths.get(PathUtils.defaultPathForData(project.getId()))
+            final Path dataPath = Paths.get(PathUtils.defaultPathForData(project.id))
             dataPath.toFile().mkdirs()
 
             final List<TciaStudy> studies = tciaSpec.collections.collect { collection ->
@@ -84,11 +83,11 @@ class TciaProcessor {
             }
 
             studies.each { study ->
-                final String xnatSubjectLabel = tciaSpec.subjectNaming.replace('$patientName', study.patientName).replace('$patientID', study.patientID)
+                final String xnatSubjectLabel = study.resolveName(tciaSpec.subjectNaming)
                 final Subject xnatSubject = project.subjects.find { it.label == xnatSubjectLabel } ?: readNewSubject(project, xnatSubjectLabel, study)
                 project.addSubject(xnatSubject)
 
-                final String xnatSessionLabel = tciaSpec.sessionNaming.replace('$patientName', study.patientName).replace('$patientID', study.patientID).replace('$hashStudyInstanceUID', new BigInteger(1, DigestUtils.md5(study.studyInstanceUID)).toString(Character.MAX_RADIX))
+                final String xnatSessionLabel = study.resolveName(tciaSpec.sessionNaming)
                 final Path sessionZip = dataPath.resolve("${xnatSessionLabel}.zip")
                 if (!sessionZip.toFile().exists()) {
                     final Path sessionDir = Files.createTempDirectory(xnatSessionLabel)
