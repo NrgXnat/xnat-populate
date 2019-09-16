@@ -12,15 +12,16 @@ import org.nrg.xnat.pogo.experiments.Scan
 
 class XnatTemplatizedScanInjector implements XnatSessionInjector {
 
-    private String archetypalScan
+    private List<String> archetypalScans = []
     private ObjectMapper mapper
 
     @Override
     void initialize(ObjectCodec codec, JsonNode node) {
         mapper = codec as ObjectMapper
-        final Map.Entry<String, JsonNode> entry = ++node.fields()
-        (entry.value as ObjectNode).put('ID', entry.key)
-        archetypalScan = entry.value.toString()
+        node.fields().each { entry ->
+            (entry.value as ObjectNode).put('ID', entry.key)
+            archetypalScans << entry.value.toString()
+        }
     }
 
     @Override
@@ -30,8 +31,10 @@ class XnatTemplatizedScanInjector implements XnatSessionInjector {
 
     @Override
     void injectData(Project project, Subject subject, ImagingSession session) {
-        final Scan scan = mapper.readValue(archetypalScan.replace('$sessionLabel', session.label), Scan)
-        session.addScan(scan)
+        archetypalScans.each { scanString ->
+            final Scan scan = mapper.readValue(scanString.replace('$sessionLabel', session.label), Scan)
+            session.addScan(scan)
+        }
     }
 
 }

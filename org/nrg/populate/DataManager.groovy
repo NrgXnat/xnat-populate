@@ -1,10 +1,13 @@
 package org.nrg.populate
 
+import com.jayway.restassured.RestAssured
 import org.nrg.populate.enums.ActionRequired
+import org.nrg.populate.util.ConsoleUtils
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.PathUtils
 import org.nrg.populate.util.YamlUtils
 import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
+import org.nrg.testing.HttpUtils
 import org.nrg.testing.XnatDownloadServerClient
 import org.nrg.xnat.pogo.Project
 
@@ -57,21 +60,40 @@ class DataManager {
         if (requiredData.size() > 0) {
             requiredData.each { project ->
                 final String projectId = project.id
-                (project.extension as XPopProjectSetupExtension).setDataPath(PathUtils.defaultPathForZip(projectId))
-                println("Downloading data for ${projectId}...")
-                downloadClient.downloadToFile("xnat_populate/${projectId}.zip", new File(PathUtils.defaultPathForZip(projectId)))
+                final XPopProjectSetupExtension extension = project.extension as XPopProjectSetupExtension
+                final String remote = extension.remoteSource
+                final String zipPath = PathUtils.defaultPathForZip(projectId)
+                extension.setDataPath(zipPath)
+                if (remote) {
+                    ConsoleUtils.inform("Project ${projectId} required data from a remote URL: ${remote}. Downloading now...")
+                    HttpUtils.saveBinaryResponseToFile(RestAssured.given().get(remote), new File(zipPath))
+                } else {
+                    println("Downloading data for ${projectId}...")
+                    downloadClient.downloadToFile("xnat_populate/${projectId}.zip", new File(zipPath))
+                }
             }
         }
         if (requireUnzip.size() + requiredData.size() > 0) {
             (requiredData + requireUnzip).each { project ->
+                final List<String> currentDataDirectories = listDirectories()
                 Globals.antBuilder.unzip(src: (project.extension as XPopProjectSetupExtension).dataPath, dest: 'data')
                 (project.extension as XPopProjectSetupExtension).setDataPath(PathUtils.defaultPathForData(project.id))
+                final String newDirectory = listDirectories().find { !currentDataDirectories.contains(it) }
+                if (newDirectory != project.id) {11
+                    new File("data/${newDirectory}").renameTo("data/${project.id}")
+                }
             }
         }
     }
 
     void downloadYaml(String projectId) {
         downloadClient.downloadToFile("xnat_populate/${projectId}_metadata.yaml", new File(PathUtils.defaultPathForYaml(projectId)))
+    }
+
+    List<String> listDirectories() {
+        (new File('data').listFiles() as List).findResults { file ->
+            file.isDirectory() ? file.name : null
+        }
     }
 
 }

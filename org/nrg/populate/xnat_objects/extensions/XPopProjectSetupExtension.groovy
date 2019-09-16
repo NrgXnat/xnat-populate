@@ -21,6 +21,7 @@ import java.time.LocalDate
 class XPopProjectSetupExtension extends ProjectQueryPutExtension {
 
     String src
+    String remoteSource
     String dataPath
     AnonScript anonScript
     List<String> requiredCommandWrappers = []

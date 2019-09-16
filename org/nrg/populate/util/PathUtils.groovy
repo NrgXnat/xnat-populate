@@ -60,6 +60,7 @@ class PathUtils {
         final String projectId = project.id
         final File srcFile = (src != null) ? new File(src) : null
         final LocalDate lastUpdated = extension.lastUpdated
+        final String remoteSource = extension.remoteSource
 
         if (lastUpdated != null) {
             final long thresholdTime = lastUpdated.minusDays(1).atStartOfDay().atZone(ZoneId.systemDefault()).toInstant().toEpochMilli() // rewind to the beginning of the day preceding the update day to estimate the earliest valid data time. This gives plenty of leeway to handle the case where the data was downloaded some time during the update day and/or timezone traps.

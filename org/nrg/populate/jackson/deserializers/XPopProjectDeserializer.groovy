@@ -91,6 +91,7 @@ class XPopProjectDeserializer extends ProjectDeserializer {
 
         setObject(node, 'anon', codec, AnonScript, extension.&setAnonScript)
         setStringIfNonnull(node, 'src', extension.&setSrc)
+        setStringIfNonnull(node, 'remoteSource', extension.&setRemoteSource)
         if (fieldNonnull(node, 'pipelines')) extension.setPipelineMaps((codec as ObjectMapper).readValue(node.get('pipelines').toString(), NESTED_STRING_MAP) as Map<String, Map<String, String>>)
         setSimpleStringList(node, 'pluginDependencies', extension.&setPluginDependencies)
         setSimpleStringList(node, 'enableWrappers', extension.&setRequiredCommandWrappers)
