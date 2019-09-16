@@ -7,4 +7,6 @@ src : empty
 tciaSpec :
   collections : [Brain-Tumor-Progression]
   sessionNaming : $patientID_$studyDate
-
+accessibility : public
+injectors :
+  suppress_xpop_users : {}

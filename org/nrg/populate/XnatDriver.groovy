@@ -223,6 +223,12 @@ class XnatDriver {
                 restClient.createUser(Users.constructDefault(user))
                 println("Successfully created XNAT user '${user}'.")
             }
+        } else {
+            projects.each { project ->
+                project.users.values().each { users ->
+                    users.clear()
+                }
+            }
         }
         Users.users = Users.queryFromXnat()
     }

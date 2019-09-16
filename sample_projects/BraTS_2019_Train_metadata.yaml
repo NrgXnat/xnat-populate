@@ -3,6 +3,7 @@ runningTitle : MICCAI_BraTS_2019_Data_Training
 title : MICCAI_BraTS_2019_Data_Training
 remoteSource : https://www.cbica.upenn.edu/sbia/Spyridon.Bakas/MICCAI_BraTS/2019/MICCAI_BraTS_2019_Data_Training.zip
 description : "This project provides a copy of the MICCAI BraTS 2019 training set structured in the XNAT hierarchy. All of the data have been added as the original .nii.gz gzipped Nifti files, and are available under standard XNAT 'Nifti' scan resources. The LGG/HGG glioma distinction has been preserved in the subject's group field. To display the glioma category for all of the subjects in the collection, you can add the 'Group' column for the subject listsing from: Options > Edit Columns."
+accessibility : public
 subjects :
   BraTS19_CBICA_ANG :
     group : HGG
@@ -15749,3 +15750,5 @@ subjects :
               Nifti :
                 subFolder : LGG/BraTS19_TCIA12_249_1
                 files : [BraTS19_TCIA12_249_1_t2.nii.gz]
+injectors :
+  suppress_xpop_users : {}
