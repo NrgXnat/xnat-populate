@@ -5,7 +5,6 @@ import com.jayway.restassured.response.Response
 import org.nrg.populate.tcia.filter.series.TciaSeriesFilter
 import org.nrg.populate.tcia.filter.study.TciaSeriesDependentStudyFilter
 import org.nrg.populate.tcia.filter.study.TciaSeriesIndependentStudyFilter
-import org.nrg.populate.util.ConsoleUtils
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.PathUtils
 import org.nrg.populate.util.YamlUtils
@@ -26,19 +25,7 @@ import java.nio.file.Paths
 
 class TciaProcessor {
 
-    String apiKey
-
-    TciaProcessor(String key) {
-        apiKey = key
-    }
-
     void processProjects() {
-        if (tciaProjects().size() > 0 && apiKey == null) {
-            ConsoleUtils.warn("Projects ${tciaProjects()} require TCIA API access for their data, but no API key was provided. These projects will be filtered out. Retry uploading these projects while passing a valid TCIA API key with the -t parameter.")
-            Globals.projects.removeAll(tciaProjects())
-            return
-        }
-
         tciaProjects().each { project ->
             final TciaSpec tciaSpec = (project.extension as XPopProjectSetupExtension).tciaSpec
 
@@ -140,7 +127,7 @@ class TciaProcessor {
     }
 
     Response queryEndpoint(String endpoint, Map<String, ?> queryParams) {
-        RestAssured.given().queryParams(queryParams).queryParam('api_key', apiKey).get("https://services.cancerimagingarchive.net/services/v3/TCIA/query/${endpoint}")
+        RestAssured.given().queryParams(queryParams).get("https://services.cancerimagingarchive.net/services/v3/TCIA/query/${endpoint}")
     }
 
 }

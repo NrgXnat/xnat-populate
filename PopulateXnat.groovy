@@ -38,7 +38,6 @@ cli.with {
     k( longOpt: 'insecure', 'Ignore SSL errors for dev/test environments.', required: false)
     e( longOpt: 'export-mode', 'Specify to export projects in data list FROM XNAT instead of adding them TO XNAT.', required: false)
     w( longOpt: 'delay', 'Optional delay (in milliseconds) to wait between session imports', args: 1, required: false)
-    t( longOpt: 'tcia-key', 'API key to pull data from TCIA (only needed if projects specifically request TCIA data).', args: 1, required: false)
     m( longOpt: 'prompt', 'Specify this flag to allow prompting for the password to use instead of requiring it to be provided.', required: false)
     su(longOpt: 'secure-users', 'Only add existing users to projects (new users will not be created)', required: false)
     ch(longOpt: 'cache', 'Only downloads the required data instead of populating it', required: false)
@@ -57,7 +56,6 @@ final String data = params.d as String
 final String user = readUser(params)
 final String pass = readPassword(user, params)
 final String url = params.s as String
-final String tciaKey = params.t ?: null
 final boolean clear = params.c as boolean
 final boolean insecureSSL = params.k as boolean
 final boolean secureUsers = params.su as boolean
@@ -88,7 +86,7 @@ if (exportMode) {
     final DataManager dataManager = new DataManager(refreshData, refreshYaml, projects)
     dataManager.clean()
     dataManager.downloadData()
-    final TciaProcessor tciaProcessor = new TciaProcessor(tciaKey)
+    final TciaProcessor tciaProcessor = new TciaProcessor()
     tciaProcessor.processProjects()
 
     if (!cacheMode) {

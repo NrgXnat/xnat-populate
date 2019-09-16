@@ -18,7 +18,7 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 | IO                                                                          | Q0L_BW                                                                            |
 | IOL                                                                         | Synthetic_SOP                                                                     |
 | KER                                                                         | Synthetic_SOP                                                                     |
-| KO                                                                          | QIN_Breast_DCE-MRI (TCIA API key required)                                        |
+| KO                                                                          | QIN_Breast_DCE-MRI                                                                |
 | LEN                                                                         | Synthetic_SOP                                                                     |
 | MG                                                                          | Mammo_MEG                                                                         |
 | MR                                                                          | BMN_Pilot (and many more)                                                         |
@@ -29,18 +29,18 @@ If you are new to XNAT Populate, or want more detailed descriptions, you should 
 | OPV                                                                         | Synthetic_SOP                                                                     |
 | PT (PET)                                                                    | IHE_MESA_test, PETCT_X9, SEG_DEMO                                                 |
 | PR                                                                          | Fruit_Struct                                                                      |
-| REG                                                                         | TCIA_REG (TCIA API key required)                                                  |
+| REG                                                                         | TCIA_REG                                                                          |
 | RF                                                                          | Q0L_BW                                                                            |
 | RTDOSE                                                                      | SlicerRtData                                                                      |
-| RTIMAGE                                                                     | TCIA_RT (TCIA API key required), Text_Detect                                      |
-| RTPLAN                                                                      | TCIA_RT (TCIA API key required), Text_Detect                                      |
+| RTIMAGE                                                                     | TCIA_RT, Text_Detect                                                              |
+| RTPLAN                                                                      | TCIA_RT, Text_Detect                                                              |
 | RTRECORD                                                                    | SlicerRtData                                                                      |
-| RTSTRUCT                                                                    | TCIA_RT (TCIA API key required), Text_Detect                                      |
-| RWV                                                                         | QIN-HEADNECK (TCIA API key required)                                              |
+| RTSTRUCT                                                                    | TCIA_RT, Text_Detect                                                              |
+| RWV                                                                         | QIN-HEADNECK                                                                      |
 | SEG                                                                         | BMN_Pilot, SEG_DEMO                                                               |
 | SM                                                                          | Q0L_BW                                                                            |
 | SMR                                                                         | Synthetic_SOP                                                                     |
-| SR                                                                          | R9Q_BW, QIN-HEADNECK (TCIA API key required)                                      |
+| SR                                                                          | R9Q_BW, QIN-HEADNECK                                                              |
 | SRF                                                                         | Synthetic_SOP                                                                     |
 | US                                                                          | ALI_US_X8W, IHE_MESA_test                                                         |
 | VA                                                                          | Synthetic_SOP                                                                     |
