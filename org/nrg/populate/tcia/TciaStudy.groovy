@@ -22,7 +22,7 @@ class TciaStudy implements TciaFilterable {
                 '$patientName' : patientName,
                 '$patientID' : patientID,
                 '$hashStudyInstanceUID' : new BigInteger(1, DigestUtils.md5(studyInstanceUID)).toString(Character.MAX_RADIX),
-                '$studyDate' : studyDate
+                '$studyDate' : studyDate ?: ''
         ])
     }
 

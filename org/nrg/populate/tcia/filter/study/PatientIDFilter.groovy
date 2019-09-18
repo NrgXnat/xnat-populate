@@ -2,7 +2,7 @@ package org.nrg.populate.tcia.filter.study
 
 import org.nrg.populate.tcia.TciaStudy
 
-class PatientIDFilter extends TciaSeriesIndependentStudyFilter {
+class PatientIDFilter extends TciaStudyFilter {
 
     List<String> allowedPatients = []
     boolean regex = false

@@ -18,31 +18,29 @@ import org.nrg.xnat.pogo.resources.ResourceFile
 import org.nrg.xnat.pogo.users.CustomUserGroup
 import org.reflections.Reflections
 
-class XPopYamlDeserializationModule {
+class XPopYamlDeserializationModule extends SimpleModule {
 
-    static SimpleModule build() {
-        final SimpleModule module = new SimpleModule("XPop_Yaml_Deserializers")
+    XPopYamlDeserializationModule() {
+        super('XPop_Yaml_Deserializers')
 
-        module.addDeserializer(SiteConfiguration, new XPopSiteConfigDeserializer())
-        module.addDeserializer(AnonScript, new XPopAnonScriptDeserializer())
-        module.addDeserializer(CustomUserGroup, new XPopCustomUserGroupDeserializer())
+        addDeserializer(SiteConfiguration, new XPopSiteConfigDeserializer())
+        addDeserializer(AnonScript, new XPopAnonScriptDeserializer())
+        addDeserializer(CustomUserGroup, new XPopCustomUserGroupDeserializer())
 
-        module.addDeserializer(Project, new XPopProjectDeserializer())
-        module.addDeserializer(Subject, new XPopSubjectDeserializer())
-        module.addDeserializer(ImagingSession, new XPopImagingSessionDeserializer())
-        module.addDeserializer(NonimagingAssessor, new XPopNonimagingAssessorDeserializer())
-        module.addDeserializer(SimpleSession, new XPopSimpleSessionDeserializer())
-        module.addDeserializer(Scan, new XPopScanDeserializer())
-        module.addDeserializer(SessionAssessor, new XPopSessionAssessorDeserializer())
-        module.addDeserializer(Reconstruction, new XPopReconstructionDeserializer())
+        addDeserializer(Project, new XPopProjectDeserializer())
+        addDeserializer(Subject, new XPopSubjectDeserializer())
+        addDeserializer(ImagingSession, new XPopImagingSessionDeserializer())
+        addDeserializer(NonimagingAssessor, new XPopNonimagingAssessorDeserializer())
+        addDeserializer(SimpleSession, new XPopSimpleSessionDeserializer())
+        addDeserializer(Scan, new XPopScanDeserializer())
+        addDeserializer(SessionAssessor, new XPopSessionAssessorDeserializer())
+        addDeserializer(Reconstruction, new XPopReconstructionDeserializer())
 
-        new Reflections("org.nrg.xnat.pogo.resources").getSubTypesOf(Resource).each { resourceClass ->
-            module.addDeserializer(resourceClass, new XPopResourceDeserializer(resourceClass))
+        new Reflections('org.nrg.xnat.pogo.resources').getSubTypesOf(Resource).each { resourceClass ->
+            addDeserializer(resourceClass, new XPopResourceDeserializer(resourceClass))
         }
-        module.addDeserializer(ResourceFile, new XPopResourceFileDeserializer())
-        module.addDeserializer(CustomVariableSet, new XPopCustomVariableSetDeserializer())
-
-        module
+        addDeserializer(ResourceFile, new XPopResourceFileDeserializer())
+        addDeserializer(CustomVariableSet, new XPopCustomVariableSetDeserializer())
     }
 
 }

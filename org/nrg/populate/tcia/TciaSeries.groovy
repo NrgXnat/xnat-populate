@@ -18,5 +18,6 @@ class TciaSeries implements TciaFilterable {
     @JsonProperty('SoftwareVersions') String softwareVersions
     @JsonProperty('Visibility') String visibility
     @JsonProperty('ImageCount') int imageCount
+    @JsonProperty('AnnotationsFlag') String annotationsFlag
 
 }

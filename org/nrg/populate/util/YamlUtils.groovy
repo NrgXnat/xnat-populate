@@ -17,7 +17,7 @@ class YamlUtils {
             }
         }
         Globals.projects = projectList
-        return projectList
+        projectList
     }
 
     static Pipeline deserializePipeline(String pipeline) {
@@ -25,7 +25,7 @@ class YamlUtils {
     }
 
     static List<Project> getProjects() {
-        return projectList
+        projectList
     }
 
     static <X> X deserializeYaml(String yamlPath, Class<X> deserializedObjectClass) {

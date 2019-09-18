@@ -2,7 +2,7 @@ package org.nrg.populate.tcia.filter.study
 
 import org.nrg.populate.tcia.TciaStudy
 
-class MinimumStudyCountFilter extends TciaSeriesIndependentStudyFilter {
+class MinimumStudyCountFilter extends TciaStudyFilter {
 
     int numStudies
 

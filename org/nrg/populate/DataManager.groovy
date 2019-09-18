@@ -2,6 +2,8 @@ package org.nrg.populate
 
 import com.jayway.restassured.RestAssured
 import org.nrg.populate.enums.ActionRequired
+import org.nrg.populate.tcia.TciaProcessor
+import org.nrg.populate.tcia.TciaSpec
 import org.nrg.populate.util.ConsoleUtils
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.PathUtils
@@ -15,12 +17,14 @@ class DataManager {
     private final boolean refreshData
     private final boolean refreshYaml
     private final List<String> projects
+    private final List<String> tciaIds
     private final XnatDownloadServerClient downloadClient = new XnatDownloadServerClient()
 
-    DataManager(boolean refreshData, boolean refreshYaml, List<String> projectList) {
+    DataManager(boolean refreshData, boolean refreshYaml, List<String> projectList, List<String> tciaList) {
         this.refreshData = refreshData
         this.refreshYaml = refreshYaml
         projects = projectList
+        tciaIds = tciaList
     }
 
     void clean() {
@@ -44,6 +48,24 @@ class DataManager {
         new File('data').mkdir()
 
         List<Project> projectList = YamlUtils.deserializeProjects(projects, this)
+        if (tciaIds.size() > 0) {
+            final TciaProcessor tciaProcessor = new TciaProcessor()
+            final List<String> allCollections = tciaProcessor.readCollectionNames()
+            tciaIds.each { tciaId ->
+                final String matchedId = allCollections.find { possibleMatch ->
+                    possibleMatch.equalsIgnoreCase(tciaId)
+                }
+                if (matchedId != null) {
+                    final Project syntheticProject = new Project(matchedId.replace(' ', '_')).runningTitle(matchedId).title(matchedId).description("This project mirrors the corresponding collection from TCIA: https://wiki.cancerimagingarchive.net/display/Public/${matchedId}")
+                    final XPopProjectSetupExtension projectExtension = new XPopProjectSetupExtension(syntheticProject)
+                    projectExtension.setTciaSpec(new TciaSpec(collections : [matchedId]))
+                    projectExtension.setSrc('empty')
+                    Globals.projects << syntheticProject
+                } else {
+                    ConsoleUtils.inform("Could not find a TCIA collection with ID ${tciaId} in the list of known collections: ${allCollections}. This collection will be skipped.")
+                }
+            }
+        }
         projectList.each { project ->
             switch (PathUtils.locateData(project)) {
                 case ActionRequired.DOWNLOAD :

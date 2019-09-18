@@ -2,7 +2,7 @@ package org.nrg.populate.tcia.filter.study
 
 import org.nrg.populate.tcia.TciaStudy
 
-class PatientSexFilter extends TciaSeriesIndependentStudyFilter {
+class PatientSexFilter extends TciaStudyFilter {
 
     String includedSex
 

@@ -1,13 +1,12 @@
 package org.nrg.populate.jackson.object_mapping
 
 import org.nrg.populate.jackson.modules.XPopYamlExportSerializationModule
-import org.nrg.xnat.jackson.mappers.YamlObjectMapper
 
-class YamlWriter extends YamlObjectMapper {
+class YamlWriter extends XPopYamlMapper {
 
     YamlWriter() {
         super()
-        registerModule(XPopYamlExportSerializationModule.build())
+        registerModule(new XPopYamlExportSerializationModule())
     }
 
 }
