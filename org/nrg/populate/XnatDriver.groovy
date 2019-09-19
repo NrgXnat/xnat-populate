@@ -5,6 +5,10 @@ import com.jayway.restassured.response.Response
 import groovy.io.FileType
 import org.apache.commons.lang3.RandomStringUtils
 import org.apache.commons.lang3.StringUtils
+import org.nrg.populate.injector.XnatProjectInjector
+import org.nrg.populate.injector.XnatScanInjector
+import org.nrg.populate.injector.XnatSessionInjector
+import org.nrg.populate.injector.XnatSubjectInjector
 import org.nrg.populate.util.ConsoleUtils
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.PathUtils
@@ -21,6 +25,7 @@ import org.nrg.populate.xnat_objects.extensions.experiments.export.DefaultSessio
 import org.nrg.populate.xnat_objects.extensions.experiments.export.NonImporterSessionExtension
 import org.nrg.populate.xnat_objects.extensions.experiments.export.SimpleSessionAssessorExportExtension
 import org.nrg.populate.xnat_objects.extensions.experiments.export.SimpleSessionExtension
+import org.nrg.testing.CollectionUtils
 import org.nrg.xnat.interfaces.XnatInterface
 import org.nrg.xnat.pogo.Extension
 import org.nrg.xnat.pogo.PluginRegistry
@@ -158,6 +163,7 @@ class XnatDriver {
                 ConsoleUtils.warn("WARNING: some of the projects specified for uploading to XNAT already exist on the server. To populate data for projects that already exist, the -c flag should be used to delete the pre-existing data, since attempting to upload duplicate data will almost certainly cause a failure due to conflicts (HTTP 409). Affected projects: ${preexistingProjects.id}.")
             }
         }
+        processInjectors()
         createUsers()
 
         projects.each { project -> // create each project first so sharing will go fine
@@ -231,6 +237,35 @@ class XnatDriver {
             }
         }
         Users.users = Users.queryFromXnat()
+    }
+
+    void processInjectors() {
+        projects.each { project ->
+            final XPopProjectSetupExtension extension = project.extension as XPopProjectSetupExtension
+            final List<XnatProjectInjector> projectInjectors = CollectionUtils.ofType(extension.injectors, XnatProjectInjector)
+            final List<XnatSubjectInjector> subjectInjectors = CollectionUtils.ofType(extension.injectors, XnatSubjectInjector)
+            final List<XnatSessionInjector> sessionInjectors = CollectionUtils.ofType(extension.injectors, XnatSessionInjector)
+            final List<XnatScanInjector> scanInjectors = CollectionUtils.ofType(extension.injectors, XnatScanInjector)
+
+            projectInjectors.each { injector ->
+                injector.injectData(project)
+            }
+            project.subjects.each { subject ->
+                subjectInjectors.each { injector ->
+                    injector.injectData(project, subject)
+                }
+                subject.sessions.each { session ->
+                    sessionInjectors.each { injector ->
+                        injector.injectData(project, subject, session)
+                    }
+                    session.scans.each { scan ->
+                        scanInjectors.each { injector ->
+                            injector.injectData(project, subject, session, scan)
+                        }
+                    }
+                }
+            }
+        }
     }
 
     void export(List<String> projectList) {

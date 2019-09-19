@@ -15,7 +15,7 @@ class XPopAnonScriptDeserializer extends CustomDeserializer<AnonScript> {
         final Map.Entry<String, JsonNode> entry = ++node.fields()
         final AnonScript script = new AnonScript()
         if (entry.key == 'url') {
-            script.extension(new AnonScriptFromUrlExtension(script, entry.value.asText()))
+            script.extension(new AnonScriptFromUrlExtension(script, entry.value.asText(), null))
         } else if (entry.key == 'file') {
             script.extension(new AnonScriptFileExtension(script, entry.value.asText()))
         } else {

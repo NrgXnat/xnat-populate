@@ -16,4 +16,5 @@ simpleSubjects :
     - 1_2_840_10008_1_2_5
     - 1_2_840_10008_1_2
 injectors :
-    simple_session_inject : $subjectLabel
+    - type : simple_session_inject
+      archetype : $subjectLabel

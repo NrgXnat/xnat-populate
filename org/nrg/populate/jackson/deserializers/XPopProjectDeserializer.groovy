@@ -4,17 +4,13 @@ import com.fasterxml.jackson.core.JsonProcessingException
 import com.fasterxml.jackson.core.ObjectCodec
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
-import org.nrg.populate.injector.InjectorRegistry
-import org.nrg.populate.injector.XnatScanInjector
+
 import org.nrg.populate.tcia.TciaSpec
 import org.nrg.populate.util.ConsoleUtils
 import org.nrg.populate.util.Globals
 import org.nrg.populate.xnat_objects.extensions.DefaultSubjectExtension
 import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
 import org.nrg.populate.injector.XnatParserInjector
-import org.nrg.populate.injector.XnatProjectInjector
-import org.nrg.populate.injector.XnatSessionInjector
-import org.nrg.populate.injector.XnatSubjectInjector
 import org.nrg.populate.xnat_objects.extensions.XPopRootResourceFileExtension
 import org.nrg.xnat.jackson.deserializers.ProjectDeserializer
 import org.nrg.xnat.pogo.AnonScript
@@ -23,7 +19,6 @@ import org.nrg.xnat.pogo.Project
 import org.nrg.xnat.pogo.Subject
 import org.nrg.xnat.pogo.custom_variable.CustomVariableSet
 import org.nrg.xnat.pogo.events.Subscription
-import org.nrg.xnat.pogo.experiments.ImagingSession
 import org.nrg.xnat.pogo.resources.ProjectResource
 import org.nrg.xnat.pogo.resources.Resource
 import org.nrg.xnat.pogo.resources.ResourceFile
@@ -102,54 +97,9 @@ class XPopProjectDeserializer extends ProjectDeserializer {
         setObjectList(node, 'subscriptions', codec, Subscription, project.&setSubscriptions)
         setObjectList(node, 'variableSets', codec, CustomVariableSet, project.&setVariableSets)
 
-        if (fieldNonnull(node, 'injectors')) {
-            final JsonNode injectors = node.get('injectors')
-            final List<XnatParserInjector> injectorObjects = []
-            if (injectors.isTextual()) {
-                addConfiglessInjector(codec, injectorObjects, injectors)
-            } else if (injectors.isArray()) {
-                injectors.each { injector ->
-                    addConfiglessInjector(codec, injectorObjects, injector)
-                }
-            } else {
-                injectors.fields().each { entry ->
-                    final XnatParserInjector injector = InjectorRegistry.find(entry.key)
-                    injector.initialize(codec, entry.value)
-                    injectorObjects << injector
-                }
-            }
-
-            final List<XnatProjectInjector> projectInjectors = injectorObjects.findAll { it instanceof XnatProjectInjector }
-            final List<XnatSubjectInjector> subjectInjectors = injectorObjects.findAll { it instanceof XnatSubjectInjector }
-            final List<XnatSessionInjector> sessionInjectors = injectorObjects.findAll { it instanceof XnatSessionInjector }
-            final List<XnatScanInjector>    scanInjectors    = injectorObjects.findAll { it instanceof XnatScanInjector }
-
-            projectInjectors.each { injector ->
-                injector.injectData(project, node)
-            }
-
-            if (!subjectInjectors.isEmpty() || !sessionInjectors.isEmpty() || !scanInjectors.isEmpty()) {
-                project.subjects.each { subject ->
-                    subjectInjectors.each { injector ->
-                        injector.injectData(project, subject)
-                    }
-                    if (!sessionInjectors.isEmpty() || !scanInjectors.isEmpty()) {
-                        //noinspection GroovyAssignabilityCheck
-                        subject.experiments.findAll { it instanceof ImagingSession }.each { ImagingSession session ->
-                            sessionInjectors.each { injector ->
-                                injector.injectData(project, subject, session)
-                            }
-                            if (!scanInjectors.isEmpty()) {
-                                session.scans.each { scan ->
-                                    scanInjectors.each { injector ->
-                                        injector.injectData(project, subject, session, scan)
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+        setObjectList(node, 'injectors', codec, XnatParserInjector, extension.&setInjectors)
+        extension.injectors.each { injector ->
+            injector.setObjectMapper(codec as ObjectMapper)
         }
 
         if (fieldNonnull(node, 'parallelization')) {
@@ -168,7 +118,7 @@ class XPopProjectDeserializer extends ProjectDeserializer {
                         project.enableScanParallelization()
                         break
                     default:
-                        ConsoleUtils.warn(" Unknown parallelization option:  ${ it}")
+                        ConsoleUtils.warn("Unknown parallelization option: ${it}")
                 }
             }
         }
@@ -176,12 +126,6 @@ class XPopProjectDeserializer extends ProjectDeserializer {
         setObject(node, 'tciaSpec', codec, TciaSpec, extension.&setTciaSpec)
 
         project
-    }
-
-    private void addConfiglessInjector(ObjectCodec codec, List<XnatParserInjector> injectors, JsonNode textNode) {
-        final XnatParserInjector injector = InjectorRegistry.find(textNode.asText())
-        injector.initialize(codec, null)
-        injectors << injector
     }
 
     private List<User> wrapUsernames(JsonNode userArrayNode) {

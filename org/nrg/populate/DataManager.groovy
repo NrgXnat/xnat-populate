@@ -101,7 +101,7 @@ class DataManager {
                 Globals.antBuilder.unzip(src: (project.extension as XPopProjectSetupExtension).dataPath, dest: 'data')
                 (project.extension as XPopProjectSetupExtension).setDataPath(PathUtils.defaultPathForData(project.id))
                 final String newDirectory = listDirectories().find { !currentDataDirectories.contains(it) }
-                if (newDirectory != project.id) {11
+                if (newDirectory != project.id) {
                     new File("data/${newDirectory}").renameTo("data/${project.id}")
                 }
             }

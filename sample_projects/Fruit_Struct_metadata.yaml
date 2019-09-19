@@ -15,4 +15,6 @@ pi :
     firstname : Plum
     lastname : Honeycombe
 injectors :
-    simple_session_inject : $subjectLabel_MR1
+    - type : simple_session_inject
+      archetype : $subjectLabel_MR1
+

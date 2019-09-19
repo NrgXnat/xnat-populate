@@ -42,6 +42,7 @@ subjects :
                         xsiType : "xnat:mrScanData"
 enableWrappers : [dcm2niix]
 injectors :
-    scan_container_inject :
-        dcm2niix :
-            scan : "/archive/experiments/$sessionId/scans/$scanLabel"
+    - type : scan_container_inject
+      archetype :
+          dcm2niix :
+              scan : "/archive/experiments/$sessionId/scans/$scanLabel"

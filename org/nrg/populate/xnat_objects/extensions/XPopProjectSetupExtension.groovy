@@ -1,5 +1,6 @@
 package org.nrg.populate.xnat_objects.extensions
 
+import org.nrg.populate.injector.XnatParserInjector
 import org.nrg.populate.tcia.TciaSpec
 import org.nrg.populate.util.Globals
 import org.nrg.populate.util.YamlUtils
@@ -29,6 +30,7 @@ class XPopProjectSetupExtension extends ProjectQueryPutExtension {
     LocalDate lastUpdated
     List<String> projectDependencies = []
     TciaSpec tciaSpec
+    List<XnatParserInjector> injectors = []
     // TODO: secondarySubjects
 
     private Map<String, Map<String, String>> pipelineMaps = [:]

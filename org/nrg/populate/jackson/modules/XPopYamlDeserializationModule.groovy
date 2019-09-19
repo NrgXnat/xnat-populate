@@ -1,6 +1,7 @@
 package org.nrg.populate.jackson.modules
 
 import com.fasterxml.jackson.databind.module.SimpleModule
+import org.nrg.populate.injector.XnatParserInjector
 import org.nrg.populate.jackson.deserializers.*
 import org.nrg.populate.xnat_objects.SiteConfiguration
 import org.nrg.populate.xnat_objects.experiments.SimpleSession
@@ -41,6 +42,7 @@ class XPopYamlDeserializationModule extends SimpleModule {
         }
         addDeserializer(ResourceFile, new XPopResourceFileDeserializer())
         addDeserializer(CustomVariableSet, new XPopCustomVariableSetDeserializer())
+        addDeserializer(XnatParserInjector, new XPopInjectorDeserializer())
     }
 
 }
