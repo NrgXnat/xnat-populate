@@ -2,7 +2,7 @@ id : BMN_Pilot
 runningTitle : BMN Pilot Project
 title : Breast MRI NACT Pilot Project
 keywords : Breast MRI NACT neoadjuvant chemotherapy cancer
-description : This collection contains longitudinal DCE MRI studies of patients undergoing neoadjuvant chemotherapy (NACT) for invasive breast cancer. 
+description : This collection contains longitudinal DCE MRI studies of patients undergoing neoadjuvant chemotherapy (NACT) for invasive breast cancer.
 subjects :
     01_Breast-MRI-NACT-Pilot :
         yob : 1946
@@ -38,6 +38,6 @@ subjects :
         sessions : [UCSF-BR-67_v01]
 pi :
     title : Dr
-    firstname : Dan
-    lastname : Marcus
+    firstname : Gustav
+    lastname : Holst
 investigators : [{firstname : Jens, lastname : Aasgaard}, {firstname : Arthur, lastname : Compton}]

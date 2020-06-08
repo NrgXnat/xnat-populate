@@ -136,5 +136,5 @@ List<String> readProjects(OptionAccessor params) {
 
 List<String> readTciaProjects(OptionAccessor params) {
     final String tciaString = params.t ?: null
-    tciaString?.split(',') ?: [] as List<String>
+    (tciaString?.split(',') ?: []) as List<String>
 }
