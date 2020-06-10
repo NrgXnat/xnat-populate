@@ -14,7 +14,7 @@ import org.nrg.xnat.pogo.extensions.subject_assessor.SessionImportExtension
 
 class DefaultSessionExtension extends SessionImportExtension {
 
-    String src
+    String customPath
     Map<String, Map> pipelines = [:]
     Map<String, Map<String, String>> containers = [:]
 
@@ -28,7 +28,7 @@ class DefaultSessionExtension extends SessionImportExtension {
 
     @Override
     void create(Project project, Subject subject) {
-        setSessionZip(new File(src ?: "${(project.extension as XPopProjectSetupExtension).dataPath}/${parentObject}.zip"))
+        setSessionZip(resolveZipPath(project))
         try {
             super.create(project, subject)
             println("Imaging session '${parentObject}' successfully created")
@@ -69,6 +69,10 @@ class DefaultSessionExtension extends SessionImportExtension {
                 println("Successfully launched container with wrapper ${uniqueAlias} on session ${parentObject}.")
             }
         }
+    }
+
+    File resolveZipPath(Project project) {
+        new File(customPath ?: "${(project.extension as XPopProjectSetupExtension).dataPath}/${parentObject}.zip")
     }
 
 }

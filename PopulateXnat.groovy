@@ -13,6 +13,7 @@ import org.nrg.populate.xnat_objects.SiteConfiguration
         @GrabExclude("org.codehaus.groovy:groovy-all"),
         @GrabExclude("org.codehaus.groovy:groovy-xml"),
         @GrabExclude("org.codehaus.groovy:groovy-json"),
+        @Grab(group = 'commons-cli', module = 'commons-cli', version = '1.4'),
         @Grab(group = 'commons-net', module = 'commons-net', version = '3.5'),
         @Grab(group = 'commons-beanutils', module = 'commons-beanutils', version = '1.9.3'),
         @Grab(group = 'org.reflections', module = 'reflections', version = '0.9.10'),

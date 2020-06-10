@@ -6,7 +6,7 @@ import org.nrg.xnat.pogo.experiments.ImagingSession
 import org.nrg.xnat.pogo.experiments.Scan
 
 /*
-  Due to XNAT-4527, XNAT cannot import a variety of DICOM data natively. To get around this, some of the studies in this project have a simple secondary capture object
+  Due to XNAT-4527, XNAT cannot import a variety of DICOM data natively. To get around this, studies using this extension have a simple secondary capture object
   inserted into them with patient/study data copied from the real DICOM so that XNAT can build a session object during the import. This extension imports the DICOM in this way
   and then deletes the bogus secondary capture object once the import is complete.
  */

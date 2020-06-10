@@ -20,6 +20,7 @@ import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
 import org.nrg.populate.xnat_objects.extensions.XPopScanSetupExtension
 import org.nrg.populate.xnat_objects.extensions.experiments.DefaultSessionExtension
 import org.nrg.populate.xnat_objects.extensions.experiments.SecondarySubjectSessionExtension
+import org.nrg.populate.xnat_objects.extensions.experiments.TciaStudyExtension
 import org.nrg.populate.xnat_objects.extensions.experiments.export.DefaultSessionAssessorExportExtension
 import org.nrg.populate.xnat_objects.extensions.experiments.export.DefaultSessionExportExtension
 import org.nrg.populate.xnat_objects.extensions.experiments.export.NonImporterSessionExtension
@@ -196,7 +197,11 @@ class XnatDriver {
         projects.each { project ->
             project.secondarySubjects.each { subject ->
                 subject.experiments.each { experiment ->
-                    experiment.extension(new SecondarySubjectSessionExtension(experiment as ImagingSession))
+                    if (experiment.extension instanceof TciaStudyExtension) {
+                        (experiment.extension as TciaStudyExtension).setPrimary(false) // TODO: this section is a hack
+                    } else {
+                        experiment.extension(new SecondarySubjectSessionExtension(experiment as ImagingSession))
+                    }
                     Globals.xnatClient.createSubjectAssessor(project, subject, experiment)
                 }
             }

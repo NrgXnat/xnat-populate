@@ -23,7 +23,7 @@ class XPopImagingSessionDeserializer extends XPopExperimentDeserializer {
         if (node.has('src')) {
             session = SessionSource.values().find { source ->
                 source.key == node.get('src').asText()
-            }.deserialize(node)
+            }.deserialize(codec, node)
         } else {
             session = new ImagingSession()
             setObject(node, 'pipelines', codec, Map, new DefaultSessionExtension(session).&setPipelines)

@@ -1,7 +1,5 @@
 package org.nrg.populate.tcia
 
-import com.jayway.restassured.RestAssured
-import com.jayway.restassured.response.Response
 import org.nrg.populate.tcia.filter.TciaDataFilter
 import org.nrg.populate.tcia.filter.series.TciaSeriesFilter
 import org.nrg.populate.tcia.filter.study.TciaStudyFilter
@@ -11,26 +9,22 @@ import org.nrg.populate.xnat_objects.extensions.DefaultSubjectExtension
 import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
 import org.nrg.populate.xnat_objects.extensions.experiments.DefaultSessionExtension
 import org.nrg.testing.CollectionUtils
-import org.nrg.testing.HttpUtils
 import org.nrg.xnat.enums.Gender
 import org.nrg.xnat.pogo.Project
 import org.nrg.xnat.pogo.Subject
 import org.nrg.xnat.pogo.experiments.ImagingSession
 import org.nrg.xnat.pogo.experiments.SubjectAssessor
 
-import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.Paths
 
 class TciaProcessor {
 
-    List<String> readCollectionNames() {
-        queryEndpoint('getCollectionValues', ['format' : 'json']).then().assertThat().statusCode(200).and().extract().jsonPath().getList('Collection')
-    }
+    private TciaApiClient apiClient = new TciaApiClient()
 
     List<TciaStudy> readStudies(String collection, List<TciaDataFilter> filters) {
-        final List<TciaStudy> studies = queryEndpoint('getPatientStudy', ['format' : 'json', 'Collection' : collection]).then().assertThat().statusCode(200).and().extract().response().as(TciaStudy[])
-        final List<TciaSeries> series = queryEndpoint('getSeries', ['format' : 'json', 'Collection' : collection]).then().assertThat().statusCode(200).and().extract().response().as(TciaSeries[])
+        final List<TciaStudy> studies = apiClient.readStudiesInCollection(collection)
+        final List<TciaSeries> series = apiClient.readSeriesInCollection(collection)
         studies.each { study ->
             study.setSeries(series.findAll { seriesObject ->
                 seriesObject.studyInstanceUID == study.studyInstanceUID
@@ -60,31 +54,26 @@ class TciaProcessor {
     void processProjects() {
         tciaProjects().each { project ->
             final TciaSpec tciaSpec = (project.extension as XPopProjectSetupExtension).tciaSpec
-            final Path dataPath = Paths.get(PathUtils.defaultPathForData(project.id))
-            dataPath.toFile().mkdirs()
-
             tciaSpec.collections.each { collection ->
                 readStudies(collection, tciaSpec.filters).each { study ->
                     final String xnatSubjectLabel = study.resolveName(tciaSpec.subjectNaming)
                     final Subject xnatSubject = project.subjects.find { it.label == xnatSubjectLabel } ?: readNewSubject(project, xnatSubjectLabel, study)
                     project.addSubject(xnatSubject)
-
                     final String xnatSessionLabel = study.resolveName(tciaSpec.sessionNaming)
-                    final Path sessionZip = dataPath.resolve("${xnatSessionLabel}.zip")
-                    if (!sessionZip.toFile().exists()) {
-                        final Path sessionDir = Files.createTempDirectory(xnatSessionLabel)
-                        study.series.each { series ->
-                            println("Pulling series ${series.seriesInstanceUID} from TCIA...")
-                            final Path zip = Files.createTempFile(sessionDir, series.seriesInstanceUID, '.zip')
-                            final Response response = queryEndpoint('getImage', ['SeriesInstanceUID' : series.seriesInstanceUID])
-                            HttpUtils.saveBinaryResponseToFile(response, zip.toFile())
-                        }
-                        Globals.antBuilder.zip(basedir: sessionDir, destfile: sessionZip)
-                    }
+                    cacheStudyInProject(project, study, xnatSessionLabel)
                     final ImagingSession xnatSession = new ImagingSession(project, xnatSubject, xnatSessionLabel)
                     xnatSubject.addExperiment(xnatSession.extension(new DefaultSessionExtension(xnatSession)) as SubjectAssessor)
                 }
             }
+        }
+    }
+
+    void cacheStudyInProject(Project project, TciaStudy study, String sessionLabel) {
+        final Path dataPath = Paths.get(PathUtils.defaultPathForData(project.id))
+        dataPath.toFile().mkdirs()
+        final File sessionZip = dataPath.resolve("${sessionLabel}.zip").toFile()
+        if (!sessionZip.exists()) {
+            apiClient.downloadStudyToFile(study.studyInstanceUID, study.series*.seriesInstanceUID, sessionZip)
         }
     }
 
@@ -104,10 +93,6 @@ class TciaProcessor {
 
     private List<Project> tciaProjects() {
         Globals.projects.findAll { (it.extension as XPopProjectSetupExtension).tciaSpec != null }
-    }
-
-    Response queryEndpoint(String endpoint, Map<String, ?> queryParams) {
-        RestAssured.given().queryParams(queryParams).get("https://services.cancerimagingarchive.net/services/v3/TCIA/query/${endpoint}")
     }
 
 }

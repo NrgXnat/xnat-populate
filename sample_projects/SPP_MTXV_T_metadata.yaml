@@ -4,6 +4,8 @@ title : SPP MTXV Clinical Trial
 keywords : clinical trial subject pool share sharing
 description : Phase II clinical trial for drug MTXV performed at SPP facility.
 aliases : [MTXV, SPP_MTXV, MTXV_T]
+anon :
+    file : anon_scripts/spp.das
 secondarySubjects :
     SPP_0x5533ff :
         sessions : [SPP_0x5533ff_MR1, SPP_0x5533ff_MR2]

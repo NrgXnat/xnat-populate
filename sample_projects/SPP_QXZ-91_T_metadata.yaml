@@ -4,15 +4,56 @@ title : SPP QXZ-91 Clinical Trial
 keywords : clinical trial subject pool share sharing
 description : Phase III clinical trial for drug QXZ-91 performed at SPP facility.
 aliases : [QXZ-91, SPP_QXZ-91, QXZ-91_T]
+src : empty
+anon :
+    file : anon_scripts/spp.das
 secondarySubjects :
     SPP_0x5533ff :
-        sessions : [SPP_0x5533ff_PETCT, SPP_0x5533ff_CT]
+        complexSessions :
+            SPP_0x5533ff_PETCT :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.9823.8001.168010074005693207781161199642
+            SPP_0x5533ff_CT :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.9823.8001.179473114074420771541114389884
     SPP_0xff2fb3 :
-        sessions : [SPP_0xff2fb3_PETCT, SPP_0xff2fb3_CT]
+        complexSessions :
+            SPP_0xff2fb3_PETCT :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.9823.8001.106964111581804724282366969384
+            SPP_0xff2fb3_CT :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.9823.8001.247936546542408592020923456738
     SPP_0x0d9bc8 :
-        sessions : [SPP_0x0d9bc8_PETCT, SPP_0x0d9bc8_CT]
+        complexSessions :
+            SPP_0x0d9bc8_PETCT :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.9823.8001.352835739516280657940274427270
+            SPP_0x0d9bc8_CT :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.9823.8001.492907409555797867793347280604
+                    seriesInstanceUIDs :
+                        - 1.3.6.1.4.1.14519.5.2.1.9823.8001.614436921315809125477561439833
+                        - 1.3.6.1.4.1.14519.5.2.1.9823.8001.949805677342965918955419760119
     SPP_0x220790 :
-        sessions : [SPP_0x220790_PETCT, SPP_0x220790_CT]
+        complexSessions :
+            SPP_0x220790_PETCT :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.9823.8001.953257673403725970960326437957
+            SPP_0x220790_CT :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.9823.8001.124757823774264144507589669495
+                    seriesInstanceUIDs :
+                        - 1.3.6.1.4.1.14519.5.2.1.9823.8001.142200613243847448013651925887
+                        - 1.3.6.1.4.1.14519.5.2.1.9823.8001.230662850585477733481451911959
 users :
     owners : [sppQxzOwner, sppAll]
     members : [sppQxzMember]
