@@ -10,7 +10,7 @@ __Behavior_DB__: Contains various non-imaging subject assessors (shipped with XN
 
 __BJC_Pat/BJC_Pat_Res__: These two projects contain DICOM that was identical on upload. The difference is that BJC_Pat contains an anonymization script, while BJC_Pat_Res does not. Hence, the BJC_Pat_Res project contains sessions with “PHI” (faked PHI of Charlie, Jenny, and Rick), while the corresponding data can be viewed in BJC_Pat to see how the anonymization script added removed the PHI. Reason for inclusion: anonymization.
 
-__BMN_Pilot__: Contains data from the TCIA’s Breast-MRI-NACT-Pilot project. Reason for inclusion: data quality, highly realistic data, realistic project description, modality diversity (SEG modality scans under MR session).
+__BMN_Pilot__: Contains data from the TCIA’s Breast-MRI-NACT-Pilot project, including the description copied from the summary of the collection on TCIA. Reason for inclusion: data quality, highly realistic data, realistic project description, modality diversity (SEG modality scans under MR session).
 
 __Card_001__: Contains cardiac imaging data. Reason for inclusion: modality diversity (NM modality).
 
