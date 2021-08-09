@@ -1,5 +1,6 @@
 package org.nrg.populate.xnat_objects.extensions.experiments
 
+import org.nrg.xnat.interfaces.XnatInterface
 import org.nrg.xnat.pogo.Project
 import org.nrg.xnat.pogo.Subject
 import org.nrg.xnat.pogo.experiments.ImagingSession
@@ -17,8 +18,8 @@ class SmuggledSessionExtension extends DefaultSessionExtension {
     }
 
     @Override
-    void create(Project project, Subject subject) {
-        super.create(project, subject) // add all data
+    void create(XnatInterface xnatInterface, Project project, Subject subject) {
+        super.create(xnatInterface, project, subject) // add all data
         xnatInterface.deleteScan(project, subject, parentObject as ImagingSession, new Scan().id('TEMP'))
     }
 

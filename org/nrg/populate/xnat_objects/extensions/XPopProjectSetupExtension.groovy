@@ -7,6 +7,7 @@ import org.nrg.populate.util.YamlUtils
 import org.nrg.populate.xnat_collections.Pipelines
 import org.nrg.populate.xnat_objects.ContainerRegistry
 import org.nrg.populate.xnat_objects.Pipeline
+import org.nrg.xnat.interfaces.XnatInterface
 import org.nrg.xnat.pogo.AnonScript
 import org.nrg.xnat.pogo.Project
 import org.nrg.xnat.pogo.containers.Command
@@ -38,7 +39,7 @@ class XPopProjectSetupExtension extends ProjectQueryPutExtension {
     private final List<String> pluginDependencies = []
 
     XPopProjectSetupExtension(Project project) {
-        super(Globals.xnatClient, project)
+        super(project)
     }
 
     Map<String, Map<String, String>> getPipelineMaps() {
@@ -104,11 +105,11 @@ class XPopProjectSetupExtension extends ProjectQueryPutExtension {
     }
 
     @Override
-    void create() {
-        super.create()
+    void create(XnatInterface xnatInterface) {
+        super.create(xnatInterface)
         if (anonScript != null) {
-            Globals.xnatClient.setProjectAnonScript(parentObject, anonScript)
-            Globals.xnatClient.enableProjectAnonScript(parentObject)
+            xnatInterface.setProjectAnonScript(parentObject, anonScript)
+            xnatInterface.enableProjectAnonScript(parentObject)
         }
         readPipelines()
         pipelines.each { pipeline ->

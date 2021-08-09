@@ -5,6 +5,7 @@ import org.nrg.populate.util.ConsoleUtils
 import org.nrg.populate.util.Globals
 import org.nrg.populate.xnat_objects.ContainerRegistry
 import org.nrg.populate.xnat_objects.extensions.XPopProjectSetupExtension
+import org.nrg.xnat.interfaces.XnatInterface
 import org.nrg.xnat.pogo.Project
 import org.nrg.xnat.pogo.Subject
 import org.nrg.xnat.pogo.containers.Wrapper
@@ -19,18 +20,18 @@ class DefaultSessionExtension extends SessionImportExtension {
     Map<String, Map<String, String>> containers = [:]
 
     DefaultSessionExtension(ImagingSession session) {
-        super(Globals.xnatClient, session, null)
+        super(session, null)
     }
 
-    Map getDefaultPipelineParams(Project project, Subject subject) {
+    Map getDefaultPipelineParams(XnatInterface xnatInterface, Project project, Subject subject) {
         ['project': project.id, 'subject': xnatInterface.getAccessionNumber(subject), 'xnat_id': xnatInterface.getAccessionNumber(parentObject as SubjectAssessor), 'sessionId': parentObject.label]
     }
 
     @Override
-    void create(Project project, Subject subject) {
+    void create(XnatInterface xnatInterface, Project project, Subject subject) {
         setSessionZip(resolveZipPath(project))
         try {
-            super.create(project, subject)
+            super.create(xnatInterface, project, subject)
             println("Imaging session '${parentObject}' successfully created")
         } catch (Exception | Error e) {
             ConsoleUtils.warn("WARNING: failed to upload session ${parentObject.label} due to: ${e}")
@@ -45,7 +46,7 @@ class DefaultSessionExtension extends SessionImportExtension {
         }
 
         pipelines.each { pipeline, params ->
-            final Map pipelineParams = getDefaultPipelineParams(project, subject)
+            final Map pipelineParams = getDefaultPipelineParams(xnatInterface, project, subject)
             pipelineParams.putAll(params)
 
             xnatInterface.queryBase().queryParams(pipelineParams).post(xnatInterface.formatRestUrl("/projects/${project}/pipelines/${pipeline}/experiments/${parentObject}")).then().assertThat().statusCode(200)

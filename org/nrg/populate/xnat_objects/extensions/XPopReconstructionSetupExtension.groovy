@@ -1,6 +1,5 @@
 package org.nrg.populate.xnat_objects.extensions
 
-import org.nrg.populate.util.Globals
 import org.nrg.xnat.interfaces.XnatInterface
 import org.nrg.xnat.pogo.Project
 import org.nrg.xnat.pogo.Reconstruction
@@ -11,12 +10,12 @@ import org.nrg.xnat.pogo.extensions.reconstruction.ReconstructionQueryPutExtensi
 class XPopReconstructionSetupExtension extends ReconstructionQueryPutExtension {
 
     XPopReconstructionSetupExtension(Reconstruction reconstruction) {
-        super(Globals.xnatClient, reconstruction)
+        super(reconstruction)
     }
 
     @Override
-    void create(Project project, Subject subject, ImagingSession session) {
-        super.create(project, subject, session)
+    void create(XnatInterface xnatInterface, Project project, Subject subject, ImagingSession session) {
+        super.create(xnatInterface, project, subject, session)
         println("Reconstruction '${parentObject.label}' successfully created.")
     }
 

@@ -17,4 +17,3 @@ pi :
 injectors :
     - type : simple_session_inject
       archetype : $subjectLabel_MR1
-

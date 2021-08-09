@@ -27,6 +27,7 @@ import org.nrg.populate.xnat_objects.extensions.experiments.export.NonImporterSe
 import org.nrg.populate.xnat_objects.extensions.experiments.export.SimpleSessionAssessorExportExtension
 import org.nrg.populate.xnat_objects.extensions.experiments.export.SimpleSessionExtension
 import org.nrg.testing.CollectionUtils
+import org.nrg.xnat.XnatConnectionConfig
 import org.nrg.xnat.interfaces.XnatInterface
 import org.nrg.xnat.pogo.Extension
 import org.nrg.xnat.pogo.PluginRegistry
@@ -51,7 +52,7 @@ class XnatDriver {
     private boolean previousDataDeleted = false
 
     XnatDriver(String username, String password, String url, boolean insecure, boolean skipUserCreation) {
-        restClient = XnatInterface.authenticate(url, username, password, insecure)
+        restClient = XnatInterface.authenticate(url, username, password, new XnatConnectionConfig(allowInsecureSSL: insecure))
         restClient.disableAdminCheck()
         restClient.setServerIssueRetryCount(5)
         Globals.xnatClient = restClient
@@ -168,7 +169,7 @@ class XnatDriver {
         createUsers()
 
         projects.each { project -> // create each project first so sharing will go fine
-            new ProjectQueryPutExtension(Globals.xnatClient, new Project(project.id)).create()
+            new ProjectQueryPutExtension(new Project(project.id)).create(Globals.xnatClient)
             println("Project '${project}' successfully created")
         }
 

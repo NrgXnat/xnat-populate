@@ -41,7 +41,6 @@ subjects :
         complexSessions :
             R9Q_BW_a10_AU :
                 src : smuggled
-        
 pi :
     title : Dr
     firstname : Big
