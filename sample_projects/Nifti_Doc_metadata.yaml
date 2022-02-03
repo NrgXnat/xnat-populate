@@ -14,6 +14,9 @@ subjects :
         handedness : Left
         complexSessions :
             ZZ083108A :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.2.840.113619.2.176.3596.3079230.6903.1220203380.118
                 scans :
                     2 :
                         xsiType : "xnat:mrScanData"
@@ -25,6 +28,9 @@ subjects :
         handedness : Right
         complexSessions :
             ZZ090708B :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.2.840.113619.2.176.3596.3364522.7782.1220802412.61
                 scans :
                     2 :
                         xsiType : "xnat:mrScanData"
@@ -33,6 +39,9 @@ subjects :
     ZZ_F3_NCI_Wk2 :
         complexSessions :
             ZZ092108A :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.2.840.113619.2.176.3596.3364522.7055.1222004035.635
                 scans :
                     3 :
                         xsiType : "xnat:mrScanData"
@@ -46,3 +55,6 @@ injectors :
       archetype :
           dcm2niix :
               scan : "/archive/experiments/$sessionId/scans/$scanLabel"
+    - type: tcia_url
+      tciaUrl: https://wiki.cancerimagingarchive.net/display/Public/RIDER+PHANTOM+MRI
+src : empty

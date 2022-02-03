@@ -4,51 +4,82 @@ title : CT, CR, DX Chest Imaging from Q3
 keywords : CT CR Chest Q3
 description : This project contains CT, CR, and DX imaging data of both healthy patients, and those who developed lung cancer after smoking.
 subjects :
-    P1 :
-        yob : 1980
-        gender : Male
-        handedness : right
-        sessions : [P1]
     LIDC-IDRI-0001 :
         yob : 1970
         gender : Female
         handedness : right
         weight : 160
         height : 68
-        sessions : [LIDC-IDRI-0001_DX, LIDC-IDRI-0001_CT]
+        complexSessions :
+            LIDC-IDRI-0001_DX :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.6279.6001.175012972118199124641098335511
+            LIDC-IDRI-0001_CT :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.6279.6001.298806137288633453246975630178
     LIDC-IDRI-0002 :
         yob : 1975
         gender : Female
         handedness : ambidextrous
         weight : 120
         height : 62
-        sessions : [LIDC-IDRI-0002_DX, LIDC-IDRI-0002_CT]
+        complexSessions :
+            LIDC-IDRI-0002_DX :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.6279.6001.116951808801102574107980626851
+            LIDC-IDRI-0002_CT :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.6279.6001.490157381160200744295382098329
     LIDC-IDRI-0003 :
         yob : 1975
         gender : Male
         handedness : right
         weight : 185
         height : 72
-        sessions : [LIDC-IDRI-0003_DX]
+        complexSessions :
+            LIDC-IDRI-0003_DX :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.6279.6001.202063331127272747815344359141
     LIDC-IDRI-0004 :
         yob : 1950
         gender : Female
         handedness : left
-        sessions : [LIDC-IDRI-0004_CT, LIDC-IDRI-0004_CR]
+        complexSessions :
+            LIDC-IDRI-0004_CT :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.6279.6001.191425307197546732281885591780
+            LIDC-IDRI-0004_CR :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.6279.6001.270617793094907821983261388534
     LIDC-IDRI-0005 :
         yob : 1990
         gender : Female
         handedness : right
         weight : 160
         height : 68
-        sessions : [LIDC-IDRI-0005]
+        complexSessions :
+            LIDC-IDRI-0005 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.6279.6001.190188259083742759886805142125
     LIDC-IDRI-0010 :
         yob : 1935
         gender : Male
         handedness : left
         weight : 115
         height : 64
-        sessions : [LIDC-IDRI-0010]
+        complexSessions :
+            LIDC-IDRI-0010 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.6279.6001.960701544671498279151666937629
     LIDC-IDRI-0011 :
         yob : 1980
         gender : Female
@@ -56,32 +87,69 @@ subjects :
         weight : 120
         height : 65
         sessions : [LIDC-IDRI-0011_DX, LIDC-IDRI-0011_CT]
+        complexSessions :
+            LIDC-IDRI-0011_DX :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.6279.6001.129840843404397934344911355602
+            LIDC-IDRI-0011_CT :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.6279.6001.292628672046109312619048073568
     LIDC-IDRI-0012 :
         yob : 1955
         gender : Male
         handedness : right
-        sessions : [LIDC-IDRI-0012]
+        complexSessions :
+            LIDC-IDRI-0012 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.6279.6001.234120235997503955698755550667
     LIDC-IDRI-0013 :
-        sessions : [LIDC-IDRI-0013_DX, LIDC-IDRI-0013_CT]
+        complexSessions :
+            LIDC-IDRI-0013_DX :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.6279.6001.300300407244135323066488787109
+            LIDC-IDRI-0013_CT :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.6279.6001.331662654015358587276208254750
     LIDC-IDRI-0014 :
         yob : 1958
         gender : Male
         handedness : right
         weight : 250
         height : 73
-        sessions : [LIDC-IDRI-0014]
+        complexSessions :
+            LIDC-IDRI-0014 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.6279.6001.297491710261529399075427138612
     LIDC-IDRI-0015 :
         yob : 1976
         gender : Male
         handedness : right
         weight : 187
         height : 68
-        sessions : [LIDC-IDRI-0015]
+        complexSessions :
+            LIDC-IDRI-0015 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.6279.6001.213083367261358190328053711353
     LIDC-IDRI-0019 :
         yob : 1966
         gender : Male
-        sessions : [LIDC-IDRI-0019]
+        complexSessions :
+            LIDC-IDRI-0019 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.6279.6001.570861972342030356759331781072
 pi :
     title : Dr.
     firstname : Greg
     lastname : House
+injectors :
+    - type : tcia_url
+      tciaUrl : https://wiki.cancerimagingarchive.net/display/Public/LIDC-IDRI
+src : empty

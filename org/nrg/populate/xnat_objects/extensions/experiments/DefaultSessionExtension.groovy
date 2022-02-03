@@ -1,6 +1,6 @@
 package org.nrg.populate.xnat_objects.extensions.experiments
 
-import com.jayway.restassured.http.ContentType
+import io.restassured.http.ContentType
 import org.nrg.populate.util.ConsoleUtils
 import org.nrg.populate.util.Globals
 import org.nrg.populate.xnat_objects.ContainerRegistry

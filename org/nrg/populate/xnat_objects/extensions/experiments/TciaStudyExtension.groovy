@@ -21,7 +21,7 @@ class TciaStudyExtension extends DefaultSessionExtension {
     @Override
     void create(XnatInterface xnatInterface, Project project, Subject subject) {
         final TciaStudy study = new TciaStudy(studyInstanceUID : tciaStudyRequest.studyInstanceUID, series : tciaStudyRequest.seriesInstanceUIDs.collect { new TciaSeries(seriesInstanceUID : it) })
-        new TciaProcessor().cacheStudyInProject(project, study, parentObject.label)
+        new TciaProcessor().cacheStudyInProject(project, study, parentObject.label, tciaStudyRequest.localDicomMod)
         if (primary) {
             super.create(xnatInterface, project, subject)
         } else {

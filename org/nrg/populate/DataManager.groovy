@@ -1,8 +1,8 @@
 package org.nrg.populate
 
-import com.jayway.restassured.RestAssured
+import io.restassured.RestAssured
 import org.nrg.populate.enums.ActionRequired
-import org.nrg.populate.tcia.TciaProcessor
+import org.nrg.populate.tcia.TciaApiClient
 import org.nrg.populate.tcia.TciaSpec
 import org.nrg.populate.util.ConsoleUtils
 import org.nrg.populate.util.Globals
@@ -49,8 +49,8 @@ class DataManager {
 
         List<Project> projectList = YamlUtils.deserializeProjects(projects, this)
         if (tciaIds.size() > 0) {
-            final TciaProcessor tciaProcessor = new TciaProcessor()
-            final List<String> allCollections = tciaProcessor.readCollectionNames()
+            final TciaApiClient tciaApiClient = new TciaApiClient()
+            final List<String> allCollections = tciaApiClient.readCollectionNames()
             tciaIds.each { tciaId ->
                 final String matchedId = allCollections.find { possibleMatch ->
                     possibleMatch.equalsIgnoreCase(tciaId)

@@ -2,15 +2,11 @@ package org.nrg.populate.jackson.serializers
 
 import com.fasterxml.jackson.core.JsonGenerator
 import com.fasterxml.jackson.databind.SerializerProvider
-import org.nrg.populate.xnat_objects.experiments.SimpleSession
-import org.nrg.populate.xnat_objects.extensions.experiments.export.DefaultSessionExportExtension
 import org.nrg.populate.xnat_objects.extensions.experiments.export.SimpleSessionExtension
 import org.nrg.populate.xnat_objects.extensions.experiments.export.SubjectAssessorExportExtension
 import org.nrg.xnat.jackson.serializers.SubjectSerializer
 import org.nrg.xnat.pogo.Subject
-import org.nrg.xnat.pogo.experiments.Experiment
 import org.nrg.xnat.pogo.experiments.ImagingSession
-import org.nrg.xnat.pogo.experiments.NonimagingAssessor
 import org.nrg.xnat.pogo.experiments.SubjectAssessor
 
 @SuppressWarnings("GroovyAssignabilityCheck")

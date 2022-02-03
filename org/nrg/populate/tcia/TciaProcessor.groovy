@@ -1,6 +1,7 @@
 package org.nrg.populate.tcia
 
 import org.nrg.populate.tcia.filter.TciaDataFilter
+import org.nrg.populate.tcia.filter.patient.TciaPatientFilter
 import org.nrg.populate.tcia.filter.series.TciaSeriesFilter
 import org.nrg.populate.tcia.filter.study.TciaStudyFilter
 import org.nrg.populate.util.Globals
@@ -22,65 +23,86 @@ class TciaProcessor {
 
     private TciaApiClient apiClient = new TciaApiClient()
 
-    List<TciaStudy> readStudies(String collection, List<TciaDataFilter> filters) {
-        final List<TciaStudy> studies = apiClient.readStudiesInCollection(collection)
-        final List<TciaSeries> series = apiClient.readSeriesInCollection(collection)
-        studies.each { study ->
-            study.setSeries(series.findAll { seriesObject ->
-                seriesObject.studyInstanceUID == study.studyInstanceUID
-            })
-        }
-
+    List<TciaPatient> readPatients(String collection, List<TciaDataFilter> filters) {
         final List<TciaStudyFilter> studyFilters = CollectionUtils.ofType(filters, TciaStudyFilter)
         final List<TciaSeriesFilter> seriesFilters = CollectionUtils.ofType(filters, TciaSeriesFilter)
+        final List<TciaPatient> patients = apiClient.readPatientsInCollection(collection)
+        println("List of patients from TCIA collection ${collection} has been read. Found patients: ${patients.size()}")
+        final List<TciaSeries> allSeriesInCollection = apiClient.readSeriesInCollection(collection)
 
-        studyFilters.each { filter ->
-            filter.filter(studies)
-        }
-
-        studies.each { study ->
-            seriesFilters.each { filter ->
-                filter.filter(study.series)
+        final List<TciaPatientFilter> patientFilters = CollectionUtils.ofType(filters, TciaPatientFilter)
+        if (!patientFilters.isEmpty()) {
+            println("Filtering list of patients from collection ${collection}...")
+            patientFilters.each { filter ->
+                filter.filter(patients)
             }
+            println("Patient filtering complete for collection ${collection}. Remaining number of patients: ${patients.size()}")
         }
 
-        studies.removeIf { study ->
-            study.series.isEmpty()
+        patients.eachWithIndex { patient, index ->
+            final List<TciaStudy> studies = []
+            if (TciaMetadataCache.studiesAlreadyCachedFor(collection, patient.patientID)) {
+                studies.addAll(TciaMetadataCache.readStudiesFromCache(collection, patient.patientID))
+                println("List of studies for ${patient.patientID} has been read from local cache...")
+            } else {
+                println("Querying TCIA for studies for patient ${patient.patientID}...")
+                studies.addAll(apiClient.readStudiesForPatient(collection, patient.patientID))
+                TciaMetadataCache.cacheStudies(studies)
+            }
+            println("Found ${studies.size()} studies. Collection progress: [${index + 1}/${patients.size()}]......")
+            studies.each { study ->
+                study.setSeries(allSeriesInCollection.findAll { seriesObject ->
+                    seriesObject.studyInstanceUID == study.studyInstanceUID
+                })
+            }
+            studyFilters.each { filter ->
+                filter.filter(studies)
+            }
+            studies.each { study ->
+                seriesFilters.each { filter ->
+                    filter.filter(study.series)
+                }
+            }
+            studies.removeIf { study ->
+                study.series.isEmpty()
+            }
+            patient.setStudies(studies)
         }
-
-        studies
+        patients
     }
 
     void processProjects() {
         tciaProjects().each { project ->
             final TciaSpec tciaSpec = (project.extension as XPopProjectSetupExtension).tciaSpec
             tciaSpec.collections.each { collection ->
-                readStudies(collection, tciaSpec.filters).each { study ->
-                    final String xnatSubjectLabel = study.resolveName(tciaSpec.subjectNaming)
-                    final Subject xnatSubject = project.subjects.find { it.label == xnatSubjectLabel } ?: readNewSubject(project, xnatSubjectLabel, study)
+                readPatients(collection, tciaSpec.filters).each { patient ->
+                    final String xnatSubjectLabel = patient.resolveName(tciaSpec.subjectNaming)
+                    final Subject xnatSubject = project.subjects.find { it.label == xnatSubjectLabel } ?: readNewSubject(project, xnatSubjectLabel, patient)
                     project.addSubject(xnatSubject)
-                    final String xnatSessionLabel = study.resolveName(tciaSpec.sessionNaming)
-                    cacheStudyInProject(project, study, xnatSessionLabel)
-                    final ImagingSession xnatSession = new ImagingSession(project, xnatSubject, xnatSessionLabel)
-                    xnatSubject.addExperiment(xnatSession.extension(new DefaultSessionExtension(xnatSession)) as SubjectAssessor)
+                    patient.studies.each { study ->
+                        final String xnatSessionLabel = study.resolveName(tciaSpec.sessionNaming)
+                        cacheStudyInProject(project, study, xnatSessionLabel)
+                        final ImagingSession xnatSession = new ImagingSession(project, xnatSubject, xnatSessionLabel)
+                        xnatSubject.addExperiment(xnatSession.extension(new DefaultSessionExtension(xnatSession)) as SubjectAssessor)
+                    }
                 }
             }
         }
     }
 
-    void cacheStudyInProject(Project project, TciaStudy study, String sessionLabel) {
+    void cacheStudyInProject(Project project, TciaStudy study, String sessionLabel, LocalDicomMod localDicomMod = null) {
         final Path dataPath = Paths.get(PathUtils.defaultPathForData(project.id))
         dataPath.toFile().mkdirs()
         final File sessionZip = dataPath.resolve("${sessionLabel}.zip").toFile()
         if (!sessionZip.exists()) {
-            apiClient.downloadStudyToFile(study.studyInstanceUID, study.series*.seriesInstanceUID, sessionZip)
+            apiClient.downloadStudyToFile(study.studyInstanceUID, study.series*.seriesInstanceUID, sessionZip, localDicomMod)
         }
     }
 
-    private Subject readNewSubject(Project project, String label, TciaStudy study) {
+    private Subject readNewSubject(Project project, String label, TciaPatient patient) {
         final Subject subject = new Subject(project, label)
         subject.extension(new DefaultSubjectExtension(subject))
-        switch (study.patientSex) {
+        switch (patient.patientSex) {
             case ['M', 'm', 'Male', 'Masculino'] :
                 subject.gender = Gender.MALE
                 break
@@ -88,7 +110,7 @@ class TciaProcessor {
                 subject.gender = Gender.FEMALE
                 break
         }
-        subject.src("TCIA (${study.collection})")
+        subject.src("TCIA (${patient.collection})")
     }
 
     private List<Project> tciaProjects() {

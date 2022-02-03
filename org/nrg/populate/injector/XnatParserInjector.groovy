@@ -19,7 +19,8 @@ import org.nrg.populate.injector.injectors.*
         @JsonSubTypes.Type(value = XnatTemplatizedScanContainerInjector, name = 'scan_container_inject'),
         @JsonSubTypes.Type(value = XnatTemplatizedSessionContainerInjector, name = 'session_container_inject'),
         @JsonSubTypes.Type(value = XnatTemplatizedScanInjector, name = 'scan_inject'),
-        @JsonSubTypes.Type(value = XnatScanResourceInjector, name = 'scan_resource_inject')
+        @JsonSubTypes.Type(value = XnatScanResourceInjector, name = 'scan_resource_inject'),
+        @JsonSubTypes.Type(value = TciaUrlInjector, name = 'tcia_url')
 ])
 trait XnatParserInjector {
 

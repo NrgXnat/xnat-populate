@@ -11,7 +11,19 @@ subjects :
         handedness : right
         weight : 160
         height : 68
-        sessions : [UCSF-BR-01_v00, UCSF-BR-01_v01, UCSF-BR-01_v02]
+        complexSessions :
+            UCSF-BR-01_v00 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.7695.2311.149062113210329066541268906955
+            UCSF-BR-01_v01 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.7695.2311.106039727348255984980483774237
+            UCSF-BR-01_v02 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.7695.2311.318556327218219032882988916934
     09_Breast-MRI-NACT-Pilot :
         yob : 1936
         gender : Female
@@ -19,7 +31,15 @@ subjects :
         handedness : right
         weight : 132
         height : 64
-        sessions : [UCSF-BR-09_v00, UCSF-BR-09_v01]
+        complexSessions :
+            UCSF-BR-09_v00 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.7695.2311.291922648149495231715900713001
+            UCSF-BR-09_v01 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.7695.2311.983316108363280285019358011580
     19_Breast-MRI-NACT-Pilot :
         yob : 1935
         gender : Female
@@ -27,7 +47,23 @@ subjects :
         handedness : left
         weight : 130
         height : 65
-        sessions : [UCSF-BR-19_v00, UCSF-BR-19_v01, UCSF-BR-19_v02, UCSF-BR-19_v03]
+        complexSessions :
+            UCSF-BR-19_v00 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.7695.2311.302731634605002526587946575132
+            UCSF-BR-19_v01 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.7695.2311.174001267666439952125613362389
+            UCSF-BR-19_v02 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.7695.2311.117141466227760473619537246008
+            UCSF-BR-19_v03 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.7695.2311.137708579611445920476534068722
     67_Breast-MRI-NACT-Pilot :
         yob : 1940
         gender : Female
@@ -35,9 +71,17 @@ subjects :
         handedness : right
         weight : 119
         height : 60
-        sessions : [UCSF-BR-67_v01]
+        complexSessions :
+            UCSF-BR-67_v01 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.7695.2311.325190280320292036176932213595
 pi :
     title : Dr
     firstname : Gustav
     lastname : Holst
 investigators : [{firstname : Jens, lastname : Aasgaard}, {firstname : Arthur, lastname : Compton}]
+injectors :
+    - type : tcia_url
+      tciaUrl : https://wiki.cancerimagingarchive.net/display/Public/Breast-MRI-NACT-Pilot
+src : empty

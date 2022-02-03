@@ -7,48 +7,126 @@ subjects :
     UCSF-BR-20 :
         gender : female
         yob : 1936
-        sessions : [UCSF-BR-20_T3]
+        complexSessions :
+            UCSF-BR-20_T3 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.7695.2311.111834549769677967888817025865
+                    localDicomMod :
+                        mods :
+                            '00084000' : https://wiki.cancerimagingarchive.net/display/Public/Breast-MRI-NACT-Pilot
     UCSF-BR-21 :
         gender : female
         yob : 1959
-        sessions : [UCSF-BR-21_T2]
+        complexSessions :
+            UCSF-BR-21_T2 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.7695.2311.180979195108261791268929954250
+                    localDicomMod :
+                        mods :
+                            '00084000' : https://wiki.cancerimagingarchive.net/display/Public/Breast-MRI-NACT-Pilot
     UCSF-BR-22 :
         gender : female
         yob : 1930
-        sessions : [UCSF-BR-22_T3]
+        complexSessions :
+            UCSF-BR-22_T3 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.7695.2311.222335808137249921840107283797
+                    localDicomMod :
+                        mods :
+                            '00084000' : https://wiki.cancerimagingarchive.net/display/Public/Breast-MRI-NACT-Pilot
     UCSF-BR-23 :
         gender : female
         yob : 1958
-        sessions : [UCSF-BR-23_T2]
+        complexSessions :
+            UCSF-BR-23_T2 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.7695.2311.206906590372641192126928602968
+                    localDicomMod :
+                        mods :
+                            '00084000' : https://wiki.cancerimagingarchive.net/display/Public/Breast-MRI-NACT-Pilot
     UCSF-BR-30 :
         gender : female
         yob : 1936
-        sessions : [UCSF-BR-30_T1]
+        complexSessions :
+            UCSF-BR-30_T1 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.7695.2311.159927533244511947005239276076
+                    localDicomMod :
+                        mods :
+                            '00084000' : https://wiki.cancerimagingarchive.net/display/Public/Breast-MRI-NACT-Pilot
     UCSF-BR-33 :
         gender : female
         yob : 1934
-        sessions : [UCSF-BR-33_T1]
+        complexSessions :
+            UCSF-BR-33_T1 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.7695.2311.305054593142705182345291856148
+                    localDicomMod :
+                        mods :
+                            '00084000' : https://wiki.cancerimagingarchive.net/display/Public/Breast-MRI-NACT-Pilot
     UCSF-BR-34 :
         gender : female
         yob : 1942
-        sessions : [UCSF-BR-34_T1]
+        complexSessions :
+            UCSF-BR-34_T1 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.7695.2311.114075525797810721581267349488
+                    localDicomMod :
+                        mods :
+                            '00084000' : https://wiki.cancerimagingarchive.net/display/Public/Breast-MRI-NACT-Pilot
     UCSF-BR-40 :
         gender : female
         yob : 1930
-        sessions : [UCSF-BR-40_T1]
+        complexSessions :
+            UCSF-BR-40_T1 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.7695.2311.147786845324948348400651599528
+                    localDicomMod :
+                        mods :
+                            '00084000' : https://wiki.cancerimagingarchive.net/display/Public/Breast-MRI-NACT-Pilot
     QIN-HEADNECK-01-0017 :
         gender : male
         yob : 1930
-        sessions : [QIN-HEADNECK-01-0017]
+        complexSessions :
+            QIN-HEADNECK-01-0017 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.2744.7002.320962618594623308366303705960
+                    localDicomMod :
+                        mods :
+                            '00084000' : https://wiki.cancerimagingarchive.net/display/Public/QIN-HEADNECK
     QIN-HEADNECK-01-0028 :
         gender : female
         yob : 1950
-        sessions : [QIN-HEADNECK-01-0028]
+        complexSessions :
+            QIN-HEADNECK-01-0028 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.2744.7002.613549422854290430365442216891
+                    localDicomMod :
+                        mods :
+                            '00084000' : https://wiki.cancerimagingarchive.net/display/Public/QIN-HEADNECK
     "4482356" :
         gender : male
         yob : 1956
-        sessions : ["4482356"]
+        complexSessions :
+            "4482356" :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.2.840.113745.101000.1186002.40721.8111.13846623
+                    localDicomMod :
+                        mods :
+                            '00084000' : https://wiki.cancerimagingarchive.net/display/Public/Lung+Phantom
 pi :
     title : Mr
     firstname : David
     lastname : Maffitt
+src : empty

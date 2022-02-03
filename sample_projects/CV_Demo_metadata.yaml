@@ -13,6 +13,9 @@ subjects :
             WearsGlasses : true
         complexSessions :
             CV_0001-MR :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.3344.2526.245953756485237239140173875771
                 customVariables :
                     MotionCoefficient : 0.371
                     NumROIs : 4
@@ -25,6 +28,9 @@ subjects :
             WearsGlasses : false
         complexSessions :
             CV_0002-MR :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.3344.2526.226698514111474731370866671886
                 customVariables :
                     MotionCoefficient : 0.842
                     NumROIs : 0
@@ -37,6 +43,9 @@ subjects :
             WearsGlasses : true
         complexSessions :
             CV_0003-MR :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.3344.2526.286725955941463609157763715744
                 customVariables :
                     MotionCoefficient : 0.029
                     NumROIs : 11
@@ -75,3 +84,7 @@ variableSets :
           - name : NumROIs
             required : false
             type : integer
+src : empty
+injectors :
+  - type : tcia_url
+    tciaUrl : http://doi.org/10.7937/K9/TCIA.2017.dwehtz9v

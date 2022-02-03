@@ -8,11 +8,35 @@ anon :
     file : anon_scripts/spp.das
 secondarySubjects :
     SPP_0x5533ff :
-        sessions : [SPP_0x5533ff_MR1, SPP_0x5533ff_MR2]
+        complexSessions :
+            SPP_0x5533ff_MR1 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.9328.50.16.187830160922290415787654671880569744070
+            SPP_0x5533ff_MR2 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.9328.50.16.178305834899825716785073047318683688413
     SPP_0x960c08 :
-        sessions : [SPP_0x960c08_MR1, SPP_0x960c08_MR2]
+        complexSessions :
+            SPP_0x960c08_MR1 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.9328.50.16.200917423723862270303439694814149987950
+            SPP_0x960c08_MR2 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.9328.50.16.27118072745292100429868001128277960109
     SPP_0x220790 :
-        sessions : [SPP_0x220790_MR1, SPP_0x220790_MR2]
+        complexSessions :
+            SPP_0x220790_MR1 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.9328.50.16.338984301554101892670865995322384362242
+            SPP_0x220790_MR2 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.9328.50.16.45348789841732529083649427972134988661
 users :
     owners : [sppMtxvOwner, sppAll]
     members : [sppMtxvMember]
@@ -21,4 +45,7 @@ pi :
     firstname : Jareczek
     lastname : Kowalczyk
 projectDependencies : [SPP_QXZ-91_T, SPP_NS, SPP]
-
+injectors :
+    - type : tcia_url
+      tciaUrl : https://wiki.cancerimagingarchive.net/display/Public/RIDER+NEURO+MRI
+src : empty

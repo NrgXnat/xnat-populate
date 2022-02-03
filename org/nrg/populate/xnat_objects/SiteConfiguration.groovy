@@ -1,6 +1,6 @@
 package org.nrg.populate.xnat_objects
 
-import com.jayway.restassured.http.ContentType
+import io.restassured.http.ContentType
 import org.hamcrest.Matchers
 import org.nrg.populate.util.XMLUtils
 import org.nrg.populate.xnat_collections.Pipelines

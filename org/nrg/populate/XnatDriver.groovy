@@ -1,7 +1,7 @@
 package org.nrg.populate
 
-import com.jayway.restassured.http.ContentType
-import com.jayway.restassured.response.Response
+import io.restassured.http.ContentType
+import io.restassured.response.Response
 import groovy.io.FileType
 import org.apache.commons.lang3.RandomStringUtils
 import org.apache.commons.lang3.StringUtils
@@ -53,6 +53,7 @@ class XnatDriver {
 
     XnatDriver(String username, String password, String url, boolean insecure, boolean skipUserCreation) {
         restClient = XnatInterface.authenticate(url, username, password, new XnatConnectionConfig(allowInsecureSSL: insecure))
+        println('Authenticated successfully against XNAT...')
         restClient.disableAdminCheck()
         restClient.setServerIssueRetryCount(5)
         Globals.xnatClient = restClient

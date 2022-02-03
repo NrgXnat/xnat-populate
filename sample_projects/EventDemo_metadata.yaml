@@ -4,10 +4,22 @@ title : Event Service Demo Project
 subjects :
     C3L-00263 :
         gender : Male
-        sessions : [CR__0000]
+        complexSessions :
+            CR_0000 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.2857.5885.297784475728080784349683989852
     C3N-00704 :
         gender : Female
-        sessions : [CT_0000, PTCT_0000]
+        complexSessions :
+            CT_0000 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.4801.5885.225394347091080871506191170212
+            PTCT_0000 :
+                src : tcia
+                tciaRequest :
+                    studyInstanceUID : 1.3.6.1.4.1.14519.5.2.1.4801.5885.234404060910883055337843332404
 enableWrappers : [dcm2niix]
 subscriptions :
   - action-key : org.nrg.containers.services.CommandActionProvider:dcm2niix
@@ -15,3 +27,7 @@ subscriptions :
       event-type : org.nrg.xnat.eventservice.events.ScanEvent
       status : CREATED
       payload-filter : '(@.xsiType == "xnat:ctScanData")'
+injectors :
+  - type : tcia_url
+    tciaUrl : https://doi.org/10.7937/K9/TCIA.2018.PAT12TBS
+src : empty
