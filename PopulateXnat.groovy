@@ -18,7 +18,7 @@ import org.nrg.populate.xnat_objects.SiteConfiguration
         @Grab(group = 'commons-beanutils', module = 'commons-beanutils', version = '1.9.3'),
         @Grab(group = 'org.reflections', module = 'reflections', version = '0.9.10'),
         @Grab(group = 'org.apache.ant', module = 'ant', version = '1.9.4'),
-        @Grab(group = 'org.nrg', module = 'grxnat', version = '1.19-SNAPSHOT')
+        @Grab(group = 'org.nrg', module = 'grxnat', version = '1.19')
 ])
 
 final CliBuilder cli = new CliBuilder(
